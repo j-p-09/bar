@@ -217,7 +217,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .pc .dec i{font-style:normal;color:var(--accent);font-weight:800}
 .pc .txt{white-space:pre-line;line-height:1.45;margin:0}
 .pc-s{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px}
-.pc-s h2{border:0;padding:2px 0 0;width:104px;flex-shrink:0}
+.pc-s h2{border:0;padding:2px 0 0;width:128px;flex-shrink:0;line-height:1.2}
 .pc-s .ics{display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap}
 .pc-s .ic{display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;font-size:var(--fs);font-weight:600;text-align:center;line-height:1.2}
 .pc-s .ic img{width:62px;height:52px;object-fit:contain}
@@ -366,17 +366,17 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
       </div>
 
       <div class="sec" data-block="deco">
-        <div class="sec-h"><h3>Dekoracija</h3>
-          <div class="seg sm" role="group" aria-label="Način vnosa dekoracije"><button type="button" data-mode="list">Po korakih</button><button type="button" data-mode="text">Besedilo</button></div>
+        <div class="sec-h"><h3>Serviranje</h3>
+          <div class="seg sm" role="group" aria-label="Način vnosa serviranja"><button type="button" data-mode="list">Po korakih</button><button type="button" data-mode="text">Besedilo</button></div>
         </div>
         <div data-pane="list"><div class="rows" id="decoRows"></div><button class="btn small addrow" type="button" data-add="deco">+ Dodaj korak</button></div>
-        <div data-pane="text"><textarea class="ta" id="decoText" placeholder="Opiši dekoracijo …"></textarea></div>
+        <div data-pane="text"><textarea class="ta" id="decoText" placeholder="Opiši serviranje …"></textarea></div>
       </div>
 
       <div class="sec">
-        <div class="sec-h"><h3>Serviranje</h3><span class="count">Klikni, na čem serviramo</span></div>
+        <div class="sec-h"><h3>Serviranje in dekoracija</h3><span class="count">Klikni, na čem serviramo</span></div>
         <div class="icons" id="icons"></div>
-        <label class="f">Opis serviranja<textarea class="ta" id="serveText" placeholder="Kaj gre gor in kam …"></textarea></label>
+        <label class="f">Opis serviranja in dekoracije<textarea class="ta" id="serveText" placeholder="Kaj gre gor in kam …"></textarea></label>
       </div>
 
       <div class="foot">
@@ -669,13 +669,13 @@ function card(d, live){
   const deco = listOrText('deco', s => `<div class="dec"><i>—</i><span>${esc(s)}</span></div>`);
   const ics = d.serveIcons.map(iconById).filter(Boolean).map(i => `<div class="ic"><img src="${i.src}" alt="">${esc(i.name)}</div>`).join('');
   const photo = d.photoV ? (live ? `<div class="ph" data-phbox><img data-ph="${d.id}" alt="Fotografija: ${esc(d.name)}"></div>` : (d._src ? `<div class="ph"><img src="${d._src}" alt=""></div>` : '')) : '';
-  const col1 = photo + (deco ? `<div class="decb"><h2>Dekoracija</h2>${deco}</div>` : '');
+  const col1 = photo + (deco ? `<div class="decb"><h2>Serviranje</h2>${deco}</div>` : '');
   const cols = [col1, ing ? `<h2>Sestavine</h2>${ing}` : '', steps ? `<h2>Postopek</h2>${steps}` : ''].filter(Boolean);
   return `<div class="pc">
     <div class="pc-h"><div class="t">${d.num?`<span class="n">${esc(d.num)}</span>`:''}<h1>${esc(d.name)}</h1>${d.desc?`<span class="d">${esc(d.desc)}</span>`:''}</div>
       <div class="st">${d.cat?`<span class="tag c ${d.cat==='pijaca'?'p':''}">${CAT[d.cat]}</span>`:''}${d.station?`<span class="tag">${STATION[d.station]}</span>`:''}</div></div>
     ${cols.length ? `<div class="pc-g n${cols.length}">${cols.map(c => `<div class="pc-c">${c}</div>`).join('')}</div>` : ''}
-    ${(ics || d.serveText.trim()) ? `<div class="pc-s"><h2>Serviranje</h2>${ics?`<div class="ics">${ics}</div>`:''}<p>${esc(d.serveText.trim())}</p></div>` : ''}
+    ${(ics || d.serveText.trim()) ? `<div class="pc-s"><h2>Serviranje in dekoracija</h2>${ics?`<div class="ics">${ics}</div>`:''}<p>${esc(d.serveText.trim())}</p></div>` : ''}
   </div>`;
 }
 
@@ -732,7 +732,7 @@ function renderRows(k){
     ? `<div class="r"><input class="inp" data-k="ing" data-i="${i}" data-f="name" value="${esc(v.name)}" placeholder="Sestavina" aria-label="Sestavina ${i+1}">
        <input class="inp qty" data-k="ing" data-i="${i}" data-f="qty" value="${esc(v.qty)}" placeholder="Količina" aria-label="Količina ${i+1}"><span class="rb">${rowBtns(k,i,arr.length)}</span></div>`
     : `<div class="r"><span class="num">${String(i+1).padStart(2,'0')}</span>
-       <textarea class="inp grow" rows="1" data-k="${k}" data-i="${i}" placeholder="${k==='steps'?'Korak postopka':'Korak dekoracije'}" aria-label="Korak ${i+1}">${esc(v)}</textarea><span class="rb">${rowBtns(k,i,arr.length)}</span></div>`).join('');
+       <textarea class="inp grow" rows="1" data-k="${k}" data-i="${i}" placeholder="${k==='steps'?'Korak postopka':'Korak serviranja'}" aria-label="Korak ${i+1}">${esc(v)}</textarea><span class="rb">${rowBtns(k,i,arr.length)}</span></div>`).join('');
   autoGrow($('#'+k+'Rows'));
 }
 const rowBtns = (k,i,n) => `
