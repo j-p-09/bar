@@ -67,7 +67,6 @@ main{max-width:1180px;margin:0 auto;padding:20px}
 
 /* ---------- Skrbnik ---------- */
 .menu .lk{width:14px;height:14px;margin-left:auto;opacity:.55}
-body.unlocked .menu .lk{display:none}
 .menu .who{font-size:12px;color:var(--muted);padding:6px 12px 2px;font-family:var(--mono)}
 .authf{padding:16px;display:flex;flex-direction:column;gap:12px}
 .authf .err{color:#A3260B;font-size:13px;font-weight:600;min-height:18px;margin:0}
@@ -330,7 +329,6 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
     <div class="menuwrap">
       <button class="burger" id="mainBurger" aria-label="Meni" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="menu hidden" id="mainMenu" role="menu">
-        <div class="who hidden" id="whoLine"></div>
         <button data-act="new" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nov vnos<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <button data-act="pdfAll" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span>Izvozi PDF</span></button>
         <hr>
@@ -338,7 +336,6 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
         <button data-act="import" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Uvozi iz kopije<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <hr>
         <button data-act="admin" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Skrbnik<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-        <button data-act="logout" role="menuitem" class="hidden" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Odjava</button>
       </div>
     </div>
     <input type="file" id="fImport" accept="application/json,.json" class="hidden">
@@ -391,6 +388,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
     <section id="vEdit" class="editor hidden">
       <div class="ehead">
         <h2 id="eTitle">Nov vnos</h2>
+        <span class="me" id="eMe" style="font-family:var(--mono);font-size:12px;color:var(--muted)"></span>
         <button class="btn" id="eCancel">Prekliči</button>
         <button class="btn primary" id="eSave">Shrani</button>
       </div>
@@ -505,7 +503,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   <div class="mbox" style="max-width:420px;height:auto">
     <div class="mhead"><h3 id="authTitle">Varnostna koda</h3><button class="tb" data-au="close" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <form class="authf" id="authForm" autocomplete="off">
-      <p style="margin:0;font-size:14px;line-height:1.45">Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime.</p>
+      <p style="margin:0;font-size:14px;line-height:1.45">Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.</p>
       <label class="f">Varnostna koda<input class="inp" id="auCode" type="password" inputmode="numeric" autocomplete="off"></label>
       <label class="f">Ime in priimek<input class="inp" id="auName" autocomplete="name" placeholder="npr. Ana Novak"></label>
       <p class="err" id="auErr" role="alert"></p>
@@ -584,8 +582,8 @@ const EN = {
  'Prevod ni uspel – prikazana je slovenščina.':'Translation failed – showing Slovenian.',
  'Deska podolgovata':'Long board','Košarica':'Basket','Omačnica':'Sauce dish','Krožnik hrapav':'Textured plate','Krožnik okrogel':'Round plate','Velika omačnica':'Large sauce bowl','Posoda, rjava':'Bowl, brown','Posoda, modra':'Bowl, blue','Deska':'Board','Kozarec na peclju':'Stemmed glass','Shot kozarec':'Shot glass',
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
- 'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime.':'To add, edit, delete or transfer, enter the security code and your name.',
- 'Napačna koda.':'Wrong code.','Vpiši svoje ime.':'Enter your name.','Prijavljen: {name}':'Signed in: {name}','Odjavljen.':'Signed out.','Pozdravljen, {name}.':'Welcome, {name}.',
+ 'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
+ 'Napačna koda.':'Wrong code.','Ureja: {name}':'Editing: {name}','Zaradi neaktivnosti si bil odjavljen.':'You were signed out due to inactivity.','Vpiši svoje ime.':'Enter your name.','Prijavljen: {name}':'Signed in: {name}','Odjavljen.':'Signed out.','Pozdravljen, {name}.':'Welcome, {name}.',
  'Recepti':'Recipes','Vsa dejanja':'All actions','Naziv ':'Name ','Ustvaril':'Created by','Zadnja sprememba':'Last change','Sprememb':'Changes','Zgodovina':'History',
  'dodal':'added','uredil':'edited','izbrisal':'deleted','podvojil':'duplicated','uvozil':'imported','prenesel kopijo':'downloaded backup',
  'Ni podatka':'No data','Še ni zabeleženih dejanj.':'No actions logged yet.','Nalagam dnevnik …':'Loading log …','Dnevnika ni bilo mogoče naložiti.':'The log could not be loaded.',
@@ -685,17 +683,25 @@ function shown(d){
 
 /* ===== Skrbnik: varnostna koda, ime, dnevnik sprememb ===== */
 const CODE_HASH = 'fgfnnxc';
-let ME = (() => { try{ return JSON.parse(sessionStorage.getItem('ponudba.me') || 'null'); }catch(e){ return null; } })();
+let ME = null;   // prijava velja samo za eno dejanje – nič se ne shrani
+try{ sessionStorage.removeItem('ponudba.me'); localStorage.removeItem('ponudba.lastName'); }catch(e){}
 function renderMe(){
-  document.body.classList.toggle('unlocked', !!ME);
-  $('#whoLine').classList.toggle('hidden', !ME); $('#logoutBtn').classList.toggle('hidden', !ME);
-  if(ME) $('#whoLine').textContent = t('Prijavljen: {name}', {name: ME.name});
+  $('#eMe').textContent = ME ? t('Ureja: {name}', {name: ME.name}) : '';
 }
+function endAuth(){ ME = null; clearTimeout(idleT); renderMe(); }
+/* samodejna odjava ob neaktivnosti med urejanjem ali v skrbniku */
+const IDLE_MS = 5 * 60 * 1000;
+let idleT;
+function bumpIdle(){
+  if(!ME) return;
+  clearTimeout(idleT);
+  idleT = setTimeout(() => { if(!ME) return; cur = null; showList(); toast('Zaradi neaktivnosti si bil odjavljen.'); }, IDLE_MS);
+}
+['pointerdown','keydown','input','scroll'].forEach(ev => document.addEventListener(ev, bumpIdle, {passive:true, capture:true}));
 let authResolve = null;
 function requireAuth(){
   if(ME) return Promise.resolve(true);
-  $('#auCode').value = ''; $('#auErr').textContent = '';
-  try{ $('#auName').value = localStorage.getItem('ponudba.lastName') || ''; }catch(e){}
+  $('#auCode').value = ''; $('#auName').value = ''; $('#auErr').textContent = '';
   $('#authModal').classList.remove('hidden'); setTimeout(() => $('#auCode').focus(), 30);
   return new Promise(r => authResolve = r);
 }
@@ -705,14 +711,12 @@ $('#authForm').addEventListener('submit', e => {
   const code = $('#auCode').value.trim(), name = $('#auName').value.trim().replace(/\s+/g,' ');
   if(hashStr('ponudba:' + code) !== CODE_HASH){ $('#auErr').textContent = t('Napačna koda.'); $('#auCode').select(); return; }
   if(name.length < 2){ $('#auErr').textContent = t('Vpiši svoje ime.'); $('#auName').focus(); return; }
-  ME = {name}; try{ sessionStorage.setItem('ponudba.me', JSON.stringify(ME)); localStorage.setItem('ponudba.lastName', name); }catch(err){}
-  renderMe(); toast(t('Pozdravljen, {name}.', {name})); closeAuth(true);
+  ME = {name}; renderMe(); bumpIdle(); closeAuth(true);
 });
 $('#authModal').addEventListener('click', e => { if(e.target === $('#authModal') || e.target.closest('[data-au="close"]')) closeAuth(false); });
 document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#authModal').classList.contains('hidden')) closeAuth(false); });
-function logout(){ ME = null; try{ sessionStorage.removeItem('ponudba.me'); }catch(e){} renderMe(); toast('Odjavljen.'); if(!$('#vAdmin').classList.contains('hidden') || !$('#vEdit').classList.contains('hidden')) showList(); }
-function logAction(action, d){
-  const e = {at: Date.now(), who: ME ? ME.name : '?', action, itemId: d ? d.id : null, itemName: d ? (d.name || '') : null};
+function logAction(action, d, who){
+  const e = {at: Date.now(), who: who || (ME ? ME.name : '?'), action, itemId: d ? d.id : null, itemName: d ? (d.name || '') : null};
   return api('log', 'POST', e).catch(() => {});
 }
 
@@ -930,24 +934,24 @@ bindMenu($('#langBtn'), $('#langMenu'), act => setLang(act));
 bindMenu($('#mainBurger'), $('#mainMenu'), async act => {
   if(act==='pdfAll') return openPdfPick();
   if(act==='admin') return openAdmin();
-  if(act==='logout') return logout();
+  if(act==='import') return $('#fImport').click();   // koda se vpraša, ko je datoteka izbrana
   if(!await requireAuth()) return;
   if(act==='new') openEditor(null);
   if(act==='backup') backup();
-  if(act==='import') $('#fImport').click();
 });
 bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
   const d = dishes.find(x=>x.id===viewId); if(!d) return;
   if(act==='pdf') return exportPdf([[d]]);
   if(act==='png') return exportPng(d);
   if(!await requireAuth()) return;
-  if(act==='edit') openEditor(d.id);
-  if(act==='dup') duplicate(d);
-  if(act==='del') delDish(d);
+  if(act==='edit') return openEditor(d.id);
+  if(act==='dup') return duplicate(d);
+  if(act==='del') return delDish(d);
 });
 
 /* ===== Seznam ===== */
-function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus(); }
+function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus();
+  if(v !== '#vEdit' && v !== '#vAdmin') endAuth(); }
 function showList(){ viewId = null; show('#vList'); }
 function renderList(){
   const list = visible();
@@ -1213,12 +1217,13 @@ async function saveDish(){
   if(!cur.station){ toast('Izberi postajo: kuhinja ali šank.'); $('#fStation button').focus(); return; }
   if(!await requireAuth()) return;
   if(cur._photoChanged) cur.photoV = cur._photo ? Date.now() : 0;
-  cur.updated = Date.now(); cur.updatedBy = ME.name;
+  const who = ME.name;
+  cur.updated = Date.now(); cur.updatedBy = who;
   if(cur._new){ cur.createdBy = ME.name; cur.createdAt = cur.updated; }
   busy(true,'Shranjujem …');
   try{
     await saveItem(cur);
-    logAction(cur._new ? 'create' : 'edit', cur);
+    logAction(cur._new ? 'create' : 'edit', cur, who);
     if(cur._photoChanged && cur._photo) photoCache.set(cur.id, {v:cur.photoV, p:Promise.resolve(cur._photo)});
     toast(cur._new ? 'Dodano.' : 'Shranjeno.');
     const id = cur.id; cur = null; openView(id);
@@ -1233,20 +1238,21 @@ async function saveDish(){
 
 async function duplicate(d){
   const c = JSON.parse(JSON.stringify(d)); c.id = uid(); c.name = d.name + ' (kopija)'; c.updated = Date.now();
-  c.createdBy = c.updatedBy = ME ? ME.name : ''; c.createdAt = c.updated;
+  const who = ME ? ME.name : ''; c.createdBy = c.updatedBy = who; c.createdAt = c.updated;
   busy(true,'Podvajam …');
   try{
     if(d.photoV){ c._photo = await getPhoto(d); c._photoChanged = !!c._photo; c.photoV = c._photo ? Date.now() : 0; }
-    await saveItem(c); logAction('duplicate', c); toast('Podvojeno.'); openView(c.id);
+    await saveItem(c); logAction('duplicate', c, who); toast('Podvojeno.'); openView(c.id);
   }catch(e){ toast('Podvajanje ni uspelo.'); }
-  busy(false);
+  endAuth(); busy(false);
 }
 async function delDish(d){
-  if(!ask('Izbrišem »{name}«? Izbrisano bo za vse, tega ni mogoče razveljaviti.', {name: d.name || t('Brez naziva')})) return;
+  if(!ask('Izbrišem »{name}«? Izbrisano bo za vse, tega ni mogoče razveljaviti.', {name: d.name || t('Brez naziva')})){ endAuth(); return; }
+  const who = ME ? ME.name : '';
   busy(true,'Brišem …');
-  try{ await deleteItem(d.id); logAction('delete', d); toast('Izbrisano.'); showList(); }
+  try{ await deleteItem(d.id); logAction('delete', d, who); toast('Izbrisano.'); showList(); }
   catch(e){ toast('Brisanje ni uspelo.'); }
-  busy(false);
+  endAuth(); busy(false);
 }
 
 /* ===== Izvoz: PDF (več na list, kolikor gre) in slika ===== */
@@ -1330,15 +1336,16 @@ async function exportPng(d){
 
 /* ===== Varnostna kopija ===== */
 async function backup(){
+  const who = ME ? ME.name : '';
   busy(true,'Pripravljam kopijo …');
   try{
     const photos = await api('photos').catch(()=>null) || {};
     const blob = new Blob([JSON.stringify({app:'ponudba',v:2,items:raw,photos})], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'ponudba-kopija-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); logAction('backup', null);
+    a.download = 'ponudba-kopija-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); logAction('backup', null, who);
     setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
   }catch(e){ toast('Kopije ni bilo mogoče narediti.'); }
-  busy(false);
+  endAuth(); busy(false);
 }
 $('#fImport').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value=''; if(!f) return;
@@ -1348,14 +1355,16 @@ $('#fImport').addEventListener('change', async e => {
   else { const arr = Array.isArray(data) ? data : data && data.dishes; if(!Array.isArray(arr)){ toast('To ni varnostna kopija ponudbe.'); return; }
     arr.forEach(o => { const id = o.id || uid(); const d = norm(id,o); d.cat = d.cat || 'hrana'; if(o.photo){ photos[id]=o.photo; d.photoV=Date.now(); } items[id] = toStore(d); }); }
   const n = Object.keys(items).length;
+  if(!await requireAuth()) return;
+  const who = ME.name;
   const replace = ask('V datoteki je {n} vnosov.\n\nV redu = ZAMENJAJ celotno ponudbo za vse\nPrekliči = samo dodaj k obstoječim', {n});
   busy(true,'Uvažam …');
   try{
     if(replace){ await api('photos','PUT',photos); await api('items','PUT',items); }
     else { for(const [id,d] of Object.entries(items)){ const nid = raw[id] ? uid() : id; if(photos[id]) await api(`photos/${nid}`,'PUT',photos[id]); await api(`items/${nid}`,'PUT',d); } }
-    photoCache.clear(); logAction('import', null); toast('Uvoz končan.');
+    photoCache.clear(); logAction('import', null, who); toast('Uvoz končan.');
   }catch(err){ toast('Uvoz ni uspel.'); }
-  busy(false);
+  endAuth(); busy(false);
 });
 
 /* ===== Zagon ===== */
