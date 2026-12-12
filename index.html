@@ -152,6 +152,33 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:14px;z-index:40;max-width:90vw;line-height:1.4}
 .busy{position:fixed;inset:0;background:rgba(244,241,234,.75);z-index:50;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
 
+/* ---------- Urejanje fotografije ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,18,15,.72);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;width:100%;max-width:920px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1.5px solid var(--ink)}
+.mhead h3{margin:0;font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.mstage{background:#2A2824;height:min(56vh,520px);min-height:220px;flex-shrink:1}
+.mstage img{display:block;max-width:100%}
+.mtools{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.tgroup{display:flex;gap:4px;align-items:center}
+.tgroup .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:4px}
+.tb{width:42px;height:42px;border:1.5px solid var(--ink);background:#fff;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+.tb:hover{background:var(--tint)}
+.tb svg{width:20px;height:20px}
+.slider{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;flex:1 1 200px;min-width:0}
+.slider input{flex:1;min-width:0;accent-color:var(--accent);height:28px}
+.slider output{font-family:var(--mono);font-size:12px;width:40px;text-align:right}
+.mfoot{display:flex;gap:10px;padding:12px 16px;justify-content:flex-end;flex-wrap:wrap}
+.mfoot .sp{margin-right:auto}
+@media (max-width:560px){
+  .modal{padding:0}
+  .mbox{max-height:100dvh;height:100dvh;border-radius:0;border:0}
+  .mstage{height:auto;flex:1 1 auto}
+  .mtools{gap:10px}
+  .tgroup{flex-wrap:wrap}
+  .slider{flex-basis:100%}
+}
+
 /* ---------- Recipe card (screen, image, PDF) ---------- */
 .pc{--fs:13.5px;box-sizing:border-box;padding:22px 30px 20px;display:flex;flex-direction:column;gap:14px;font-size:var(--fs);color:var(--ink);font-family:var(--sans);background:var(--paper)}
 .pc-h{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:8px}
@@ -305,7 +332,8 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
           <div class="prev" id="pPrev">Ni fotografije</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <label class="btn" style="cursor:pointer">Naloži fotografijo<input type="file" id="fPhoto" accept="image/*" class="hidden"></label>
-            <button class="btn ghost danger" id="bPhotoDel" type="button">Odstrani</button>
+            <button class="btn hidden" id="bPhotoEdit" type="button">Uredi fotografijo</button>
+            <button class="btn ghost danger hidden" id="bPhotoDel" type="button">Odstrani</button>
           </div>
         </div>
       </div>
@@ -348,6 +376,32 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   </main>
 </div>
 
+<div class="modal hidden" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="imTitle">
+  <div class="mbox">
+    <div class="mhead"><h3 id="imTitle">Uredi fotografijo</h3><button class="tb" data-im="cancel" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mstage"><img id="imImg" alt="Fotografija za urejanje"></div>
+    <div class="mtools">
+      <div class="tgroup"><span class="lbl">Obreži</span>
+        <div class="seg sm" role="group" aria-label="Razmerje obreza" id="imAspect"><button type="button" data-ar="1.3333" aria-pressed="true">4:3</button><button type="button" data-ar="1" aria-pressed="false">1:1</button><button type="button" data-ar="0.75" aria-pressed="false">3:4</button><button type="button" data-ar="NaN" aria-pressed="false">Prosto</button></div>
+      </div>
+      <div class="tgroup"><span class="lbl">Obrni</span>
+        <button class="tb" data-im="rotL" aria-label="Zavrti v levo" title="Zavrti v levo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/></svg></button>
+        <button class="tb" data-im="rotR" aria-label="Zavrti v desno" title="Zavrti v desno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6"/><path d="M19.5 10A8 8 0 1 0 18 17"/></svg></button>
+        <button class="tb" data-im="flipH" aria-label="Zrcali vodoravno" title="Zrcali vodoravno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18"/><path d="M9 7L4 12l5 5z"/><path d="M15 7l5 5-5 5z"/></svg></button>
+        <button class="tb" data-im="flipV" aria-label="Zrcali navpično" title="Zrcali navpično"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18"/><path d="M7 9l5-5 5 5z"/><path d="M7 15l5 5 5-5z"/></svg></button>
+        <button class="tb" data-im="zoomIn" aria-label="Povečaj" title="Povečaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg></button>
+        <button class="tb" data-im="zoomOut" aria-label="Pomanjšaj" title="Pomanjšaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/></svg></button>
+      </div>
+      <label class="slider">Svetlost<input type="range" id="imBright" min="50" max="150" value="100"><output id="imBrightO">0</output></label>
+      <label class="slider">Kontrast<input type="range" id="imContrast" min="50" max="150" value="100"><output id="imContrastO">0</output></label>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost sp" data-im="reset" type="button">Ponastavi</button>
+      <button class="btn" data-im="cancel" type="button">Prekliči</button>
+      <button class="btn primary" data-im="apply" type="button">Uporabi</button>
+    </div>
+  </div>
+</div>
 <div id="stage" aria-hidden="true"></div>
 <div id="print"></div>
 <div class="toast hidden" id="toast" role="status"></div>
@@ -610,13 +664,13 @@ function openEditor(id){
   $('#fName').value=cur.name; $('#fStation').value=cur.station; $('#fDesc').value=cur.desc; $('#fNum').value=cur.num;
   $('#ingText').value=cur.ingText; $('#stepsText').value=cur.stepsText; $('#decoText').value=cur.decoText; $('#serveText').value=cur.serveText;
   renderCat(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderModes(); renderIcons();
-  $('#pPrev').textContent = 'Ni fotografije';
+  cur._photo = null; renderPhoto();
   if(src && src.photoV){ $('#pPrev').textContent = 'Nalagam …'; getPhoto(src).then(p => { if(cur && cur.id===src.id && !cur._photoChanged){ cur._photo = p; renderPhoto(); } }); }
   show('#vEdit'); $('#fName').focus();
 }
 function renderCat(){ $('#fCat').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat===cur.cat)); }
 $('#fCat').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cur.cat=b.dataset.cat; renderCat(); });
-function renderPhoto(){ $('#pPrev').innerHTML = cur._photo ? `<img src="${cur._photo}" alt="Fotografija">` : 'Ni fotografije'; }
+function renderPhoto(){ $('#pPrev').innerHTML = cur._photo ? `<img src="${cur._photo}" alt="Fotografija">` : 'Ni fotografije'; $('#bPhotoEdit').classList.toggle('hidden', !cur._photo); $('#bPhotoDel').classList.toggle('hidden', !cur._photo); }
 function renderModes(){
   document.querySelectorAll('[data-block]').forEach(sec => {
     const k = sec.dataset.block, m = cur[k+'Mode'];
@@ -682,19 +736,115 @@ $('#icons').addEventListener('click', e => {
   a.includes(id) ? a.splice(a.indexOf(id),1) : a.push(id);
   b.setAttribute('aria-pressed', a.includes(id));
 });
-$('#fPhoto').addEventListener('change', e => {
-  const f = e.target.files[0]; if(!f) return;
-  const img = new Image(), url = URL.createObjectURL(f);
-  img.onload = () => {
-    const max = 1000, s = Math.min(1, max/Math.max(img.width,img.height));
-    const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    cur._photo = c.toDataURL('image/jpeg', .8); cur._photoChanged = true; URL.revokeObjectURL(url); renderPhoto();
-  };
-  img.onerror = () => toast('Te slike ni mogoče odpreti.');
-  img.src = url; e.target.value='';
+$('#fPhoto').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value=''; if(!f) return;
+  let src;
+  try{ src = await fileToDataUrl(f, 2000); }catch(err){ toast('Te slike ni mogoče odpreti.'); return; }
+  const out = await editImage(src);
+  if(out){ cur._photo = out; cur._photoChanged = true; renderPhoto(); }
 });
-$('#bPhotoDel').onclick = () => { cur._photo=null; cur._photoChanged=true; renderPhoto(); };
+$('#bPhotoEdit').onclick = async () => {
+  if(!cur._photo) return;
+  const out = await editImage(cur._photo);
+  if(out){ cur._photo = out; cur._photoChanged = true; renderPhoto(); }
+};
+function fileToDataUrl(f, max){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const s = Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*s); c.height = Math.round(img.naturalHeight*s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .92));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+    img.src = url;
+  });
+}
+
+/* ----- urejevalnik fotografije (Cropper.js) ----- */
+const CROP_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css';
+const CROP_JS  = 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js';
+let cropperLoad;
+function loadCropper(){
+  if(window.Cropper) return Promise.resolve();
+  if(!cropperLoad) cropperLoad = new Promise((res, rej) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CROP_CSS; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = CROP_JS; s.onload = res; s.onerror = () => { cropperLoad = null; rej(); }; document.head.appendChild(s);
+  });
+  return cropperLoad;
+}
+let cropper = null, imResolve = null, imFlip = {x:1, y:1};
+function imFilter(){ return `brightness(${$('#imBright').value}%) contrast(${$('#imContrast').value}%)`; }
+function imPreviewFilter(){
+  $('#imBrightO').textContent = ($('#imBright').value - 100 > 0 ? '+' : '') + ($('#imBright').value - 100);
+  $('#imContrastO').textContent = ($('#imContrast').value - 100 > 0 ? '+' : '') + ($('#imContrast').value - 100);
+  document.querySelectorAll('#imgModal .cropper-container img').forEach(im => im.style.filter = imFilter());
+}
+async function editImage(src){
+  busy(true, 'Odpiram urejevalnik …');
+  try{ await loadCropper(); }
+  catch(e){
+    busy(false);
+    toast('Urejevalnika ni bilo mogoče naložiti (ni interneta). Fotografija je dodana brez urejanja.');
+    return shrink(src, 1200);
+  }
+  busy(false);
+  $('#imBright').value = 100; $('#imContrast').value = 100; imFlip = {x:1, y:1};
+  $('#imAspect').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ar === '1.3333'));
+  $('#imgModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  const img = $('#imImg');
+  if(cropper){ cropper.destroy(); cropper = null; }
+  img.src = src;
+  await new Promise(r => img.complete && img.naturalWidth ? r() : (img.onload = r));
+  cropper = new Cropper(img, {viewMode:1, aspectRatio:4/3, autoCropArea:1, dragMode:'move', background:false, toggleDragModeOnDblclick:false, ready: imPreviewFilter});
+  return new Promise(res => imResolve = res);
+}
+function closeImg(result){
+  $('#imgModal').classList.add('hidden'); document.body.style.overflow = '';
+  if(cropper){ cropper.destroy(); cropper = null; }
+  const r = imResolve; imResolve = null; r && r(result);
+}
+function shrink(src, max){
+  return new Promise(res => { const im = new Image(); im.onload = () => {
+    const s = Math.min(1, max/Math.max(im.width, im.height)); const c = document.createElement('canvas');
+    c.width = Math.round(im.width*s); c.height = Math.round(im.height*s); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    res(c.toDataURL('image/jpeg', .82)); }; im.onerror = () => res(null); im.src = src; });
+}
+function applyFilter(canvas){
+  const b = $('#imBright').value/100, k = $('#imContrast').value/100;
+  const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height;
+  const ctx = out.getContext('2d');
+  if(b === 1 && k === 1){ ctx.drawImage(canvas,0,0); return out; }
+  if('filter' in ctx){ ctx.filter = imFilter(); ctx.drawImage(canvas,0,0); ctx.filter = 'none';
+    return out; }
+  ctx.drawImage(canvas,0,0);
+  const d = ctx.getImageData(0,0,out.width,out.height), p = d.data;
+  for(let i=0;i<p.length;i+=4){ for(let j=0;j<3;j++){ let v = p[i+j]*b; v = (v-128)*k+128; p[i+j] = v<0?0:v>255?255:v; } }
+  ctx.putImageData(d,0,0); return out;
+}
+$('#imgModal').addEventListener('click', e => {
+  const b = e.target.closest('[data-im],[data-ar]'); if(!b || !cropper) { if(b && b.dataset.im==='cancel') closeImg(null); return; }
+  if(b.dataset.ar){ const ar = parseFloat(b.dataset.ar); cropper.setAspectRatio(ar);
+    $('#imAspect').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); return; }
+  switch(b.dataset.im){
+    case 'rotL': cropper.rotate(-90); break;
+    case 'rotR': cropper.rotate(90); break;
+    case 'flipH': imFlip.x *= -1; cropper.scaleX(imFlip.x); break;
+    case 'flipV': imFlip.y *= -1; cropper.scaleY(imFlip.y); break;
+    case 'zoomIn': cropper.zoom(.1); break;
+    case 'zoomOut': cropper.zoom(-.1); break;
+    case 'reset': cropper.reset(); imFlip = {x:1,y:1}; $('#imBright').value = 100; $('#imContrast').value = 100; imPreviewFilter(); break;
+    case 'cancel': closeImg(null); break;
+    case 'apply': {
+      const c = cropper.getCroppedCanvas({maxWidth:1200, maxHeight:1200, fillColor:'#fff', imageSmoothingQuality:'high'});
+      closeImg(c ? applyFilter(c).toDataURL('image/jpeg', .82) : null); break;
+    }
+  }
+});
+['#imBright','#imContrast'].forEach(s => $(s).addEventListener('input', imPreviewFilter));
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#imgModal').classList.contains('hidden')) closeImg(null); });
+$('#bPhotoDel').onclick = () => { if(confirm('Odstranim fotografijo?')){ cur._photo=null; cur._photoChanged=true; renderPhoto(); } };
 function syncText(){
   cur.name=$('#fName').value.trim(); cur.station=$('#fStation').value.trim(); cur.desc=$('#fDesc').value.trim(); cur.num=$('#fNum').value.trim();
   cur.ingText=$('#ingText').value; cur.stepsText=$('#stepsText').value; cur.decoText=$('#decoText').value; cur.serveText=$('#serveText').value;
