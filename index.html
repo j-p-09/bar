@@ -179,6 +179,17 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   .slider{flex-basis:100%}
 }
 
+#pdfModal .mbox{height:auto;max-height:calc(100dvh - 32px)}
+.pick{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.pick-q{margin:0 0 4px;font-size:15px;font-weight:600}
+.pbtn{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:14px 16px;min-height:58px;text-align:left}
+.pbtn b{font-size:18px;font-weight:800}
+.pbtn span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pbtn:hover{background:var(--tint)}
+.pbtn:disabled{opacity:.45;cursor:default;background:#fff}
+.pick-n{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+@media (max-width:560px){ #pdfModal .mbox{height:auto;max-height:100dvh;border-radius:10px 10px 0 0;margin-top:auto;border-top:1.5px solid var(--ink)} #pdfModal{align-items:flex-end} }
+
 /* ---------- Recipe card (screen, image, PDF) ---------- */
 .pc{--fs:13.5px;box-sizing:border-box;padding:22px 30px 20px;display:flex;flex-direction:column;gap:14px;font-size:var(--fs);color:var(--ink);font-family:var(--sans);background:var(--paper)}
 .pc-h{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:8px}
@@ -260,7 +271,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
       <button class="burger" id="mainBurger" aria-label="Meni" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="menu hidden" id="mainMenu" role="menu">
         <button data-act="new" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nov vnos</button>
-        <button data-act="pdfAll" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span id="pdfAllLabel">Izvozi PDF</span></button>
+        <button data-act="pdfAll" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span>Izvozi PDF</span></button>
         <hr>
         <button data-act="backup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Varnostna kopija</button>
         <button data-act="import" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Uvozi iz kopije</button>
@@ -318,7 +329,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
         </div>
         <div class="row2" style="margin-bottom:12px">
           <label class="f"><span>Naziv <span class="req" aria-hidden="true">*</span></span><input class="inp" id="fName" placeholder="npr. Šmorn"></label>
-          <label class="f">Postaja<input class="inp" id="fStation" placeholder="npr. Friteza, Šank, Hladna kuhinja"></label>
+          <div class="f"><span>Postaja <span class="req" aria-hidden="true">*</span></span><div class="seg" role="group" aria-label="Postaja" id="fStation" style="align-self:flex-start"><button type="button" data-st="kuhinja">Kuhinja</button><button type="button" data-st="sank">Šank</button></div></div>
         </div>
         <div class="row2">
           <label class="f">Kratek opis<input class="inp" id="fDesc" placeholder="npr. topel, posut s sladkorjem"></label>
@@ -402,6 +413,18 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
     </div>
   </div>
 </div>
+<div class="modal hidden" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="mbox" style="max-width:520px;height:auto">
+    <div class="mhead"><h3 id="pdfTitle">Izvozi PDF</h3><button class="tb" data-pk="close" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pick">
+      <p class="pick-q">Za katero postajo pripravljaš navodila?</p>
+      <button class="pbtn" data-pk="kuhinja"><b>Kuhinja</b><span id="pkK"></span></button>
+      <button class="pbtn" data-pk="sank"><b>Šank</b><span id="pkS"></span></button>
+      <button class="pbtn" data-pk="both"><b>Oboje</b><span id="pkB"></span></button>
+      <p class="pick-n">Pri »Oboje« se šank začne na novem listu, da lahko liste ločiš. Upoštevan je tudi izbrani zavihek (Vse / Hrana / Pijača) in iskanje.</p>
+    </div>
+  </div>
+</div>
 <div id="stage" aria-hidden="true"></div>
 <div id="print"></div>
 <div class="toast hidden" id="toast" role="status"></div>
@@ -427,6 +450,8 @@ const SVG = {
   tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
 };
 const CAT = {hrana:'Hrana', pijaca:'Pijača'};
+const STATION = {kuhinja:'Kuhinja', sank:'Šank'};
+function normStation(s){ s = String(s||'').trim().toLowerCase(); if(s==='kuhinja') return 'kuhinja'; if(s==='sank'||s==='šank') return 'sank'; return ''; }
 
 /* ===== Stanje ===== */
 let raw = {};                 // items, kot so v bazi
@@ -454,7 +479,8 @@ function norm(id, d){
   x.ing = toArr(d.ing).map(r => ({name:r.name||'', qty:r.qty||''}));
   x.steps = toArr(d.steps).map(String); x.deco = toArr(d.deco).map(String);
   x.serveIcons = toArr(d.serveIcons);
-  ['ingText','stepsText','decoText','serveText','name','station','desc','num'].forEach(k => x[k] = x[k] || '');
+  ['ingText','stepsText','decoText','serveText','name','desc','num'].forEach(k => x[k] = x[k] || '');
+  x.station = normStation(d.station);
   return x;
 }
 function rebuild(){
@@ -467,7 +493,7 @@ function rebuild(){
   }
 }
 function toStore(d){
-  const o = {...d}; delete o.id; delete o._new; delete o._photo; delete o._photoChanged;
+  const o = {...d}; delete o.id; delete o._new; delete o._stTouched; delete o._photo; delete o._photoChanged;
   o.ing = d.ing.filter(r => r.name || r.qty); o.steps = d.steps.filter(Boolean); o.deco = d.deco.filter(Boolean);
   return o;
 }
@@ -569,7 +595,7 @@ function busy(on, text){ $('#busy').textContent = text || 'Pripravljam …'; $('
 function sorted(list){ return list.sort((a,b)=> (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
 function visible(){
   const q = $('#q').value.trim().toLowerCase();
-  return sorted(dishes.filter(d => (tab==='all' || d.cat===tab) && (!q || [d.name,d.station,d.desc,d.num].join(' ').toLowerCase().includes(q))));
+  return sorted(dishes.filter(d => (tab==='all' || d.cat===tab) && (!q || [d.name,STATION[d.station]||'',d.desc,d.num].join(' ').toLowerCase().includes(q))));
 }
 
 /* ===== Meniji ===== */
@@ -582,14 +608,14 @@ document.addEventListener('click', e => { if(!e.target.closest('.menuwrap')) clo
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenus(); });
 bindMenu($('#mainBurger'), $('#mainMenu'), act => {
   if(act==='new') openEditor(null);
-  if(act==='pdfAll') exportPdf(visible());
+  if(act==='pdfAll') openPdfPick();
   if(act==='backup') backup();
   if(act==='import') $('#fImport').click();
 });
 bindMenu($('#viewBurger'), $('#viewMenu'), act => {
   const d = dishes.find(x=>x.id===viewId); if(!d) return;
   if(act==='edit') openEditor(d.id);
-  if(act==='pdf') exportPdf([d]);
+  if(act==='pdf') exportPdf([[d]]);
   if(act==='png') exportPng(d);
   if(act==='dup') duplicate(d);
   if(act==='del') delDish(d);
@@ -602,7 +628,6 @@ function renderList(){
   const list = visible();
   const nH = dishes.filter(d=>d.cat==='hrana').length, nP = dishes.filter(d=>d.cat==='pijaca').length;
   $('#count').textContent = `${list.length} prikazanih · hrana ${nH} · pijača ${nP}`;
-  $('#pdfAllLabel').textContent = `Izvozi PDF (prikazanih ${list.length})`;
   const grid = $('#grid');
   if(!loaded && !dishes.length){ grid.innerHTML = '<div class="empty"><b>Nalagam …</b>Povezujem se s skupno bazo.</div>'; return; }
   if(!dishes.length){ grid.innerHTML = '<div class="empty"><b>Ponudba je prazna</b>Odpri meni (tri črtice) in izberi »Nov vnos«.</div>'; return; }
@@ -612,7 +637,7 @@ function renderList(){
       <div class="dthumb">${d.photoV?`<img data-ph="${d.id}" alt="">`:'Ni fotografije'}
         ${d.cat?`<span class="chip ${d.cat==='pijaca'?'p':''}">${CAT[d.cat]}</span>`:''}</div>
       <div class="dbody">
-        <span class="dmeta">${esc([d.num && 'Št. '+d.num, d.station].filter(Boolean).join(' · ')) || '&nbsp;'}</span>
+        <span class="dmeta">${esc([d.num && 'Št. '+d.num, STATION[d.station]].filter(Boolean).join(' · ')) || '&nbsp;'}</span>
         <h3>${esc(d.name) || '<span style="color:var(--muted)">Brez naziva</span>'}</h3>
         <div class="dicons">${d.serveIcons.map(id=>{const i=iconById(id);return i?`<img src="${i.src}" alt="${esc(i.name)}" title="${esc(i.name)}">`:''}).join('')}</div>
       </div>
@@ -648,7 +673,7 @@ function card(d, live){
   const cols = [col1, ing ? `<h2>Sestavine</h2>${ing}` : '', steps ? `<h2>Postopek</h2>${steps}` : ''].filter(Boolean);
   return `<div class="pc">
     <div class="pc-h"><div class="t">${d.num?`<span class="n">${esc(d.num)}</span>`:''}<h1>${esc(d.name)}</h1>${d.desc?`<span class="d">${esc(d.desc)}</span>`:''}</div>
-      <div class="st">${d.cat?`<span class="tag c ${d.cat==='pijaca'?'p':''}">${CAT[d.cat]}</span>`:''}${d.station?`<span class="tag">${esc(d.station)}</span>`:''}</div></div>
+      <div class="st">${d.cat?`<span class="tag c ${d.cat==='pijaca'?'p':''}">${CAT[d.cat]}</span>`:''}${d.station?`<span class="tag">${STATION[d.station]}</span>`:''}</div></div>
     ${cols.length ? `<div class="pc-g n${cols.length}">${cols.map(c => `<div class="pc-c">${c}</div>`).join('')}</div>` : ''}
     ${(ics || d.serveText.trim()) ? `<div class="pc-s"><h2>Serviranje</h2>${ics?`<div class="ics">${ics}</div>`:''}<p>${esc(d.serveText.trim())}</p></div>` : ''}
   </div>`;
@@ -661,15 +686,18 @@ function openEditor(id){
   cur._new = !src;
   if(!cur.ing.length) cur.ing=[{name:'',qty:''}]; if(!cur.steps.length) cur.steps=['']; if(!cur.deco.length) cur.deco=[''];
   $('#eTitle').textContent = src ? 'Uredi' : 'Nov vnos';
-  $('#fName').value=cur.name; $('#fStation').value=cur.station; $('#fDesc').value=cur.desc; $('#fNum').value=cur.num;
+  $('#fName').value=cur.name; renderStation(); $('#fDesc').value=cur.desc; $('#fNum').value=cur.num;
   $('#ingText').value=cur.ingText; $('#stepsText').value=cur.stepsText; $('#decoText').value=cur.decoText; $('#serveText').value=cur.serveText;
   renderCat(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderModes(); renderIcons();
   cur._photo = null; renderPhoto();
   if(src && src.photoV){ $('#pPrev').textContent = 'Nalagam …'; getPhoto(src).then(p => { if(cur && cur.id===src.id && !cur._photoChanged){ cur._photo = p; renderPhoto(); } }); }
   show('#vEdit'); $('#fName').focus();
 }
+function renderStation(){ $('#fStation').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st===cur.station)); }
+$('#fStation').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cur.station=b.dataset.st; cur._stTouched=true; renderStation(); });
 function renderCat(){ $('#fCat').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat===cur.cat)); }
-$('#fCat').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cur.cat=b.dataset.cat; renderCat(); });
+$('#fCat').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cur.cat=b.dataset.cat; renderCat();
+  if(cur._new && !cur._stTouched){ cur.station = cur.cat==='pijaca' ? 'sank' : 'kuhinja'; renderStation(); } });
 function renderPhoto(){ $('#pPrev').innerHTML = cur._photo ? `<img src="${cur._photo}" alt="Fotografija">` : 'Ni fotografije'; $('#bPhotoEdit').classList.toggle('hidden', !cur._photo); $('#bPhotoDel').classList.toggle('hidden', !cur._photo); }
 function renderModes(){
   document.querySelectorAll('[data-block]').forEach(sec => {
@@ -846,13 +874,14 @@ $('#imgModal').addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#imgModal').classList.contains('hidden')) closeImg(null); });
 $('#bPhotoDel').onclick = () => { if(confirm('Odstranim fotografijo?')){ cur._photo=null; cur._photoChanged=true; renderPhoto(); } };
 function syncText(){
-  cur.name=$('#fName').value.trim(); cur.station=$('#fStation').value.trim(); cur.desc=$('#fDesc').value.trim(); cur.num=$('#fNum').value.trim();
+  cur.name=$('#fName').value.trim(); cur.desc=$('#fDesc').value.trim(); cur.num=$('#fNum').value.trim();
   cur.ingText=$('#ingText').value; cur.stepsText=$('#stepsText').value; cur.decoText=$('#decoText').value; cur.serveText=$('#serveText').value;
 }
 async function saveDish(){
   syncText();
   if(!cur.cat){ toast('Izberi kategorijo: hrana ali pijača.'); $('#fCat button').focus(); return; }
   if(!cur.name){ toast('Vpiši naziv.'); $('#fName').focus(); return; }
+  if(!cur.station){ toast('Izberi postajo: kuhinja ali šank.'); $('#fStation button').focus(); return; }
   if(cur._photoChanged) cur.photoV = cur._photo ? Date.now() : 0;
   cur.updated = Date.now();
   busy(true,'Shranjujem …');
@@ -896,10 +925,13 @@ async function waitImgs(root){
   await Promise.all([...root.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => im.onload = im.onerror = r)));
   if(document.fonts) await document.fonts.ready;
 }
-async function exportPdf(list){
+async function exportPdf(groups){
+  groups = groups.filter(g => g.length);
+  const list = groups.flat();
   if(!list.length){ toast('Ni ničesar za izvoz.'); return; }
   busy(true);
   const items = await withPhotos(list);
+  const starts = new Set(); let acc = 0; groups.forEach(g => { starts.add(acc); acc += g.length; });
   const stage = $('#stage'); stage.innerHTML = items.map(d => card(d,false)).join('');
   await waitImgs(stage);
   const cards = [...stage.querySelectorAll('.pc')];
@@ -911,9 +943,9 @@ async function exportPdf(list){
   });
   // razporedi kartice na liste: kolikor jih gre na en A4
   const sheets = []; let curS = [], h = 0;
-  cards.forEach(pc => {
+  cards.forEach((pc, i) => {
     const ph = pc.offsetHeight + 2;
-    if(curS.length && h + ph > PAGE_H){ sheets.push(curS); curS = []; h = 0; }
+    if(curS.length && (h + ph > PAGE_H || starts.has(i))){ sheets.push(curS); curS = []; h = 0; }
     curS.push(pc.outerHTML); h += ph;
   });
   if(curS.length) sheets.push(curS);
@@ -921,9 +953,28 @@ async function exportPdf(list){
   stage.innerHTML = '';
   await waitImgs($('#print'));
   busy(false);
-  toast(tooLong.length ? `Pri »${tooLong.join('«, »')}« je besedila preveč za en list – skrajšaj ga.` : `${list.length} ${list.length===1?'vnos':'vnosov'} na ${sheets.length} ${sheets.length===1?'listu':'listih'}. V oknu za tiskanje izberi »Shrani kot PDF«.`);
+  toast(tooLong.length ? `Pri »${tooLong.join('«, »')}« je besedila preveč za en list – skrajšaj ga.` : `${plural(list.length)} na ${sheets.length} ${sheets.length===1?'listu':'listih'}. V oknu za tiskanje izberi »Shrani kot PDF«.`);
   setTimeout(() => window.print(), 200);
 }
+function plural(n){ return n===1?'1 vnos':n===2?'2 vnosa':(n===3||n===4)?n+' vnosi':n+' vnosov'; }
+function openPdfPick(){
+  const v = visible(), k = v.filter(d=>d.station==='kuhinja'), s = v.filter(d=>d.station==='sank');
+  $('#pkK').textContent = plural(k.length); $('#pkS').textContent = plural(s.length); $('#pkB').textContent = plural(k.length + s.length);
+  $('#pdfModal [data-pk="kuhinja"]').disabled = !k.length; $('#pdfModal [data-pk="sank"]').disabled = !s.length; $('#pdfModal [data-pk="both"]').disabled = !(k.length + s.length);
+  const none = v.filter(d=>!d.station).length;
+  $('#pdfModal .pick-n').textContent = 'Pri »Oboje« se šank začne na novem listu, da lahko liste ločiš. Upoštevan je tudi izbrani zavihek (Vse / Hrana / Pijača) in iskanje.' + (none ? ` ${plural(none)} še nima izbrane postaje, zato ni vključenih – uredi jih in izberi postajo.` : '');
+  $('#pdfModal').classList.remove('hidden'); $('#pdfModal .pbtn:not(:disabled)')?.focus();
+}
+$('#pdfModal').addEventListener('click', e => {
+  if(e.target === $('#pdfModal')) { $('#pdfModal').classList.add('hidden'); return; }
+  const b = e.target.closest('[data-pk]'); if(!b) return;
+  $('#pdfModal').classList.add('hidden');
+  const v = visible(), k = v.filter(d=>d.station==='kuhinja'), s = v.filter(d=>d.station==='sank');
+  if(b.dataset.pk==='kuhinja') exportPdf([k]);
+  if(b.dataset.pk==='sank') exportPdf([s]);
+  if(b.dataset.pk==='both') exportPdf([k, s]);
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') $('#pdfModal').classList.add('hidden'); });
 function loadScript(src){ return new Promise((res,rej) => { if(window.html2canvas) return res(); const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
 async function exportPng(d){
   busy(true,'Pripravljam sliko …');
