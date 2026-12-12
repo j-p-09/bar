@@ -65,6 +65,47 @@ main{max-width:1180px;margin:0 auto;padding:20px}
 .edhint{background:#EAF0FB;border:1.5px solid #2D4BA0;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 @media (max-width:560px){ #langCode{display:none} .langbtn{padding:0 9px} }
 
+/* ---------- Skrbnik ---------- */
+.menu .lk{width:14px;height:14px;margin-left:auto;opacity:.55}
+body.unlocked .menu .lk{display:none}
+.menu .who{font-size:12px;color:var(--muted);padding:6px 12px 2px;font-family:var(--mono)}
+.authf{padding:16px;display:flex;flex-direction:column;gap:12px}
+.authf .err{color:#A3260B;font-size:13px;font-weight:600;min-height:18px;margin:0}
+.authf .inp{font-size:16px}
+.ahead{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ahead h2{margin:0 auto 0 0;font-size:26px;font-weight:800}
+.ahead .me{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.asec{background:#fff;border:1.5px solid var(--ink);border-radius:8px;margin-bottom:16px;overflow:hidden}
+.asec h3{margin:0;padding:12px 16px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.asec h3 span{font-family:var(--mono);font-size:11px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+.atable{width:100%;border-collapse:collapse;font-size:14px}
+.atable th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);font-weight:700}
+.atable td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.atable td.num{text-align:right;font-family:var(--mono)}
+.atable .n{font-weight:800}
+.atable .sm{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.atable .none{color:var(--muted)}
+.hist{background:var(--paper)}
+.hist ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hist li{font-size:13.5px;display:flex;gap:10px;flex-wrap:wrap}
+.hist li time{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:130px}
+.act{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:3px;background:var(--tint);white-space:nowrap}
+.act.delete{background:#FCE3DC;color:#A3260B}
+.act.create,.act.duplicate{background:#DFF0E5;color:#1F6F3C}
+.loglist{padding:4px 16px 12px}
+.loglist li{padding:8px 0;border-bottom:1px solid var(--line)}
+@media (max-width:700px){
+  .atable thead{display:none}
+  .atable tr.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .atable tr.row td{border:0;padding:0}
+  .atable tr.row td:first-child{grid-column:1/-1}
+  .atable tr.row td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .atable td.num{text-align:left}
+  .atable tr.hist{display:block}
+  .atable tr.hist td{display:block}
+  .hist li time{min-width:0;width:100%}
+}
+
 /* ---------- List ---------- */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
@@ -191,7 +232,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   .slider{flex-basis:100%}
 }
 
-#pdfModal .mbox{height:auto;max-height:calc(100dvh - 32px)}
+#pdfModal .mbox,#authModal .mbox{height:auto;max-height:calc(100dvh - 32px)}
 .pick{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .pick-q{margin:0 0 4px;font-size:15px;font-weight:600}
 .pbtn{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:14px 16px;min-height:58px;text-align:left}
@@ -289,11 +330,15 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
     <div class="menuwrap">
       <button class="burger" id="mainBurger" aria-label="Meni" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="menu hidden" id="mainMenu" role="menu">
-        <button data-act="new" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nov vnos</button>
+        <div class="who hidden" id="whoLine"></div>
+        <button data-act="new" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nov vnos<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <button data-act="pdfAll" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span>Izvozi PDF</span></button>
         <hr>
-        <button data-act="backup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Varnostna kopija</button>
-        <button data-act="import" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Uvozi iz kopije</button>
+        <button data-act="backup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Varnostna kopija<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+        <button data-act="import" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Uvozi iz kopije<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+        <hr>
+        <button data-act="admin" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Skrbnik<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+        <button data-act="logout" role="menuitem" class="hidden" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Odjava</button>
       </div>
     </div>
     <input type="file" id="fImport" accept="application/json,.json" class="hidden">
@@ -320,17 +365,27 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
         <div class="menuwrap">
           <button class="burger" id="viewBurger" aria-label="Možnosti" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
           <div class="menu hidden" id="viewMenu" role="menu">
-            <button data-act="edit" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Uredi</button>
+            <button data-act="edit" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Uredi<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
             <button data-act="pdf" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Izvozi PDF</button>
             <button data-act="png" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Izvozi sliko</button>
-            <button data-act="dup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Podvoji</button>
+            <button data-act="dup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Podvoji<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
             <hr>
-            <button data-act="del" class="danger" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Izbriši</button>
+            <button data-act="del" class="danger" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Izbriši<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
           </div>
         </div>
       </div>
       <p class="trnote hidden" id="trNote"><i></i><span>Prevajam vsebino …</span></p>
       <div class="pcwrap" id="viewCard" data-noi18n></div>
+    </section>
+
+    <section id="vAdmin" class="hidden">
+      <div class="ahead">
+        <button class="btn" id="aBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Nazaj</button>
+        <h2>Skrbnik</h2>
+        <span class="me" id="aMe"></span>
+        <button class="btn small" id="aRefresh">Osveži</button>
+      </div>
+      <div id="aBody" data-noi18n></div>
     </section>
 
     <section id="vEdit" class="editor hidden">
@@ -446,6 +501,21 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
     </div>
   </div>
 </div>
+<div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="mbox" style="max-width:420px;height:auto">
+    <div class="mhead"><h3 id="authTitle">Varnostna koda</h3><button class="tb" data-au="close" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="authf" id="authForm" autocomplete="off">
+      <p style="margin:0;font-size:14px;line-height:1.45">Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime.</p>
+      <label class="f">Varnostna koda<input class="inp" id="auCode" type="password" inputmode="numeric" autocomplete="off"></label>
+      <label class="f">Ime in priimek<input class="inp" id="auName" autocomplete="name" placeholder="npr. Ana Novak"></label>
+      <p class="err" id="auErr" role="alert"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn" type="button" data-au="close">Prekliči</button>
+        <button class="btn primary" type="submit">Potrdi</button>
+      </div>
+    </form>
+  </div>
+</div>
 <div id="stage" aria-hidden="true" data-noi18n></div>
 <div id="print" data-noi18n></div>
 <div class="toast hidden" id="toast" role="status"></div>
@@ -512,7 +582,14 @@ const EN = {
  'Uvoz končan.':'Import complete.','Uvoz ni uspel.':'Import failed.',
  'V tem brskalniku je shranjenih {n} jedi iz prejšnje različice. Jih prenesem v skupno bazo?':'This browser has {n} dishes from the previous version. Move them to the shared database?',
  'Prevod ni uspel – prikazana je slovenščina.':'Translation failed – showing Slovenian.',
- 'Deska podolgovata':'Long board','Košarica':'Basket','Omačnica':'Sauce dish','Krožnik hrapav':'Textured plate','Krožnik okrogel':'Round plate','Velika omačnica':'Large sauce bowl','Posoda, rjava':'Bowl, brown','Posoda, modra':'Bowl, blue','Deska':'Board','Kozarec na peclju':'Stemmed glass','Shot kozarec':'Shot glass'
+ 'Deska podolgovata':'Long board','Košarica':'Basket','Omačnica':'Sauce dish','Krožnik hrapav':'Textured plate','Krožnik okrogel':'Round plate','Velika omačnica':'Large sauce bowl','Posoda, rjava':'Bowl, brown','Posoda, modra':'Bowl, blue','Deska':'Board','Kozarec na peclju':'Stemmed glass','Shot kozarec':'Shot glass',
+ 'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
+ 'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime.':'To add, edit, delete or transfer, enter the security code and your name.',
+ 'Napačna koda.':'Wrong code.','Vpiši svoje ime.':'Enter your name.','Prijavljen: {name}':'Signed in: {name}','Odjavljen.':'Signed out.','Pozdravljen, {name}.':'Welcome, {name}.',
+ 'Recepti':'Recipes','Vsa dejanja':'All actions','Naziv ':'Name ','Ustvaril':'Created by','Zadnja sprememba':'Last change','Sprememb':'Changes','Zgodovina':'History',
+ 'dodal':'added','uredil':'edited','izbrisal':'deleted','podvojil':'duplicated','uvozil':'imported','prenesel kopijo':'downloaded backup',
+ 'Ni podatka':'No data','Še ni zabeleženih dejanj.':'No actions logged yet.','Nalagam dnevnik …':'Loading log …','Dnevnika ni bilo mogoče naložiti.':'The log could not be loaded.',
+ 'zadnjih {n}':'last {n}','{n} receptov':'{n} recipes','prej: {name}':'before: {name}'
 };
 let LANG = (() => { try{ return localStorage.getItem('ponudba.lang') === 'en' ? 'en' : 'sl'; }catch(e){ return 'sl'; } })();
 function t(s, vars){
@@ -555,7 +632,8 @@ function applyStatic(){
 }
 function setLang(l){
   LANG = l; try{ localStorage.setItem('ponudba.lang', l); }catch(e){}
-  applyStatic(); setStatus(lastStatus[0], lastStatus[1]); renderList();
+  applyStatic(); setStatus(lastStatus[0], lastStatus[1]); renderMe(); renderList();
+  if(!$('#vAdmin').classList.contains('hidden')){ renderAdmin(); if(ME) $('#aMe').textContent = t('Prijavljen: {name}', {name: ME.name}); }
   if(viewId && !$('#vView').classList.contains('hidden')) renderView();
   if(cur && !$('#vEdit').classList.contains('hidden')){ syncText(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderIcons(); renderPhoto(); $('#eTitle').textContent = t(cur._new ? 'Nov vnos' : 'Uredi'); }
 }
@@ -605,6 +683,88 @@ function shown(d){
     ing: toArr(tr.ing).map(r => ({name:r.name||'', qty:r.qty||''})), steps: toArr(tr.steps), deco: toArr(tr.deco)};
 }
 
+/* ===== Skrbnik: varnostna koda, ime, dnevnik sprememb ===== */
+const CODE_HASH = 'fgfnnxc';
+let ME = (() => { try{ return JSON.parse(sessionStorage.getItem('ponudba.me') || 'null'); }catch(e){ return null; } })();
+function renderMe(){
+  document.body.classList.toggle('unlocked', !!ME);
+  $('#whoLine').classList.toggle('hidden', !ME); $('#logoutBtn').classList.toggle('hidden', !ME);
+  if(ME) $('#whoLine').textContent = t('Prijavljen: {name}', {name: ME.name});
+}
+let authResolve = null;
+function requireAuth(){
+  if(ME) return Promise.resolve(true);
+  $('#auCode').value = ''; $('#auErr').textContent = '';
+  try{ $('#auName').value = localStorage.getItem('ponudba.lastName') || ''; }catch(e){}
+  $('#authModal').classList.remove('hidden'); setTimeout(() => $('#auCode').focus(), 30);
+  return new Promise(r => authResolve = r);
+}
+function closeAuth(ok){ $('#authModal').classList.add('hidden'); const r = authResolve; authResolve = null; r && r(ok); }
+$('#authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = $('#auCode').value.trim(), name = $('#auName').value.trim().replace(/\s+/g,' ');
+  if(hashStr('ponudba:' + code) !== CODE_HASH){ $('#auErr').textContent = t('Napačna koda.'); $('#auCode').select(); return; }
+  if(name.length < 2){ $('#auErr').textContent = t('Vpiši svoje ime.'); $('#auName').focus(); return; }
+  ME = {name}; try{ sessionStorage.setItem('ponudba.me', JSON.stringify(ME)); localStorage.setItem('ponudba.lastName', name); }catch(err){}
+  renderMe(); toast(t('Pozdravljen, {name}.', {name})); closeAuth(true);
+});
+$('#authModal').addEventListener('click', e => { if(e.target === $('#authModal') || e.target.closest('[data-au="close"]')) closeAuth(false); });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#authModal').classList.contains('hidden')) closeAuth(false); });
+function logout(){ ME = null; try{ sessionStorage.removeItem('ponudba.me'); }catch(e){} renderMe(); toast('Odjavljen.'); if(!$('#vAdmin').classList.contains('hidden') || !$('#vEdit').classList.contains('hidden')) showList(); }
+function logAction(action, d){
+  const e = {at: Date.now(), who: ME ? ME.name : '?', action, itemId: d ? d.id : null, itemName: d ? (d.name || '') : null};
+  return api('log', 'POST', e).catch(() => {});
+}
+
+/* skrbniški pregled */
+const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo'};
+const fmtTime = ms => ms ? new Date(ms).toLocaleString(LANG==='en' ? 'en-GB' : 'sl-SI', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
+let logData = null;
+async function openAdmin(){
+  if(!await requireAuth()) return;
+  viewId = null; show('#vAdmin'); $('#aMe').textContent = t('Prijavljen: {name}', {name: ME.name});
+  await loadLog();
+}
+async function loadLog(){
+  $('#aBody').innerHTML = `<div class="empty"><b>${t('Nalagam dnevnik …')}</b></div>`;
+  try{
+    const r = await api('log', 'GET');
+    logData = Object.values(r || {}).filter(x => x && x.at).sort((a,b) => b.at - a.at);
+  }catch(e){ logData = null; $('#aBody').innerHTML = `<div class="empty"><b>${t('Dnevnika ni bilo mogoče naložiti.')}</b></div>`; return; }
+  renderAdmin();
+}
+function renderAdmin(){
+  if(!logData) return;
+  const byItem = new Map(); logData.forEach(e => { if(!e.itemId) return; if(!byItem.has(e.itemId)) byItem.set(e.itemId, []); byItem.get(e.itemId).push(e); });
+  const li = e => `<li><time>${fmtTime(e.at)}</time><b>${esc(e.who)}</b><span class="act ${esc(e.action)}">${t(ACT[e.action] || e.action)}</span>${e.itemName != null && e.itemId ? `<span>${esc(e.itemName)}</span>` : ''}</li>`;
+  const rows = sorted([...dishes]).map(d => {
+    const h = byItem.get(d.id) || [];
+    const creator = d.createdBy || (h.length ? h[h.length-1].who : '');
+    const createdAt = d.createdAt || (h.length ? h[h.length-1].at : 0);
+    return `<tr class="row">
+      <td><span class="n">${esc(d.name)}</span><span class="sm">${[t(CAT[d.cat]||''), t(STATION[d.station]||'')].filter(Boolean).join(' · ')}</span></td>
+      <td data-l="${t('Ustvaril')}">${creator ? esc(creator) : `<span class="none">${t('Ni podatka')}</span>`}<span class="sm">${createdAt ? fmtTime(createdAt) : ''}</span></td>
+      <td data-l="${t('Zadnja sprememba')}">${d.updatedBy ? esc(d.updatedBy) : `<span class="none">${t('Ni podatka')}</span>`}<span class="sm">${fmtTime(d.updated)}</span></td>
+      <td class="num" data-l="${t('Sprememb')}">${h.length}</td>
+      <td>${h.length ? `<button class="btn small" data-hist="${d.id}" aria-expanded="false">${t('Zgodovina')}</button>` : ''}</td>
+    </tr>
+    <tr class="hist hidden" id="h-${d.id}"><td colspan="5"><ul>${h.map(li).join('')}</ul></td></tr>`;
+  }).join('');
+  const last = logData.slice(0, 200);
+  $('#aBody').innerHTML = `
+    <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
+      <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="asec"><h3>${t('Vsa dejanja')}<span>${t('zadnjih {n}', {n: last.length})}</span></h3>
+      ${last.length ? `<ul class="loglist hist" style="list-style:none;margin:0">${last.map(li).join('')}</ul>` : `<p style="padding:14px 16px;margin:0;color:var(--muted)">${t('Še ni zabeleženih dejanj.')}</p>`}</div>`;
+}
+$('#aBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-hist]'); if(!b) return;
+  const row = $('#h-' + CSS.escape(b.dataset.hist)); const open = row.classList.toggle('hidden') === false;
+  b.setAttribute('aria-expanded', open);
+});
+$('#aBack').onclick = () => showList();
+$('#aRefresh').onclick = loadLog;
+
 const CAT = {hrana:'Hrana', pijaca:'Pijača'};
 const STATION = {kuhinja:'Kuhinja', sank:'Šank'};
 function normStation(s){ s = String(s||'').trim().toLowerCase(); if(s==='kuhinja') return 'kuhinja'; if(s==='sank'||s==='šank') return 'sank'; return ''; }
@@ -637,19 +797,21 @@ function norm(id, d){
   x.serveIcons = toArr(d.serveIcons);
   ['ingText','stepsText','decoText','serveText','name','desc','num'].forEach(k => x[k] = x[k] || '');
   x.station = normStation(d.station);
+  x.createdBy = d.createdBy || ''; x.updatedBy = d.updatedBy || ''; x.createdAt = d.createdAt || 0;
   return x;
 }
 function rebuild(){
   dishes = Object.entries(raw || {}).filter(([,d]) => d && typeof d === 'object').map(([id,d]) => norm(id,d));
   try{ localStorage.setItem(CACHE_KEY, JSON.stringify(raw)); }catch(e){}
   renderList();
+  if(!$('#vAdmin').classList.contains('hidden')) renderAdmin();
   if(viewId){
     if(dishes.find(d=>d.id===viewId)) renderView();
     else if(!$('#vView').classList.contains('hidden')){ toast('Ta vnos je nekdo izbrisal.'); showList(); }
   }
 }
 function toStore(d){
-  const o = {...d}; delete o.id; delete o._new; delete o._stTouched; delete o._photo; delete o._photoChanged;
+  const o = {...d}; delete o.id; delete o._new; delete o._stTouched; delete o._src; delete o._photo; delete o._photoChanged;
   o.ing = d.ing.filter(r => r.name || r.qty); o.steps = d.steps.filter(Boolean); o.deco = d.deco.filter(Boolean);
   return o;
 }
@@ -765,23 +927,27 @@ function closeMenus(){ document.querySelectorAll('.menu').forEach(m=>m.classList
 document.addEventListener('click', e => { if(!e.target.closest('.menuwrap')) closeMenus(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenus(); });
 bindMenu($('#langBtn'), $('#langMenu'), act => setLang(act));
-bindMenu($('#mainBurger'), $('#mainMenu'), act => {
+bindMenu($('#mainBurger'), $('#mainMenu'), async act => {
+  if(act==='pdfAll') return openPdfPick();
+  if(act==='admin') return openAdmin();
+  if(act==='logout') return logout();
+  if(!await requireAuth()) return;
   if(act==='new') openEditor(null);
-  if(act==='pdfAll') openPdfPick();
   if(act==='backup') backup();
   if(act==='import') $('#fImport').click();
 });
-bindMenu($('#viewBurger'), $('#viewMenu'), act => {
+bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
   const d = dishes.find(x=>x.id===viewId); if(!d) return;
+  if(act==='pdf') return exportPdf([[d]]);
+  if(act==='png') return exportPng(d);
+  if(!await requireAuth()) return;
   if(act==='edit') openEditor(d.id);
-  if(act==='pdf') exportPdf([[d]]);
-  if(act==='png') exportPng(d);
   if(act==='dup') duplicate(d);
   if(act==='del') delDish(d);
 });
 
 /* ===== Seznam ===== */
-function show(v){ ['#vList','#vView','#vEdit'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus(); }
+function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus(); }
 function showList(){ viewId = null; show('#vList'); }
 function renderList(){
   const list = visible();
@@ -1045,11 +1211,14 @@ async function saveDish(){
   if(!cur.cat){ toast('Izberi kategorijo: hrana ali pijača.'); $('#fCat button').focus(); return; }
   if(!cur.name){ toast('Vpiši naziv.'); $('#fName').focus(); return; }
   if(!cur.station){ toast('Izberi postajo: kuhinja ali šank.'); $('#fStation button').focus(); return; }
+  if(!await requireAuth()) return;
   if(cur._photoChanged) cur.photoV = cur._photo ? Date.now() : 0;
-  cur.updated = Date.now();
+  cur.updated = Date.now(); cur.updatedBy = ME.name;
+  if(cur._new){ cur.createdBy = ME.name; cur.createdAt = cur.updated; }
   busy(true,'Shranjujem …');
   try{
     await saveItem(cur);
+    logAction(cur._new ? 'create' : 'edit', cur);
     if(cur._photoChanged && cur._photo) photoCache.set(cur.id, {v:cur.photoV, p:Promise.resolve(cur._photo)});
     toast(cur._new ? 'Dodano.' : 'Shranjeno.');
     const id = cur.id; cur = null; openView(id);
@@ -1064,17 +1233,18 @@ async function saveDish(){
 
 async function duplicate(d){
   const c = JSON.parse(JSON.stringify(d)); c.id = uid(); c.name = d.name + ' (kopija)'; c.updated = Date.now();
+  c.createdBy = c.updatedBy = ME ? ME.name : ''; c.createdAt = c.updated;
   busy(true,'Podvajam …');
   try{
     if(d.photoV){ c._photo = await getPhoto(d); c._photoChanged = !!c._photo; c.photoV = c._photo ? Date.now() : 0; }
-    await saveItem(c); toast('Podvojeno.'); openView(c.id);
+    await saveItem(c); logAction('duplicate', c); toast('Podvojeno.'); openView(c.id);
   }catch(e){ toast('Podvajanje ni uspelo.'); }
   busy(false);
 }
 async function delDish(d){
   if(!ask('Izbrišem »{name}«? Izbrisano bo za vse, tega ni mogoče razveljaviti.', {name: d.name || t('Brez naziva')})) return;
   busy(true,'Brišem …');
-  try{ await deleteItem(d.id); toast('Izbrisano.'); showList(); }
+  try{ await deleteItem(d.id); logAction('delete', d); toast('Izbrisano.'); showList(); }
   catch(e){ toast('Brisanje ni uspelo.'); }
   busy(false);
 }
@@ -1165,7 +1335,7 @@ async function backup(){
     const photos = await api('photos').catch(()=>null) || {};
     const blob = new Blob([JSON.stringify({app:'ponudba',v:2,items:raw,photos})], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'ponudba-kopija-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
+    a.download = 'ponudba-kopija-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); logAction('backup', null);
     setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
   }catch(e){ toast('Kopije ni bilo mogoče narediti.'); }
   busy(false);
@@ -1183,7 +1353,7 @@ $('#fImport').addEventListener('change', async e => {
   try{
     if(replace){ await api('photos','PUT',photos); await api('items','PUT',items); }
     else { for(const [id,d] of Object.entries(items)){ const nid = raw[id] ? uid() : id; if(photos[id]) await api(`photos/${nid}`,'PUT',photos[id]); await api(`items/${nid}`,'PUT',d); } }
-    photoCache.clear(); toast('Uvoz končan.');
+    photoCache.clear(); logAction('import', null); toast('Uvoz končan.');
   }catch(err){ toast('Uvoz ni uspel.'); }
   busy(false);
 });
@@ -1191,6 +1361,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 applyStatic();
+renderMe();
 rebuild();
 connect();
 </script>
