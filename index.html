@@ -75,6 +75,21 @@ main{max-width:1180px;margin:0 auto;padding:20px}
 .dmeta{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .dicons{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
 .dicons img{width:40px;height:34px;object-fit:contain}
+.pcwrap{border-radius:8px}
+@media (max-width:560px){
+  main{padding:14px 12px}
+  .top-in{padding:10px 12px}
+  .brand b{font-size:22px}
+  .status span{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dbody{padding:10px}
+  .dbody h3{font-size:16px}
+  .dicons img{width:30px;height:26px}
+  .toolbar .seg{width:100%}
+  .toolbar .seg button{flex:1}
+  .search{flex-basis:100%}
+  .pcwrap{border-left:0;border-right:0;border-radius:0;margin:0 -12px}
+}
 .empty{border:2px dashed var(--line);border-radius:10px;padding:48px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 
@@ -101,7 +116,21 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .r .num{font-family:var(--mono);font-weight:700;color:var(--accent);width:26px;flex-shrink:0;text-align:right}
 .r .inp{flex:1;min-width:0}
 .r .inp.qty{flex:0 0 130px}
-@media (max-width:520px){.r .inp.qty{flex-basis:90px}}
+.r .rb{display:flex;flex-shrink:0}
+.inp.grow{resize:none;overflow:hidden;line-height:1.4;min-height:42px;display:block}
+@media (max-width:560px){
+  .sec{padding:14px 14px}
+  .r{flex-wrap:wrap;gap:6px;align-items:flex-start}
+  .r .inp,.r .inp.qty{flex:1 1 0;min-width:0}
+  .r [data-f="name"]{flex-basis:100%}
+  .r [data-mv]{display:none}
+  .r .ib{width:42px;height:42px}
+  .r .num{width:24px;text-align:left;padding-top:10px}
+  .sec-h .seg{width:100%}
+  .sec-h .seg button{flex:1}
+  .ehead h2{font-size:22px}
+  .ehead{position:sticky;top:71px;z-index:5;background:var(--paper);padding:8px 0;margin-top:-8px}
+}
 .ib{border:1.5px solid transparent;background:transparent;border-radius:6px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
 .ib:hover{background:var(--tint);color:var(--ink)}
 .ib:disabled{opacity:.3;cursor:default}
@@ -146,6 +175,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .pc .stp{display:flex;gap:10px;padding:.4em 0;border-bottom:1px solid var(--line);line-height:1.4}
 .pc .stp i{font-style:normal;font-family:var(--mono);font-size:1.15em;font-weight:700;color:var(--accent);width:24px;flex-shrink:0}
 .pc .dec{display:flex;gap:6px;line-height:1.4;padding:.15em 0}
+.pc .decb{display:flex;flex-direction:column;gap:6px}
 .pc .dec i{font-style:normal;color:var(--accent);font-weight:800}
 .pc .txt{white-space:pre-line;line-height:1.45;margin:0}
 .pc-s{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px}
@@ -155,13 +185,28 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .pc-s .ic img{width:62px;height:52px;object-fit:contain}
 .pc-s p{margin:0;line-height:1.45;flex:1;min-width:0;white-space:pre-line}
 .pc .none{color:var(--muted)}
-@container (max-width:680px){
-  .pc{padding:18px 16px}
-  .pc-g,.pc-g.n2{grid-template-columns:minmax(0,1fr);gap:18px}
-  .pc-h{flex-direction:column;align-items:flex-start}
-  .pc-s{flex-wrap:wrap}
-  .pc-s h2{width:100%}
-  .pc .ph{max-height:none}
+/* tablica: fotografija in dekoracija v svoji vrsti, spodaj sestavine in postopek */
+@container (max-width:880px){
+  .pc{--fs:15px;padding:22px 22px}
+  .pc-g.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-g.n3 > .pc-c:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+  .pc-g.n3 > .pc-c:first-child .ph{margin:0;max-height:260px}
+  .pc .ph{max-height:300px}
+}
+/* telefon: vse v en stolpec, večje besedilo za branje v kuhinji */
+@container (max-width:560px){
+  .pc{--fs:16px;padding:18px 16px;gap:16px}
+  .pc-h{flex-direction:column;align-items:flex-start;gap:8px}
+  .pc-h .t{flex-direction:column;align-items:flex-start;gap:4px}
+  .pc-h h1{font-size:28px}
+  .pc-g,.pc-g.n2,.pc-g.n3{grid-template-columns:minmax(0,1fr);gap:20px}
+  .pc-g.n3 > .pc-c:first-child{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pc .ph,.pc-g.n3 > .pc-c:first-child .ph{max-height:none}
+  .pc h2{font-size:16px}
+  .pc .stp i{width:28px}
+  .pc-s{flex-direction:column;gap:12px}
+  .pc-s h2{width:auto}
+  .pc-s .ic{width:84px}
 }
 
 /* ---------- Export ---------- */
@@ -239,13 +284,13 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 
       <div class="sec">
         <div class="sec-h"><h3>Osnovno</h3></div>
-        <div class="f" style="margin-bottom:12px">Kategorija <span class="req" aria-hidden="true">*</span>
+        <div class="f" style="margin-bottom:12px"><span>Kategorija <span class="req" aria-hidden="true">*</span></span>
           <div class="seg" role="group" aria-label="Kategorija" id="fCat" style="align-self:flex-start">
             <button type="button" data-cat="hrana">Hrana</button><button type="button" data-cat="pijaca">Pijača</button>
           </div>
         </div>
         <div class="row2" style="margin-bottom:12px">
-          <label class="f">Naziv <span class="req" aria-hidden="true">*</span><input class="inp" id="fName" placeholder="npr. Šmorn"></label>
+          <label class="f"><span>Naziv <span class="req" aria-hidden="true">*</span></span><input class="inp" id="fName" placeholder="npr. Šmorn"></label>
           <label class="f">Postaja<input class="inp" id="fStation" placeholder="npr. Friteza, Šank, Hladna kuhinja"></label>
         </div>
         <div class="row2">
@@ -545,7 +590,7 @@ function card(d, live){
   const deco = listOrText('deco', s => `<div class="dec"><i>—</i><span>${esc(s)}</span></div>`);
   const ics = d.serveIcons.map(iconById).filter(Boolean).map(i => `<div class="ic"><img src="${i.src}" alt="">${esc(i.name)}</div>`).join('');
   const photo = d.photoV ? (live ? `<div class="ph" data-phbox><img data-ph="${d.id}" alt="Fotografija: ${esc(d.name)}"></div>` : (d._src ? `<div class="ph"><img src="${d._src}" alt=""></div>` : '')) : '';
-  const col1 = photo + (deco ? `<h2>Dekoracija</h2>${deco}` : '');
+  const col1 = photo + (deco ? `<div class="decb"><h2>Dekoracija</h2>${deco}</div>` : '');
   const cols = [col1, ing ? `<h2>Sestavine</h2>${ing}` : '', steps ? `<h2>Postopek</h2>${steps}` : ''].filter(Boolean);
   return `<div class="pc">
     <div class="pc-h"><div class="t">${d.num?`<span class="n">${esc(d.num)}</span>`:''}<h1>${esc(d.name)}</h1>${d.desc?`<span class="d">${esc(d.desc)}</span>`:''}</div>
@@ -603,9 +648,10 @@ function renderRows(k){
   const arr = cur[k];
   $('#'+k+'Rows').innerHTML = arr.map((v,i) => k==='ing'
     ? `<div class="r"><input class="inp" data-k="ing" data-i="${i}" data-f="name" value="${esc(v.name)}" placeholder="Sestavina" aria-label="Sestavina ${i+1}">
-       <input class="inp qty" data-k="ing" data-i="${i}" data-f="qty" value="${esc(v.qty)}" placeholder="Količina" aria-label="Količina ${i+1}">${rowBtns(k,i,arr.length)}</div>`
+       <input class="inp qty" data-k="ing" data-i="${i}" data-f="qty" value="${esc(v.qty)}" placeholder="Količina" aria-label="Količina ${i+1}"><span class="rb">${rowBtns(k,i,arr.length)}</span></div>`
     : `<div class="r"><span class="num">${String(i+1).padStart(2,'0')}</span>
-       <input class="inp" data-k="${k}" data-i="${i}" value="${esc(v)}" placeholder="${k==='steps'?'Korak postopka':'Korak dekoracije'}" aria-label="Korak ${i+1}">${rowBtns(k,i,arr.length)}</div>`).join('');
+       <textarea class="inp grow" rows="1" data-k="${k}" data-i="${i}" placeholder="${k==='steps'?'Korak postopka':'Korak dekoracije'}" aria-label="Korak ${i+1}">${esc(v)}</textarea><span class="rb">${rowBtns(k,i,arr.length)}</span></div>`).join('');
+  autoGrow($('#'+k+'Rows'));
 }
 const rowBtns = (k,i,n) => `
   <button type="button" class="ib" data-mv="${k}" data-i="${i}" data-d="-1" aria-label="Premakni gor" ${i===0?'disabled':''}>${SVG.up}</button>
@@ -614,7 +660,11 @@ const rowBtns = (k,i,n) => `
 $('#vEdit').addEventListener('input', e => {
   const t = e.target, k = t.dataset.k; if(!k) return; const i = +t.dataset.i;
   if(k==='ing') cur.ing[i][t.dataset.f] = t.value; else cur[k][i] = t.value;
+  if(t.classList.contains('grow')) grow(t);
 });
+function grow(el){ el.style.height='auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
+function autoGrow(root){ requestAnimationFrame(() => root.querySelectorAll('.grow').forEach(grow)); }
+window.addEventListener('resize', () => { if(!$('#vEdit').classList.contains('hidden')) autoGrow($('#vEdit')); });
 $('#vEdit').addEventListener('keydown', e => { const t=e.target, k=t.dataset.k; if(k && e.key==='Enter'){ e.preventDefault(); addRow(k, +t.dataset.i+1); } });
 $('#vEdit').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
