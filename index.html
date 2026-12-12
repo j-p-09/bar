@@ -141,6 +141,9 @@ tr.row.open .chev{transform:rotate(180deg)}
 .cfix{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;justify-content:flex-end}
 .cfix .inp{flex:1 1 220px;max-width:340px}
 .chip.inline{position:static;align-self:flex-start}
+.gfx{margin:6px 0 16px;text-align:center}
+.gfxlink{border:0;background:none;padding:10px 12px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.gfxlink:hover{color:var(--ink)}
 
 /* ---------- List ---------- */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -658,7 +661,7 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','{n} ikon':'{n} icons','Dodaj ikono':'Add icon','Ikona':'Icon','Uredi ikono':'Edit icon','Nova ikona':'New icon','Uredi sliko':'Edit image','Zamenjaj sliko':'Replace image',
+ 'Ikone':'Icons','Grafični urejevalnik strani':'Page graphics editor','{n} ikon':'{n} icons','Dodaj ikono':'Add icon','Ikona':'Icon','Uredi ikono':'Edit icon','Nova ikona':'New icon','Uredi sliko':'Edit image','Zamenjaj sliko':'Replace image',
  'Najboljše so slike s prozornim ozadjem (PNG). Z »Uredi sliko« jo obrežeš, zavrtiš ali zrcališ.':'Images with a transparent background (PNG) work best. Use “Edit image” to crop, rotate or flip it.',
  'Ime ikone':'Icon name','Ime v angleščini (neobvezno)':'English name (optional)','npr. Round plate':'e.g. Round plate','Kategorija ikone':'Icon category','Izbriši ikono':'Delete icon','Ni slike':'No image',
  'Uporabljena v receptih: {n}':'Used in recipes: {n}','Dodaj sliko ikone.':'Add an icon image.','Vpiši ime ikone.':'Enter the icon name.',
@@ -850,16 +853,19 @@ function renderAdmin(){
   $('#aBody').innerHTML = `
     <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
       <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="asec"><h3>${t('Ikone')}<span>${t('{n} ikon', {n: ICONS.length})}</span></h3>
-      <div class="igrid">${ICONS.map(i => `<button class="itile" data-iedit="${i.id}"><span class="pen">${PENCIL}</span><img src="${i.src}" alt=""><b>${esc(iconName(i))}</b><span class="icat ${i.cat}">${t(i.cat==='oboje'?'Oboje':CAT[i.cat])}</span></button>`).join('')}
-        <button class="itile add" data-iadd>+ ${t('Dodaj ikono')}</button></div></div>
     <div class="asec"><h3>${t('Vsa dejanja')}<span>${t('zadnjih {n}', {n: last.length})}</span></h3>
-      ${last.length ? `<ul class="loglist hist" style="list-style:none;margin:0">${last.map(li).join('')}</ul>` : `<p style="padding:14px 16px;margin:0;color:var(--muted)">${t('Še ni zabeleženih dejanj.')}</p>`}</div>`;
+      ${last.length ? `<ul class="loglist hist" style="list-style:none;margin:0">${last.map(li).join('')}</ul>` : `<p style="padding:14px 16px;margin:0;color:var(--muted)">${t('Še ni zabeleženih dejanj.')}</p>`}</div>
+    <p class="gfx"><button class="gfxlink" data-gfx aria-expanded="${iconsOpen}">${t('Grafični urejevalnik strani')}</button></p>
+    ${iconsOpen ? gfxSection() : ''}`;
 }
-const openRows = new Set(); let fixing = null;
+const openRows = new Set(); let fixing = null; let iconsOpen = false;
+function gfxSection(){ return `<div class="asec" id="gfxSec"><h3>${t('Ikone')}<span>${t('{n} ikon', {n: ICONS.length})}</span></h3>
+      <div class="igrid">${ICONS.map(i => `<button class="itile" data-iedit="${i.id}"><span class="pen">${PENCIL}</span><img src="${i.src}" alt=""><b>${esc(iconName(i))}</b><span class="icat ${i.cat}">${t(i.cat==='oboje'?'Oboje':CAT[i.cat])}</span></button>`).join('')}
+        <button class="itile add" data-iadd>+ ${t('Dodaj ikono')}</button></div></div>`; }
 $('#aBody').addEventListener('click', e => {
   const ie = e.target.closest('[data-iedit]'); if(ie) return openIconEditor(ie.dataset.iedit);
   if(e.target.closest('[data-iadd]')) return openIconEditor(null);
+  if(e.target.closest('[data-gfx]')){ iconsOpen = !iconsOpen; renderAdmin(); if(iconsOpen) document.getElementById('gfxSec')?.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   const fx = e.target.closest('[data-fix]');
   if(fx){ fixing = fx.dataset.fix; renderAdmin(); $(`[data-cfix="${CSS.escape(fixing)}"] input`)?.focus(); return; }
   if(e.target.closest('[data-cfixcancel]')){ fixing = null; renderAdmin(); return; }
@@ -1155,7 +1161,7 @@ bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
 
 /* ===== Seznam ===== */
 function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus();
-  if(v !== '#vAdmin'){ closeIconEditor(); openRows.clear(); fixing = null; }
+  if(v !== '#vAdmin'){ closeIconEditor(); openRows.clear(); fixing = null; iconsOpen = false; }
   if(v !== '#vEdit' && v !== '#vAdmin') endAuth(); }
 function showList(){ viewId = null; show('#vList'); }
 function renderList(){
