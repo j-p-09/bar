@@ -1133,7 +1133,7 @@ async function maybeMigrate(){
 let tt;
 function toast(msg){ const el=$('#toast'); el.textContent=t(msg); el.classList.remove('hidden'); clearTimeout(tt); tt=setTimeout(()=>el.classList.add('hidden'),4500); }
 function busy(on, text){ $('#busy').textContent = t(text || 'Pripravljam …'); $('#busy').classList.toggle('hidden', !on); }
-const CAT_ORDER = {pijaca:0, hrana:1};
+const CAT_ORDER = {hrana:0, pijaca:1};
 function sorted(list){ return list.sort((a,b)=> ((CAT_ORDER[a.cat] ?? 2) - (CAT_ORDER[b.cat] ?? 2)) || (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
 function visible(){
   const q = $('#q').value.trim().toLowerCase();
