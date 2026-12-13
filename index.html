@@ -274,6 +274,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 #pdfModal .mbox,#authModal .mbox{height:auto;max-height:calc(100dvh - 32px)}
 .pick{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .pick-q{margin:0 0 4px;font-size:15px;font-weight:600}
+.pkopt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .pbtn{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:14px 16px;min-height:58px;text-align:left}
 .pbtn b{font-size:18px;font-weight:800}
 .pbtn span{font-family:var(--mono);font-size:12px;color:var(--muted)}
@@ -447,7 +448,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
         </div>
         <div class="row2">
           <label class="f">Kratek opis<input class="inp" id="fDesc" placeholder="npr. topel, posut s sladkorjem"></label>
-          <label class="f">Številka<input class="inp" id="fNum" placeholder="npr. 01"></label>
+          <label class="f">Številka<input class="inp" id="fNum" placeholder="npr. 01" aria-describedby="numHint"><span id="numHint" data-noi18n style="font-size:12.5px;font-weight:500;color:var(--muted)"></span></label>
         </div>
       </div>
 
@@ -532,6 +533,10 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   <div class="mbox" style="max-width:520px;height:auto">
     <div class="mhead"><h3 id="pdfTitle">Izvozi PDF</h3><button class="tb" data-pk="close" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="pick">
+      <div class="pkopt">
+        <span class="pick-q" style="margin:0">Fotografije v PDF</span>
+        <div class="seg sm" role="group" aria-label="Fotografije v PDF" id="pkPhotos"><button type="button" data-ph="1">Z fotografijami</button><button type="button" data-ph="0">Brez fotografij</button></div>
+      </div>
       <p class="pick-q">Za katero postajo pripravljaš navodila?</p>
       <button class="pbtn" data-pk="kuhinja"><b>Kuhinja</b><span id="pkK"></span></button>
       <button class="pbtn" data-pk="sank"><b>Šank</b><span id="pkS"></span></button>
@@ -661,7 +666,8 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Grafični urejevalnik strani':'Page graphics editor','{n} ikon':'{n} icons','Dodaj ikono':'Add icon','Ikona':'Icon','Uredi ikono':'Edit icon','Nova ikona':'New icon','Uredi sliko':'Edit image','Zamenjaj sliko':'Replace image',
+ 'Ikone':'Icons','Fotografije v PDF':'Photos in PDF','Z fotografijami':'With photos','Brez fotografij':'Without photos','Izberi kategorijo, da vidiš zadnjo številko.':'Choose a category to see the last number.','pri pijači':'for drinks','pri hrani':'for food',
+ 'Zadnja številka {where}: {n}':'Last number {where}: {n}','{where} še ni nobene številke.':'No numbers yet {where}.','Grafični urejevalnik strani':'Page graphics editor','{n} ikon':'{n} icons','Dodaj ikono':'Add icon','Ikona':'Icon','Uredi ikono':'Edit icon','Nova ikona':'New icon','Uredi sliko':'Edit image','Zamenjaj sliko':'Replace image',
  'Najboljše so slike s prozornim ozadjem (PNG). Z »Uredi sliko« jo obrežeš, zavrtiš ali zrcališ.':'Images with a transparent background (PNG) work best. Use “Edit image” to crop, rotate or flip it.',
  'Ime ikone':'Icon name','Ime v angleščini (neobvezno)':'English name (optional)','npr. Round plate':'e.g. Round plate','Kategorija ikone':'Icon category','Izbriši ikono':'Delete icon','Ni slike':'No image',
  'Uporabljena v receptih: {n}':'Used in recipes: {n}','Dodaj sliko ikone.':'Add an icon image.','Vpiši ime ikone.':'Enter the icon name.',
@@ -803,7 +809,8 @@ $('#authModal').addEventListener('click', e => { if(e.target === $('#authModal')
 document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#authModal').classList.contains('hidden')) closeAuth(false); });
 function logAction(action, d, who){
   const e = {at: Date.now(), who: who || (ME ? ME.name : '?'), action, itemId: d ? d.id : null, itemName: d ? (d.name || '') : null};
-  return api('log', 'POST', e).catch(() => {});
+  if(logData){ logData.unshift(e); if(!$('#vAdmin').classList.contains('hidden')) renderAdmin(); }
+  return api('log', 'POST', e).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => api('log', 'POST', e)).catch(() => {}));
 }
 
 /* skrbniški pregled */
@@ -888,7 +895,6 @@ $('#aBody').addEventListener('submit', async e => {
     else {
       await api(`items/${id}`, 'PATCH', {createdBy: name, creatorSetBy: who, creatorSetAt: Date.now()});
       logAction('creator', {id, name: d.name}, who); fixing = null; toast('Shranjeno.');
-      setTimeout(loadLog, 300);
     }
   }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
   busy(false);
@@ -936,7 +942,7 @@ $('#iconModal').addEventListener('click', async e => {
     try{
       await api(`icons/${icur.id}`, 'PUT', {name: icur.name, nameEn: icur.nameEn, cat: icur.cat, src: icur.src, order: icur.order ?? 0, updated: Date.now(), updatedBy: who});
       logAction(icur._new ? 'icon-add' : 'icon-edit', {id: icur.id, name: icur.name}, who);
-      toast(icur._new ? 'Dodano.' : 'Shranjeno.'); closeIconEditor(); setTimeout(loadLog, 300);
+      toast(icur._new ? 'Dodano.' : 'Shranjeno.'); closeIconEditor();
     }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
     busy(false); return;
   }
@@ -948,7 +954,7 @@ $('#iconModal').addEventListener('click', async e => {
       if(icur.builtin) await api(`icons/${icur.id}`, 'PUT', {deleted: true, updated: Date.now(), updatedBy: who});
       else await api(`icons/${icur.id}`, 'DELETE');
       logAction('icon-delete', {id: icur.id, name: icur.name}, who);
-      toast('Izbrisano.'); closeIconEditor(); setTimeout(loadLog, 300);
+      toast('Izbrisano.'); closeIconEditor();
     }catch(err){ toast('Brisanje ni uspelo.'); }
     busy(false);
   }
@@ -998,6 +1004,7 @@ function rebuild(){
   try{ localStorage.setItem(CACHE_KEY, JSON.stringify(raw)); }catch(e){}
   renderList();
   if(!$('#vAdmin').classList.contains('hidden')) renderAdmin();
+  if(cur && !$('#vEdit').classList.contains('hidden')) renderNumHint();
   if(viewId){
     if(dishes.find(d=>d.id===viewId)) renderView();
     else if(!$('#vView').classList.contains('hidden')){ toast('Ta vnos je nekdo izbrisal.'); showList(); }
@@ -1126,7 +1133,8 @@ async function maybeMigrate(){
 let tt;
 function toast(msg){ const el=$('#toast'); el.textContent=t(msg); el.classList.remove('hidden'); clearTimeout(tt); tt=setTimeout(()=>el.classList.add('hidden'),4500); }
 function busy(on, text){ $('#busy').textContent = t(text || 'Pripravljam …'); $('#busy').classList.toggle('hidden', !on); }
-function sorted(list){ return list.sort((a,b)=> (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
+const CAT_ORDER = {pijaca:0, hrana:1};
+function sorted(list){ return list.sort((a,b)=> ((CAT_ORDER[a.cat] ?? 2) - (CAT_ORDER[b.cat] ?? 2)) || (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
 function visible(){
   const q = $('#q').value.trim().toLowerCase();
   return sorted(dishes.filter(d => (tab==='all' || d.cat===tab) && (!q || [d.name,STATION[d.station]||'',t(STATION[d.station]||''),d.desc,d.num].join(' ').toLowerCase().includes(q))));
@@ -1239,7 +1247,15 @@ function openEditor(id){
 }
 function renderStation(){ $('#fStation').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st===cur.station)); }
 $('#fStation').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cur.station=b.dataset.st; cur._stTouched=true; renderStation(); });
-function renderCat(){ $('#fCat').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat===cur.cat)); }
+function renderCat(){ $('#fCat').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat===cur.cat)); renderNumHint(); }
+function renderNumHint(){
+  const el = $('#numHint'); if(!cur) return;
+  if(!cur.cat){ el.textContent = t('Izberi kategorijo, da vidiš zadnjo številko.'); return; }
+  const nums = dishes.filter(d => d.cat === cur.cat && d.id !== cur.id && d.num).map(d => d.num)
+    .sort((a,b) => a.localeCompare(b, 'sl', {numeric:true}));
+  const label = t(cur.cat === 'pijaca' ? 'pri pijači' : 'pri hrani');
+  el.textContent = nums.length ? t('Zadnja številka {where}: {n}', {where: label, n: nums[nums.length-1]}) : t('{where} še ni nobene številke.', {where: LANG === 'en' ? label : label.charAt(0).toUpperCase() + label.slice(1)});
+}
 $('#fCat').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cur.cat=b.dataset.cat; renderCat(); iconFilter='cat'; renderIcons();
   if(cur._new && !cur._stTouched){ cur.station = cur.cat==='pijaca' ? 'sank' : 'kuhinja'; renderStation(); } });
 function renderPhoto(){ $('#pPrev').innerHTML = cur._photo ? `<img src="${cur._photo}" alt="${t('Fotografija')}">` : t('Ni fotografije'); $('#bPhotoEdit').classList.toggle('hidden', !cur._photo); $('#bPhotoDel').classList.toggle('hidden', !cur._photo); }
@@ -1489,13 +1505,14 @@ async function waitImgs(root){
   await Promise.all([...root.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => im.onload = im.onerror = r)));
   if(document.fonts) await document.fonts.ready;
 }
-async function exportPdf(groups){
+async function exportPdf(groups, opts){
+  const withPh = !opts || opts.photos !== false;
   groups = groups.filter(g => g.length);
   const list = groups.flat();
   if(!list.length){ toast('Ni ničesar za izvoz.'); return; }
   busy(true);
   if(LANG === 'en'){ busy(true,'Prevajam …'); await Promise.all(list.map(ensureTr)); busy(true); }
-  const items = await withPhotos(list.map(shown));
+  const items = await withPhotos(list.map(d => withPh ? shown(d) : {...shown(d), photoV: 0}));
   const starts = new Set(); let acc = 0; groups.forEach(g => { starts.add(acc); acc += g.length; });
   const stage = $('#stage'); stage.innerHTML = items.map(d => card(d,false)).join('');
   await waitImgs(stage);
@@ -1522,7 +1539,11 @@ async function exportPdf(groups){
   setTimeout(() => window.print(), 200);
 }
 function plural(n){ return n===1?'1 vnos':n===2?'2 vnosa':(n===3||n===4)?n+' vnosi':n+' vnosov'; }
+let pdfPhotos = (() => { try{ return localStorage.getItem('ponudba.pdfPhotos') !== '0'; }catch(e){ return true; } })();
+function renderPkPhotos(){ $('#pkPhotos').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.ph === '1') === pdfPhotos)); }
+$('#pkPhotos').addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if(!b) return; pdfPhotos = b.dataset.ph === '1'; try{ localStorage.setItem('ponudba.pdfPhotos', pdfPhotos ? '1' : '0'); }catch(err){} renderPkPhotos(); });
 function openPdfPick(){
+  renderPkPhotos();
   const v = visible(), k = v.filter(d=>d.station==='kuhinja'), s = v.filter(d=>d.station==='sank');
   $('#pkK').textContent = plural(k.length); $('#pkS').textContent = plural(s.length); $('#pkB').textContent = plural(k.length + s.length);
   $('#pdfModal [data-pk="kuhinja"]').disabled = !k.length; $('#pdfModal [data-pk="sank"]').disabled = !s.length; $('#pdfModal [data-pk="both"]').disabled = !(k.length + s.length);
@@ -1535,9 +1556,10 @@ $('#pdfModal').addEventListener('click', e => {
   const b = e.target.closest('[data-pk]'); if(!b) return;
   $('#pdfModal').classList.add('hidden');
   const v = visible(), k = v.filter(d=>d.station==='kuhinja'), s = v.filter(d=>d.station==='sank');
-  if(b.dataset.pk==='kuhinja') exportPdf([k]);
-  if(b.dataset.pk==='sank') exportPdf([s]);
-  if(b.dataset.pk==='both') exportPdf([k, s]);
+  const o = {photos: pdfPhotos};
+  if(b.dataset.pk==='kuhinja') exportPdf([k], o);
+  if(b.dataset.pk==='sank') exportPdf([s], o);
+  if(b.dataset.pk==='both') exportPdf([k, s], o);
 });
 document.addEventListener('keydown', e => { if(e.key==='Escape') $('#pdfModal').classList.add('hidden'); });
 function loadScript(src){ return new Promise((res,rej) => { if(window.html2canvas) return res(); const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
