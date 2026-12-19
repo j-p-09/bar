@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ponudba – navodila za pripravo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD0ElEQVRIDbXBfWiUdQAH8O/vXp7nbs/d7e4GBn2DjAxSjP7JLFYaiY0M19pY6h9JNjwoZy+kEZY2qkXZMWwaUmaF5T+xwLZVNA2KrRHZwtbmynNEMPGFttvu7nlu99zd86sWN57t9iLCfT6CJEpJkEQpCZIoJUESpSRIopQESVyrXTcIJ2Y7eln+ncU0QRLX6vPlIuTCLPVDcjSHaYIkFuP1eoLBYNbMjo6NSSlR8OEtYqkHdhKoGpA5iWmCJOZBXr9lc/26+++7aemNQggAuq6f/vmXE190ftN1yrKswxtX3b4kABsjZ60/9p2UEgWCJIo4nc4dT0W2N2xTFDfmMvT7Hy/u2bfJiK0th91IBlvPSdgIkphJVZVDrS1r7q3EFMvKZ9KGZeWFgNvtcaseTNF141jNPdVh2A0a2DksYSNIYqa332qu3rgBgGVZRmrc6XSpXs3hcAIym/mX4XarqlcDcKh6zSPeFGx+SGDvXxI2giRsqh5Y13ogCiCfz6VTE1ogLITATGYmncuaZb7yg5HHaicGYfPJFfnRZdgJkrD5sr1t2bKbASQnRv3lFZiHmUlLyzrTf3b4tR1rtRymDBnY/ac0LNgJkii4beWKts+OA0gbSUXxOF1uzC+VGPMFwmd+7T/1Xmt8oO+iiR+TyEvMIkiioGHb1hd2PwdAT8Y1fwgLMjOTAnCrnu6eXnN/47PD0pQoJkiioGnfni2b6wHoyXHNH8RijNR4mS/Y3dPrijZGYtKUKCZIouCN11+pq60BoCfHNX8Qi9GT45o/2N3T64o2RmLSlCgmSKJg1/PPbG94HICejGv+EBZk5fOZScOr+bt7el3RxkhMmhLFBEkUPLShqiX6JgA9EdcCISworSdUr+ZwOLt7el3RxkhMmhLFBEkUBAKBnu9PqqqSz2XNTNqrBTAPKaWejPsCYQBHjn68sqM1EpOmRDFBEjavNr286dE6AGk94XKrbkXFXFITo2X+kMPhyGazVQ8+3Oy7FIlJU6KYIAmbiopwZ3tbOBQCkNYTALxaADb5XNbQE2W+cqfT1XGi/VxX+4X+vieuE59ekRdN/GZAz8NOkMRMq++844P331UUBUA+l500UhAABP4jHQ6XV/MDSE9ONtesryvTl7jxv4kcvorLI5dgJ0iiyF2rVx1o2R8KBTG/js6vX9rblMmYbgHVgaxExkIxQRJzqagIP73zydqaakVRMNP588PvHDzcdfJbXAVBEvMrDwQqK+9esfzWUChomubIyIWfTvcNDJ6VUuLqCJIoJUESpSRIopQESZSSIIlS+gd4kIVQ5TZYbgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Ponudba">
+<meta name="application-name" content="Ponudba">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1B1B1B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -144,6 +153,24 @@ tr.row.open .chev{transform:rotate(180deg)}
 .gfx{margin:6px 0 16px;text-align:center}
 .gfxlink{border:0;background:none;padding:10px 12px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .gfxlink:hover{color:var(--ink)}
+
+/* ---------- Stanje aplikacije ---------- */
+.sysinfo{padding:8px 12px 10px;margin:-6px -6px 6px;background:var(--paper);border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.sysinfo .conn{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px}
+.sysinfo .conn i{width:9px;height:9px;border-radius:50%;background:#B5AE9F;display:block}
+.sysinfo .conn[data-s="live"] i{background:#1F8A4C}
+.sysinfo .conn[data-s="off"] i{background:#C0321A}
+.sysinfo .sm{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.sysinfo .upd{margin-top:6px;border:0;background:var(--accent);color:#fff;border-radius:6px;padding:9px 12px;font-weight:700;font-size:14px;min-height:40px;text-align:left}
+.sysinfo .upd:hover{background:#B83A13}
+.burger{position:relative}
+.burger .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #fff}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);width:min(560px,calc(100vw - 24px));font-size:14px;line-height:1.35}
+.updbar #updText{flex:1;min-width:0}
+.updbar button{border:0;border-radius:6px;padding:9px 14px;font-weight:700;min-height:40px;white-space:nowrap}
+.updbar .go{background:var(--accent);color:#fff}
+.updbar .later{background:transparent;color:#CFC9BC}
+@media (display-mode: standalone){ .top{padding-top:env(safe-area-inset-top)} }
 
 /* ---------- List ---------- */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -368,8 +395,16 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
       </div>
     </div>
     <div class="menuwrap">
-      <button class="burger" id="mainBurger" aria-label="Meni" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="burger" id="mainBurger" aria-label="Meni" aria-haspopup="true" aria-expanded="false"><span class="dot hidden" id="updDot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="menu hidden" id="mainMenu" role="menu">
+        <div class="sysinfo" id="sysinfo" data-noi18n>
+          <span class="conn" id="siConn" data-s="wait"><i></i><span></span></span>
+          <span class="sm" id="siSync"></span>
+          <span class="sm" id="siVer"></span>
+          <button class="upd hidden" id="siUpdate" type="button"></button>
+        </div>
+        <button data-act="refresh" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Osveži podatke</button>
+        <hr>
         <button data-act="new" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nov vnos<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <button data-act="pdfAll" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span>Izvozi PDF</span></button>
         <hr>
@@ -588,6 +623,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 </div>
 <div id="stage" aria-hidden="true" data-noi18n></div>
 <div id="print" data-noi18n></div>
+<div class="updbar hidden" id="updBar" role="status"><span id="updText">Na voljo je nova različica aplikacije.</span><button class="later" type="button" id="updLater">Pozneje</button><button class="go" type="button" id="updGo">Posodobi</button></div>
 <div class="toast hidden" id="toast" role="status"></div>
 <div class="busy hidden" id="busy">Pripravljam …</div>
 
@@ -666,7 +702,11 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Fotografije v PDF':'Photos in PDF','Z fotografijami':'With photos','Brez fotografij':'Without photos','Izberi kategorijo, da vidiš zadnjo številko.':'Choose a category to see the last number.','pri pijači':'for drinks','pri hrani':'for food',
+ 'Ikone':'Icons','Osveži podatke':'Refresh data','Osvežujem podatke …':'Refreshing data …',
+ 'Povezano – podatki se osvežujejo sami':'Connected – data updates automatically','Ni povezave – prikazani so shranjeni podatki':'Offline – showing saved data','Ni dostopa do baze':'No database access',
+ 'Podatki osveženi: {at}':'Data updated: {at}','Podatki še niso naloženi.':'Data not loaded yet.','Različica aplikacije: {v}':'App version: {v}','nameščena':'installed',
+ 'Na voljo je posodobitev – posodobi':'Update available – update now','Na voljo je nova različica aplikacije.':'A new version of the app is available.','Pozneje':'Later','Posodobi':'Update',
+ 'Posodobitev bo zaprla urejanje. Neshranjene spremembe se izgubijo. Nadaljujem?':'Updating will close the editor. Unsaved changes will be lost. Continue?','Fotografije v PDF':'Photos in PDF','Z fotografijami':'With photos','Brez fotografij':'Without photos','Izberi kategorijo, da vidiš zadnjo številko.':'Choose a category to see the last number.','pri pijači':'for drinks','pri hrani':'for food',
  'Zadnja številka {where}: {n}':'Last number {where}: {n}','{where} še ni nobene številke.':'No numbers yet {where}.','Grafični urejevalnik strani':'Page graphics editor','{n} ikon':'{n} icons','Dodaj ikono':'Add icon','Ikona':'Icon','Uredi ikono':'Edit icon','Nova ikona':'New icon','Uredi sliko':'Edit image','Zamenjaj sliko':'Replace image',
  'Najboljše so slike s prozornim ozadjem (PNG). Z »Uredi sliko« jo obrežeš, zavrtiš ali zrcališ.':'Images with a transparent background (PNG) work best. Use “Edit image” to crop, rotate or flip it.',
  'Ime ikone':'Icon name','Ime v angleščini (neobvezno)':'English name (optional)','npr. Round plate':'e.g. Round plate','Kategorija ikone':'Icon category','Izbriši ikono':'Delete icon','Ni slike':'No image',
@@ -1023,7 +1063,20 @@ async function api(path, method='GET', body){
   return res.json();
 }
 let lastStatus = ['wait','Povezujem …'];
-function setStatus(s, text){ lastStatus = [s, text]; const el=$('#status'); el.dataset.s=s; el.querySelector('span').textContent=t(text); }
+function setStatus(s, text){ lastStatus = [s, text]; const el=$('#status'); el.dataset.s=s; el.querySelector('span').textContent=t(text); renderSys(); }
+let lastSync = (() => { try{ return +localStorage.getItem('ponudba.lastSync') || 0; }catch(e){ return 0; } })();
+let lastPing = 0;
+function markSync(){ lastSync = lastPing = Date.now(); try{ localStorage.setItem('ponudba.lastSync', lastSync); }catch(e){} renderSys(); }
+function renderSys(){
+  const c = $('#siConn'); if(!c) return;
+  c.dataset.s = lastStatus[0];
+  c.querySelector('span').textContent = t(lastStatus[0]==='live' ? 'Povezano – podatki se osvežujejo sami' : lastStatus[0]==='off' ? (lastStatus[1]==='Ni dostopa' ? 'Ni dostopa do baze' : 'Ni povezave – prikazani so shranjeni podatki') : 'Povezujem …');
+  $('#siSync').textContent = lastSync ? t('Podatki osveženi: {at}', {at: fmtTime(lastSync)}) : t('Podatki še niso naloženi.');
+  $('#siVer').textContent = t('Različica aplikacije: {v}', {v: APP_VERSION}) + (APP_INSTALLED ? ' · ' + t('nameščena') : '');
+  $('#siUpdate').classList.toggle('hidden', !waitingSW);
+  $('#siUpdate').textContent = t('Na voljo je posodobitev – posodobi');
+  $('#updDot').classList.toggle('hidden', !waitingSW);
+}
 function banner(html){ const b=$('#banner'); if(!html){ b.classList.add('hidden'); return; } b.innerHTML=html; b.classList.remove('hidden'); }
 
 function setAt(obj, parts, val){
@@ -1043,13 +1096,14 @@ function connect(){
     const m = JSON.parse(e.data), parts = m.path.split('/').filter(Boolean);
     raw = setAt(raw, parts, m.data) || {};
     if(!parts.length){ loaded = true; maybeMigrate(); }
-    setStatus('live','V živo'); banner(null); rebuild();
+    markSync(); setStatus('live','V živo'); banner(null); rebuild();
   });
   es.addEventListener('patch', e => {
     const m = JSON.parse(e.data), parts = m.path.split('/').filter(Boolean);
     Object.entries(m.data || {}).forEach(([k,v]) => { raw = setAt(raw, [...parts, ...k.split('/').filter(Boolean)], v) || {}; });
-    rebuild();
+    markSync(); rebuild();
   });
+  es.addEventListener('keep-alive', () => { lastPing = Date.now(); });
   es.addEventListener('cancel', () => { setStatus('off','Ni dostopa'); denied(); });
   es.onerror = () => {
     setStatus('off','Ni povezave');
@@ -1064,7 +1118,7 @@ function connectIcons(){
     const m = JSON.parse(e.data), parts = m.path.split('/').filter(Boolean);
     if(patch) Object.entries(m.data || {}).forEach(([k,v]) => { iconDb = setAt(iconDb, [...parts, ...k.split('/').filter(Boolean)], v) || {}; });
     else iconDb = setAt(iconDb, parts, m.data) || {};
-    iconsChanged();
+    markSync(); iconsChanged();
   };
   es2.addEventListener('put', e => h(e, false));
   es2.addEventListener('patch', e => h(e, true));
@@ -1151,6 +1205,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenus(); }
 bindMenu($('#langBtn'), $('#langMenu'), act => setLang(act));
 bindMenu($('#mainBurger'), $('#mainMenu'), async act => {
   if(act==='pdfAll') return openPdfPick();
+  if(act==='refresh'){ reconnect(); toast('Osvežujem podatke …'); return; }
   if(act==='admin') return openAdmin();
   if(act==='import') return $('#fImport').click();   // koda se vpraša, ko je datoteka izbrana
   if(!await requireAuth()) return;
@@ -1616,8 +1671,47 @@ $('#fImport').addEventListener('change', async e => {
 
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
+/* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
+const APP_VERSION = '2026.12.19-1';
+const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+let waitingSW = null, swReg = null, reloading = false;
+function reconnect(){ connect(); connectIcons(); }
+// ko se aplikacija vrne iz ozadja (posebej iOS) ali se vrne internet, preveri povezavo
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) return;
+  if(!es || es.readyState === 2 || Date.now() - lastPing > 75000) reconnect();
+  swReg && swReg.update().catch(()=>{});
+});
+window.addEventListener('online', () => reconnect());
+window.addEventListener('offline', () => setStatus('off','Ni povezave'));
+function showUpdate(w){
+  waitingSW = w; renderSys();
+  if(!sessionStorage.getItem('ponudba.updLater')) $('#updBar').classList.remove('hidden');
+}
+function applyUpdate(){
+  if(!waitingSW) return;
+  if(!$('#vEdit').classList.contains('hidden') && !ask('Posodobitev bo zaprla urejanje. Neshranjene spremembe se izgubijo. Nadaljujem?')) return;
+  waitingSW.postMessage('skipWaiting');
+}
+$('#updGo').onclick = applyUpdate;
+$('#siUpdate').onclick = () => { closeMenus(); applyUpdate(); };
+$('#updLater').onclick = () => { $('#updBar').classList.add('hidden'); try{ sessionStorage.setItem('ponudba.updLater','1'); }catch(e){} };
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    swReg = reg;
+    if(reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing; if(!w) return;
+      w.addEventListener('statechange', () => { if(w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(w); });
+    });
+    setInterval(() => reg.update().catch(()=>{}), 30 * 60 * 1000);
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if(reloading) return; reloading = true; location.reload(); });
+}
+
 applyStatic();
 renderMe();
+renderSys();
 rebuild();
 connect();
 connectIcons();
