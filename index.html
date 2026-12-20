@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F4F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F4F1EA; --ink:#1B1B1B; --muted:#5C5850; --line:#CFC9BC; --tint:#E4DED1;
@@ -686,6 +686,136 @@ label.f,.f{font-size:13px;font-weight:600;color:var(--text2)}
   .dbody{padding:11px 12px 12px;min-width:0}
   .dicons{padding-top:8px;margin-top:2px}
 }
+/* =====================================================================
+   GRAFIČNA PODOBA 3.0 – mešanica: topel papir, krepke črte, urejenost
+   ===================================================================== */
+:root{
+  --bg:#F4F1EA; --paper:#F4F1EA; --tint:#E9E4D8; --surface:#FFFFFF;
+  --ink:#1B1B1B; --text2:#3A3731; --muted:#5C5850; --faint:#8A857A;
+  --line:#DDD6C8; --line2:#C9C1B1; --hover:#FAF8F3;
+  --accent:#D9481C; --accent-d:#B83A13; --accent-soft:#FCEDE6; --accent-line:#F3C3AE;
+  --food:#1B1B1B; --drink:#2D4BA0;
+  --sans:Archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bd:1.5px solid var(--ink);
+}
+html,body{background:var(--bg);font-family:var(--sans);color:var(--ink)}
+/* glava */
+.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:2px solid var(--ink)}
+.brand b{font-size:24px;font-weight:800;letter-spacing:.02em}
+.brand span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.status{font-family:var(--mono);font-size:11px;background:transparent;padding:0;color:var(--muted)}
+.burger,.langbtn{border:var(--bd);border-radius:10px;box-shadow:none;height:42px}
+.burger{width:42px}
+.langbtn{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink)}
+.menu{border:var(--bd);border-radius:12px}
+.menu button{font-weight:600}
+.menu button svg{color:var(--ink)}
+.sysinfo{background:var(--bg)}
+.sysinfo .sm{font-family:var(--mono);font-size:11px}
+/* gumbi, polja */
+.btn{border:var(--bd);box-shadow:none;font-weight:700}
+.btn:hover{background:var(--tint);border-color:var(--ink)}
+.btn.primary{border-color:var(--accent);box-shadow:none}
+.btn.ghost{border-color:transparent}
+.seg{border:var(--bd);background:#fff;border-radius:10px;padding:3px}
+.seg button{color:var(--ink);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.search{border:var(--bd);box-shadow:none}
+.inp,.ta{border:1.5px solid var(--faint);box-shadow:none}
+.inp:focus,.ta:focus,.search:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(217,72,28,.18)}
+label.f,.f{color:var(--ink)}
+.count,.opt{font-family:var(--mono);font-size:11.5px}
+/* seznam */
+.lsec{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.lsec span{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:4px;padding:1px 7px}
+.dcard{border:var(--bd);border-radius:12px;box-shadow:none}
+.dcard:hover{box-shadow:0 6px 18px rgba(27,27,27,.12);border-color:var(--ink)}
+.dthumb{background:var(--tint)}
+.dbody h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.dmeta{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dicons{border-top:1px solid var(--line)}
+.gbadge{background:#EAF0FB;color:#22397A}
+.tbadge{background:var(--accent);color:#fff;box-shadow:none;font-family:var(--mono)}
+.empty{border:2px dashed var(--line2);background:transparent}
+/* recept */
+.pcwrap{border:var(--bd);border-radius:14px;box-shadow:none;background:#fff}
+.pc{background:#fff;padding:26px 30px 24px}
+.pc-h{border-bottom:2px solid var(--ink);padding-bottom:10px;align-items:center}
+.pc-h .n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);background:none;border:0;padding:0}
+.pc-h h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.pc-h .d{color:#4A4740}
+.pc-h .tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:4px 9px;border:0;background:var(--accent);color:#fff}
+.pc-h .tag.c{background:var(--ink);color:#fff}
+.pc-h .tag.c.p{background:var(--drink);color:#fff}
+.pc-h .tag.g{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:3px 8px}
+.pc h2{font-size:14px;font-weight:800;letter-spacing:.05em;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.pc .ing{border-bottom:1px solid var(--line);color:var(--ink)}
+.pc .ing b{font-family:var(--mono);font-weight:700}
+.pc .stp{border-bottom:1px solid var(--line)}
+.pc .stp i{font-family:var(--mono);font-size:1.1em;font-weight:700;color:var(--accent);background:none;width:26px;height:auto;border-radius:0;display:block;margin-top:0}
+.pc .dec i{width:auto;height:auto;background:none;border-radius:0;font-size:1em;font-weight:800;color:var(--accent);margin-top:0}
+.pc .txt{color:var(--ink)}
+.pc .ph{border-radius:10px;background:var(--tint)}
+.pc-time{background:var(--accent-soft);border:1.5px solid var(--accent-line)}
+.pc-time .l{color:var(--accent-d);font-weight:800}
+.pc-time b{font-family:var(--mono)}
+.pc-time .tmp{font-family:var(--mono)}
+.pc-s{background:#fff;border:var(--bd);border-radius:10px}
+.pc-sr + .pc-sr{border-top:1px dashed var(--line2)}
+.pc-sr h2{color:var(--ink);font-size:14px}
+.pc-sr h3{color:#4A4740}
+.pc-s p{color:var(--ink)}
+/* ikone posod: prozorno ozadje, brez okvirčkov */
+.pc-s .ic img{background:transparent;border:0;border-radius:0;padding:0;width:62px;height:52px}
+.pc-sr.alt .ic img{width:48px;height:40px}
+.pc-s .ic{color:var(--ink)}
+/* urejanje */
+.sec{border:var(--bd);border-radius:12px;box-shadow:none}
+.sec-h h3{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.altpane h4{text-transform:uppercase;font-weight:800}
+.edhint{border:1.5px solid #2D4BA0;background:#EAF0FB}
+.r .num{font-family:var(--mono);color:var(--accent)}
+.photo .prev{background:var(--tint);border:1.5px dashed var(--line2)}
+.ico{border:1.5px solid var(--line);box-shadow:none}
+.ico:hover{border-color:var(--ink)}
+.ico img{background:transparent}
+.ico[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.chipbtn{border:1.5px solid var(--line2);font-weight:600;color:var(--ink)}
+.chipbtn:hover{border-color:var(--ink)}
+.chipbtn[aria-pressed="true"]{color:#8F2D0E}
+/* okna */
+.mbox{border:var(--bd);border-radius:14px}
+.mhead{border-bottom:var(--bd)}
+.mhead h3{text-transform:uppercase;font-weight:800;letter-spacing:.04em}
+.mfoot{background:var(--bg);border-top:1px solid var(--line)}
+.tb{border:var(--bd);box-shadow:none}
+.pbtn{border:var(--bd);box-shadow:none}
+.pbtn b{font-weight:800}
+.pbtn span{font-family:var(--mono);font-size:12px}
+/* skrbnik */
+.asec{border:var(--bd);border-radius:12px;box-shadow:none}
+.asec h3{text-transform:uppercase;font-weight:800;letter-spacing:.04em;border-bottom:var(--bd)}
+.asec h3 span{font-family:var(--mono);font-size:11px;background:var(--bg)}
+.atable th{font-family:var(--mono);font-size:11px;background:var(--bg)}
+.atable .sm,.ahead .me,.hist li time{font-family:var(--mono);font-size:11.5px}
+.act{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-radius:4px}
+.itile{border:1.5px solid var(--line);box-shadow:none}
+.itile:hover{border-color:var(--ink)}
+.icat{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;border-radius:4px}
+.icat.hrana{background:var(--ink);color:#fff}
+.icat.pijaca{background:var(--drink);color:#fff}
+/* PDF */
+.sheet{background:#fff}
+.sheet .pc + .pc{border-top:1.5px dashed var(--faint)}
+@media (max-width:560px){
+  .brand b{font-size:21px}
+  .dcard{border-radius:12px}
+  .pcwrap{border-left:0;border-right:0;border-radius:0}
+}
+@container (max-width:560px){ .pc{padding:20px 16px} .pc-h h1{font-size:26px} }
+.pc .pc-sr h2{border:0;padding:2px 0 0;margin:0}
+@container (max-width:560px){ .pc-h .st{justify-content:flex-start;align-self:stretch;padding-top:0} .pc-h{align-items:flex-start} }
 </style>
 </head>
 <body>
@@ -1752,7 +1882,7 @@ function card(d, live){
     : d[k].filter(x => k==='ing' ? (x.name||x.qty) : x).map(rowFn).join('');
   let n = 0;
   const ing = listOrText('ing', r => `<div class="ing"><span>${esc(r.name)}</span><b>${esc(r.qty)}</b></div>`);
-  const steps = listOrText('steps', s => `<div class="stp"><i>${++n}</i><span>${esc(s)}</span></div>`);
+  const steps = listOrText('steps', s => `<div class="stp"><i>${String(++n).padStart(2,'0')}</i><span>${esc(s)}</span></div>`);
   const deco = listOrText('deco', s => `<div class="dec"><i>—</i><span>${esc(s)}</span></div>`);
   const icHtml = arr => arr.map(iconById).filter(Boolean).map(i => `<div class="ic"><img src="${i.src}" alt="">${esc(iconName(i))}</div>`).join('');
   const ics = icHtml(d.serveIcons), icsAlt = icHtml(d.serveAltIcons || []);
@@ -2190,7 +2320,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.20-3';
+const APP_VERSION = '2026.12.20-4';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 function reconnect(){ connect(); connectIcons(); connectGroups(); }
