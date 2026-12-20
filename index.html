@@ -100,7 +100,8 @@ main{max-width:1180px;margin:0 auto;padding:20px}
 .act{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:3px;background:var(--tint);white-space:nowrap}
 .act.delete{background:#FCE3DC;color:#A3260B}
 .act.create,.act.duplicate,.act.icon-add{background:#DFF0E5;color:#1F6F3C}
-.act.icon-delete{background:#FCE3DC;color:#A3260B}
+.act.icon-delete,.act.group-delete{background:#FCE3DC;color:#A3260B}
+.act.group-add{background:#DFF0E5;color:#1F6F3C}
 .act.creator{background:#EAF0FB;color:#2D4BA0}
 .loglist{padding:4px 16px 12px}
 .loglist li{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -171,6 +172,44 @@ tr.row.open .chev{transform:rotate(180deg)}
 .updbar .go{background:var(--accent);color:#fff}
 .updbar .later{background:transparent;color:#CFC9BC}
 @media (display-mode: standalone){ .top{padding-top:env(safe-area-inset-top)} }
+
+/* ---------- Skupine, pribor, nadomestno serviranje ---------- */
+.gbar{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 16px}
+.gpill{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 11px;font-size:14px;font-weight:600;min-height:40px}
+.gpill:hover{border-color:var(--ink)}
+.gpill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.gpill svg{width:18px;height:18px}
+.gpill .c{font-family:var(--mono);font-size:11px;opacity:.7}
+.gsvg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lsec{grid-column:1/-1;margin:10px 0 -4px;display:flex;align-items:baseline;gap:10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.lsec:first-child{margin-top:0}
+.lsec span{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.dgroups{display:flex;gap:4px;margin-left:auto}
+.dgroups svg{width:17px;height:17px;color:var(--ink)}
+.dtop{display:flex;align-items:center;gap:6px;min-height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chipbtn:hover{border-color:var(--ink)}
+.chipbtn[aria-pressed="true"]{border-color:var(--accent);background:#FCEDE6;color:#8F2D0E}
+.chipbtn svg{width:17px;height:17px}
+.opt{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0}
+.altpane{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line)}
+.altpane h4{margin:0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.hint{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.gtile svg{width:46px;height:46px;margin:10px 0 6px;color:var(--ink)}
+.icpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.icpick button{height:52px;border:1.5px solid var(--line);background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.icpick button[aria-pressed="true"]{border-color:var(--accent);background:#FCEDE6;color:#8F2D0E}
+.icpick svg{width:26px;height:26px}
+.mlist{border:1.5px solid var(--line);border-radius:8px;max-height:260px;overflow:auto;background:#fff}
+.mlist label{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer;min-height:44px}
+.mlist label:last-child{border-bottom:0}
+.mlist input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.mlist .sm{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+/* manjši oblikovni popravki */
+.dcard{border-radius:10px;transition:box-shadow .15s, transform .15s}
+.dcard:hover{transform:translateY(-1px)}
+.dbody{gap:5px}
 
 /* ---------- List ---------- */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -248,6 +287,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   .sec-h .seg{width:100%}
   .sec-h .seg button{flex:1}
   .ehead h2{font-size:22px}
+  .ehead #eMe{order:5;flex-basis:100%}
   .ehead{position:sticky;top:71px;z-index:5;background:var(--paper);padding:8px 0;margin-top:-8px}
 }
 .ib{border:1.5px solid transparent;background:transparent;border-radius:6px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
@@ -336,8 +376,15 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .pc .decb{display:flex;flex-direction:column;gap:6px}
 .pc .dec i{font-style:normal;color:var(--accent);font-weight:800}
 .pc .txt{white-space:pre-line;line-height:1.45;margin:0}
-.pc-s{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px}
-.pc-s h2{border:0;padding:2px 0 0;width:128px;flex-shrink:0;line-height:1.2}
+.pc-s{display:flex;flex-direction:column;gap:10px;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px}
+.pc-sr{display:flex;gap:18px;align-items:flex-start}
+.pc-sr + .pc-sr{border-top:1px dashed #B5AE9F;padding-top:10px}
+.pc-sr h2{border:0;padding:2px 0 0;width:128px;flex-shrink:0;line-height:1.2}
+.pc-sr h3{margin:0;padding:2px 0 0;width:128px;flex-shrink:0;line-height:1.25;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#4A4740}
+.pc-sr.alt .ic{width:76px}
+.pc-sr.alt .ic img{width:48px;height:40px}
+.pc-h .tag.g{background:#fff;color:var(--ink);border:1.5px solid var(--ink);display:inline-flex;align-items:center;gap:5px;padding:3px 8px}
+.pc-h .tag.g svg{width:13px;height:13px}
 .pc-s .ics{display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap}
 .pc-s .ic{display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;font-size:var(--fs);font-weight:600;text-align:center;line-height:1.2}
 .pc-s .ic img{width:62px;height:52px;object-fit:contain}
@@ -362,8 +409,8 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
   .pc .ph,.pc-g.n3 > .pc-c:first-child .ph{max-height:none}
   .pc h2{font-size:16px}
   .pc .stp i{width:28px}
-  .pc-s{flex-direction:column;gap:12px}
-  .pc-s h2{width:auto}
+  .pc-sr{flex-direction:column;gap:8px}
+  .pc-sr h2,.pc-sr h3{width:auto}
   .pc-s .ic{width:84px}
 }
 
@@ -428,6 +475,7 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
         <input class="search" id="q" type="search" placeholder="Išči …" aria-label="Išči">
         <span class="count" id="count"></span>
       </div>
+      <div class="gbar hidden" id="gbar" data-noi18n></div>
       <div class="grid" id="grid" data-noi18n></div>
     </section>
 
@@ -528,6 +576,24 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
         <div class="seg sm icofilter" role="group" aria-label="Prikaz ikon" id="icoFilter"><button type="button" data-if="cat" id="icoCatBtn">Hrana</button><button type="button" data-if="all">Vse</button></div>
         <div class="icons" id="icons" data-noi18n></div>
         <label class="f">Opis serviranja in dekoracije<textarea class="ta" id="serveText" placeholder="Kaj gre gor in kam …"></textarea></label>
+        <button class="btn small addrow" type="button" id="altAdd">+ Dodaj nadomestno serviranje</button>
+        <div class="altpane hidden" id="altPane">
+          <div class="sec-h" style="margin-bottom:6px"><h4>Nadomestno serviranje</h4><button class="btn small ghost danger" type="button" id="altRemove">Odstrani</button></div>
+          <p class="hint">Kje servirati, če primarne posode ni na voljo.</p>
+          <div class="icons" id="iconsAlt" data-noi18n></div>
+          <label class="f">Opis nadomestnega serviranja<textarea class="ta" id="serveAltText" style="min-height:70px" placeholder="npr. če ni deske, serviraj na okrogel krožnik …"></textarea></label>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h3>Pribor <span class="opt">(neobvezno)</span></h3></div>
+        <div class="chips" id="cutChips" data-noi18n></div>
+        <label class="f" style="margin-top:12px">Opomba k priboru<input class="inp" id="cutText" placeholder="npr. žlička na krožniček, desno od skodelice"></label>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h3>Skupine ponudbe <span class="opt">(neobvezno)</span></h3></div>
+        <div class="chips" id="grpChips" data-noi18n></div>
       </div>
 
       <div class="foot">
@@ -603,6 +669,22 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
       <button class="btn ghost danger sp" type="button" data-ic="delete" id="icDel">Izbriši ikono</button>
       <button class="btn" type="button" data-ic="close">Prekliči</button>
       <button class="btn primary" type="button" data-ic="save">Shrani</button>
+    </div>
+  </div>
+</div>
+<div class="modal hidden" id="groupModal" role="dialog" aria-modal="true" aria-labelledby="grpTitle" style="z-index:58">
+  <div class="mbox" style="max-width:560px;height:auto">
+    <div class="mhead"><h3 id="grpTitle">Skupina</h3><button class="tb" data-gm="close" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="iform">
+      <label class="f">Ime skupine<input class="inp" id="gmName" placeholder="npr. Zimska ponudba"></label>
+      <label class="f">Ime v angleščini (neobvezno)<input class="inp" id="gmNameEn" placeholder="npr. Winter menu"></label>
+      <div class="f"><span>Ikona</span><div class="icpick" id="gmIcons" data-noi18n></div></div>
+      <div class="f"><span>Recepti v tej skupini</span><div class="mlist" id="gmList" data-noi18n></div></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn ghost danger sp" type="button" data-gm="delete" id="gmDel">Izbriši skupino</button>
+      <button class="btn" type="button" data-gm="close">Prekliči</button>
+      <button class="btn primary" type="button" data-gm="save">Shrani</button>
     </div>
   </div>
 </div>
@@ -702,7 +784,16 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Osveži podatke':'Refresh data','Osvežujem podatke …':'Refreshing data …',
+ 'Ikone':'Icons','Vsa ponudba':'All items','Skupine ponudbe':'Menu groups','Dodaj skupino':'Add group','Skupina':'Group','Uredi skupino':'Edit group','Nova skupina':'New group',
+ 'Ime skupine':'Group name','npr. Zimska ponudba':'e.g. Winter menu','npr. Winter menu':'e.g. Winter menu','Ikona':'Icon','Recepti v tej skupini':'Recipes in this group','Izbriši skupino':'Delete group',
+ 'Vpiši ime skupine.':'Enter the group name.','Izbrišem skupino »{name}«?':'Delete group “{name}”?',
+ 'Skupina »{name}« ima {n} receptov. Recepti ostanejo, le iz skupine bodo odstranjeni. Izbrišem skupino?':'Group “{name}” has {n} recipes. The recipes stay, they are only removed from the group. Delete the group?',
+ 'dodal skupino':'added group','uredil skupino':'edited group','izbrisal skupino':'deleted group','Skupine ureja skrbnik.':'Groups are managed by the admin.',
+ 'Zimska ponudba':'Winter menu','Poletna ponudba':'Summer menu',
+ '+ Dodaj nadomestno serviranje':'+ Add alternative serving','Nadomestno serviranje':'Alternative serving','Kje servirati, če primarne posode ni na voljo.':'Where to serve if the primary dish is not available.',
+ 'Opis nadomestnega serviranja':'Alternative serving description','npr. če ni deske, serviraj na okrogel krožnik …':'e.g. if there is no board, serve on a round plate …','Če primarne posode ni':'If the primary dish is unavailable',
+ 'Pribor':'Cutlery','(neobvezno)':'(optional)','Opomba k priboru':'Cutlery note','npr. žlička na krožniček, desno od skodelice':'e.g. teaspoon on the saucer, right of the cup',
+ 'Vilica':'Fork','Nož':'Knife','Žlica':'Spoon','Žlička':'Teaspoon','Vilica za sladico':'Dessert fork','Slamica':'Straw','Palčke':'Chopsticks','Zobotrebec':'Toothpick','Prtiček':'Napkin','Osveži podatke':'Refresh data','Osvežujem podatke …':'Refreshing data …',
  'Povezano – podatki se osvežujejo sami':'Connected – data updates automatically','Ni povezave – prikazani so shranjeni podatki':'Offline – showing saved data','Ni dostopa do baze':'No database access',
  'Podatki osveženi: {at}':'Data updated: {at}','Podatki še niso naloženi.':'Data not loaded yet.','Različica aplikacije: {v}':'App version: {v}','nameščena':'installed',
  'Na voljo je posodobitev – posodobi':'Update available – update now','Na voljo je nova različica aplikacije.':'A new version of the app is available.','Pozneje':'Later','Posodobi':'Update',
@@ -765,12 +856,13 @@ function setLang(l){
   applyStatic(); setStatus(lastStatus[0], lastStatus[1]); renderMe(); renderList();
   if(!$('#vAdmin').classList.contains('hidden')){ renderAdmin(); if(ME) $('#aMe').textContent = t('Prijavljen: {name}', {name: ME.name}); }
   if(viewId && !$('#vView').classList.contains('hidden')) renderView();
-  if(cur && !$('#vEdit').classList.contains('hidden')){ syncText(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderIcons(); renderPhoto(); $('#eTitle').textContent = t(cur._new ? 'Nov vnos' : 'Uredi'); }
+  if(cur && !$('#vEdit').classList.contains('hidden')){ syncText(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderIcons(); renderCut(); renderGrpChips(); renderPhoto(); $('#eTitle').textContent = t(cur._new ? 'Nov vnos' : 'Uredi'); }
 }
 
 /* prevajanje vsebine receptov (ne naziva) – prevod se shrani v bazo, da se vsak recept prevede le enkrat */
 const trCache = new Map(), trPending = new Map();
-function srcOf(d){ return {desc:d.desc, ing:d.ing, ingText:d.ingText, steps:d.steps, stepsText:d.stepsText, deco:d.deco, decoText:d.decoText, serveText:d.serveText}; }
+function srcOf(d){ const o = {desc:d.desc, ing:d.ing, ingText:d.ingText, steps:d.steps, stepsText:d.stepsText, deco:d.deco, decoText:d.decoText, serveText:d.serveText};
+  if(d.serveAltText) o.serveAltText = d.serveAltText; if(d.cutText) o.cutText = d.cutText; return o; }
 function hashStr(s){ let h = 5381; for(let i=0;i<s.length;i++) h = ((h<<5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length.toString(36); }
 async function gtrans(text){
   const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=sl&tl=en&dt=t&q=' + encodeURIComponent(text);
@@ -795,8 +887,8 @@ function ensureTr(d){
       const saved = await api(`tr/${d.id}`).catch(() => null);
       if(saved && saved.h === h){ trCache.set(d.id, {h, data:saved}); return saved; }
       const s = srcOf(d);
-      const T = await translateAll([s.desc, s.ingText, s.stepsText, s.decoText, s.serveText, ...s.ing.flatMap(r => [r.name, r.qty]), ...s.steps, ...s.deco]);
-      const data = {h, desc:T(s.desc), ingText:T(s.ingText), stepsText:T(s.stepsText), decoText:T(s.decoText), serveText:T(s.serveText),
+      const T = await translateAll([s.desc, s.ingText, s.stepsText, s.decoText, s.serveText, s.serveAltText, s.cutText, ...s.ing.flatMap(r => [r.name, r.qty]), ...s.steps, ...s.deco]);
+      const data = {h, desc:T(s.desc), ingText:T(s.ingText), stepsText:T(s.stepsText), decoText:T(s.decoText), serveText:T(s.serveText), serveAltText:T(s.serveAltText||''), cutText:T(s.cutText||''),
         ing:s.ing.map(r => ({name:T(r.name), qty:T(r.qty)})), steps:s.steps.map(T), deco:s.deco.map(T)};
       trCache.set(d.id, {h, data});
       api(`tr/${d.id}`, 'PUT', data).catch(() => {});
@@ -809,7 +901,7 @@ function ensureTr(d){
 function shown(d){
   if(LANG !== 'en') return d;
   const tr = trFor(d); if(!tr) return d;
-  return {...d, desc:tr.desc, ingText:tr.ingText, stepsText:tr.stepsText, decoText:tr.decoText, serveText:tr.serveText,
+  return {...d, desc:tr.desc, ingText:tr.ingText, stepsText:tr.stepsText, decoText:tr.decoText, serveText:tr.serveText, serveAltText: tr.serveAltText || d.serveAltText, cutText: tr.cutText || d.cutText,
     ing: toArr(tr.ing).map(r => ({name:r.name||'', qty:r.qty||''})), steps: toArr(tr.steps), deco: toArr(tr.deco)};
 }
 
@@ -854,7 +946,7 @@ function logAction(action, d, who){
 }
 
 /* skrbniški pregled */
-const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono'};
+const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
 const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
 const fmtTime = ms => ms ? new Date(ms).toLocaleString(LANG==='en' ? 'en-GB' : 'sl-SI', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 let logData = null;
@@ -900,6 +992,9 @@ function renderAdmin(){
   $('#aBody').innerHTML = `
     <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
       <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="asec"><h3>${t('Skupine ponudbe')}<span>${GROUPS.length}</span></h3>
+      <div class="igrid">${GROUPS.map(g => `<button class="itile gtile" data-gedit="${g.id}"><span class="pen">${PENCIL}</span>${gIcon(g.icon)}<b>${esc(groupName(g))}</b><span class="icat">${plural(dishes.filter(d => d.groups.includes(g.id)).length)}</span></button>`).join('')}
+        <button class="itile add" data-gadd>+ ${t('Dodaj skupino')}</button></div></div>
     <div class="asec"><h3>${t('Vsa dejanja')}<span>${t('zadnjih {n}', {n: last.length})}</span></h3>
       ${last.length ? `<ul class="loglist hist" style="list-style:none;margin:0">${last.map(li).join('')}</ul>` : `<p style="padding:14px 16px;margin:0;color:var(--muted)">${t('Še ni zabeleženih dejanj.')}</p>`}</div>
     <p class="gfx"><button class="gfxlink" data-gfx aria-expanded="${iconsOpen}">${t('Grafični urejevalnik strani')}</button></p>
@@ -911,6 +1006,8 @@ function gfxSection(){ return `<div class="asec" id="gfxSec"><h3>${t('Ikone')}<s
         <button class="itile add" data-iadd>+ ${t('Dodaj ikono')}</button></div></div>`; }
 $('#aBody').addEventListener('click', e => {
   const ie = e.target.closest('[data-iedit]'); if(ie) return openIconEditor(ie.dataset.iedit);
+  const ge = e.target.closest('[data-gedit]'); if(ge) return openGroupEditor(ge.dataset.gedit);
+  if(e.target.closest('[data-gadd]')) return openGroupEditor(null);
   if(e.target.closest('[data-iadd]')) return openIconEditor(null);
   if(e.target.closest('[data-gfx]')){ iconsOpen = !iconsOpen; renderAdmin(); if(iconsOpen) document.getElementById('gfxSec')?.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   const fx = e.target.closest('[data-fix]');
@@ -939,6 +1036,61 @@ $('#aBody').addEventListener('submit', async e => {
   }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
   busy(false);
 });
+
+/* ----- skupine ponudbe (skrbnik) ----- */
+let gcur = null;
+function openGroupEditor(id){
+  if(!ME) return;
+  const src = id ? GROUPS.find(g => g.id === id) : null;
+  gcur = src ? {...src} : {id:'g' + uid(), name:'', nameEn:'', icon:'star', order: Math.max(0, ...allGroups(true).map(g => g.order ?? 0)) + 1, _new:true};
+  gcur._members = new Set(dishes.filter(d => d.groups.includes(gcur.id)).map(d => d.id));
+  $('#grpTitle').textContent = t(src ? 'Uredi skupino' : 'Nova skupina');
+  $('#gmName').value = gcur.name || ''; $('#gmNameEn').value = gcur.nameEn || '';
+  $('#gmDel').classList.toggle('hidden', !src);
+  renderGroupForm(); $('#groupModal').classList.remove('hidden'); setTimeout(() => $('#gmName').focus(), 30);
+}
+function renderGroupForm(){
+  $('#gmIcons').innerHTML = Object.keys(GICON).map(k => `<button type="button" data-gi="${k}" aria-pressed="${gcur.icon===k}" aria-label="${k}">${gIcon(k)}</button>`).join('');
+  $('#gmList').innerHTML = sorted([...dishes]).map(d => `<label><input type="checkbox" data-gmem="${d.id}" ${gcur._members.has(d.id)?'checked':''}><span>${esc(d.name)}</span><span class="sm">${t(CAT[d.cat]||'')}</span></label>`).join('') || `<p class="hint" style="padding:10px 12px;margin:0">${t('Ponudba je prazna')}</p>`;
+}
+function closeGroupEditor(){ $('#groupModal').classList.add('hidden'); gcur = null; }
+$('#gmIcons').addEventListener('click', e => { const b = e.target.closest('[data-gi]'); if(!b || !gcur) return; gcur.icon = b.dataset.gi; $('#gmIcons').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('#gmList').addEventListener('change', e => { const c = e.target.closest('[data-gmem]'); if(!c || !gcur) return; c.checked ? gcur._members.add(c.dataset.gmem) : gcur._members.delete(c.dataset.gmem); });
+$('#groupModal').addEventListener('click', async e => {
+  if(e.target === $('#groupModal')) return closeGroupEditor();
+  const b = e.target.closest('[data-gm]'); if(!b) return;
+  if(b.dataset.gm === 'close' || !gcur) return closeGroupEditor();
+  const who = ME ? ME.name : '';
+  if(b.dataset.gm === 'save'){
+    gcur.name = $('#gmName').value.trim(); gcur.nameEn = $('#gmNameEn').value.trim();
+    if(!gcur.name){ toast('Vpiši ime skupine.'); $('#gmName').focus(); return; }
+    busy(true,'Shranjujem …');
+    try{
+      await api(`groups/${gcur.id}`, 'PUT', {name:gcur.name, nameEn:gcur.nameEn, icon:gcur.icon, order:gcur.order ?? 0, updated:Date.now(), updatedBy:who});
+      for(const d of dishes){
+        const has = d.groups.includes(gcur.id), want = gcur._members.has(d.id);
+        if(has !== want) await api(`items/${d.id}/groups`, 'PUT', want ? [...d.groups, gcur.id] : d.groups.filter(x => x !== gcur.id));
+      }
+      logAction(gcur._new ? 'group-add' : 'group-edit', {id:gcur.id, name:gcur.name}, who);
+      toast(gcur._new ? 'Dodano.' : 'Shranjeno.'); closeGroupEditor();
+    }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
+    busy(false); return;
+  }
+  if(b.dataset.gm === 'delete'){
+    const n = dishes.filter(d => d.groups.includes(gcur.id)).length;
+    if(!ask(n ? 'Skupina »{name}« ima {n} receptov. Recepti ostanejo, le iz skupine bodo odstranjeni. Izbrišem skupino?' : 'Izbrišem skupino »{name}«?', {name:gcur.name, n})) return;
+    busy(true,'Brišem …');
+    try{
+      for(const d of dishes.filter(d => d.groups.includes(gcur.id))) await api(`items/${d.id}/groups`, 'PUT', d.groups.filter(x => x !== gcur.id));
+      if(gcur.builtin) await api(`groups/${gcur.id}`, 'PUT', {deleted:true, updated:Date.now(), updatedBy:who});
+      else await api(`groups/${gcur.id}`, 'DELETE');
+      logAction('group-delete', {id:gcur.id, name:gcur.name}, who);
+      toast('Izbrisano.'); closeGroupEditor();
+    }catch(err){ toast('Brisanje ni uspelo.'); }
+    busy(false);
+  }
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#groupModal').classList.contains('hidden')) closeGroupEditor(); });
 
 /* ----- urejanje ikon (skrbnik) ----- */
 let icur = null;
@@ -1003,6 +1155,38 @@ document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#iconModa
 $('#aBack').onclick = () => showList();
 $('#aRefresh').onclick = loadLog;
 
+/* ===== Skupine ponudbe in pribor ===== */
+const GICON = {
+  snow:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3 10.5l3.6-1.4L5.9 5.3M21 13.5l-3.6 1.4.7 3.8M3 13.5l3.6 1.4-.7 3.8M21 10.5l-3.6-1.4.7-3.8"/>',
+  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  leaf:'<path d="M5 20c-1-9 5-15 15-15 0 10-6 16-15 15z"/><path d="M5 20l9-9"/>',
+  flower:'<circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  heart:'<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>',
+  gift:'<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 9h19v-3h-19zM12 6v14M12 6C10 2.5 6.5 3.5 7.5 6M12 6c2-3.5 5.5-2.5 4.5 0"/>',
+  flame:'<path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-4.3 4-6.3 4.5-10.8 3 1.8 4 4.5 3.6 7 1.3-.6 2-1.8 2.2-3 1.8 1.6 2.7 3.8 2.7 6.4 0 3.8-2.5 6.6-6.5 6.6z"/>',
+  cup:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5c0 1.5 1.5 1.5 1.5 3M12 2.5c0 1.5 1.5 1.5 1.5 3"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'
+};
+const gIcon = (k, label) => `<svg class="gsvg" viewBox="0 0 24 24" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${GICON[k] || GICON.star}</svg>`;
+const BUILTIN_GROUPS = [
+  {id:'g_zima', name:'Zimska ponudba', nameEn:'Winter menu', icon:'snow', order:0},
+  {id:'g_poletje', name:'Poletna ponudba', nameEn:'Summer menu', icon:'sun', order:1}
+];
+const GROUP_KEY = 'ponudba.groups.v1';
+let groupDb = (() => { try{ return JSON.parse(localStorage.getItem(GROUP_KEY) || '{}') || {}; }catch(e){ return {}; } })();
+function allGroups(withDeleted){
+  const list = BUILTIN_GROUPS.map(g => ({...g, builtin:true, ...(groupDb[g.id] || {}), id:g.id}));
+  Object.entries(groupDb).forEach(([id,v]) => { if(v && v.name && !BUILTIN_GROUPS.some(g => g.id === id)) list.push({...v, id}); });
+  return list.filter(g => withDeleted || !g.deleted).sort((a,b) => (a.order ?? 0) - (b.order ?? 0));
+}
+let GROUPS = allGroups();
+const groupById = id => GROUPS.find(g => g.id === id);
+function groupName(g){ if(!g) return ''; return LANG === 'en' ? (g.nameEn || t(g.name)) : g.name; }
+let groupFilter = 'all';
+const CUTLERY = [['vilica','Vilica'],['noz','Nož'],['zlica','Žlica'],['zlicka','Žlička'],['sladica','Vilica za sladico'],['slamica','Slamica'],['palcke','Palčke'],['zobotrebec','Zobotrebec'],['prticek','Prtiček']];
+const cutName = id => { const c = CUTLERY.find(x => x[0] === id); return c ? t(c[1]) : ''; };
+
 const CAT = {hrana:'Hrana', pijaca:'Pijača'};
 const STATION = {kuhinja:'Kuhinja', sank:'Šank'};
 function normStation(s){ s = String(s||'').trim().toLowerCase(); if(s==='kuhinja') return 'kuhinja'; if(s==='sank'||s==='šank') return 'sank'; return ''; }
@@ -1025,15 +1209,15 @@ function blank(cat){
     ingMode:'list',ing:[{name:'',qty:''}],ingText:'',
     stepsMode:'list',steps:[''],stepsText:'',
     decoMode:'list',deco:[''],decoText:'',
-    serveIcons:[],serveText:'',updated:Date.now()};
+    serveIcons:[],serveText:'',serveAltIcons:[],serveAltText:'',cutlery:[],cutText:'',groups:[],updated:Date.now()};
 }
 function norm(id, d){
   const b = blank();
   const x = {...b, ...d, id};
   x.ing = toArr(d.ing).map(r => ({name:r.name||'', qty:r.qty||''}));
   x.steps = toArr(d.steps).map(String); x.deco = toArr(d.deco).map(String);
-  x.serveIcons = toArr(d.serveIcons);
-  ['ingText','stepsText','decoText','serveText','name','desc','num'].forEach(k => x[k] = x[k] || '');
+  x.serveIcons = toArr(d.serveIcons); x.serveAltIcons = toArr(d.serveAltIcons); x.cutlery = toArr(d.cutlery); x.groups = toArr(d.groups);
+  ['ingText','stepsText','decoText','serveText','serveAltText','cutText','name','desc','num'].forEach(k => x[k] = x[k] || '');
   x.station = normStation(d.station);
   x.createdBy = d.createdBy || ''; x.updatedBy = d.updatedBy || ''; x.createdAt = d.createdAt || 0;
   x.creatorSetBy = d.creatorSetBy || ''; x.creatorSetAt = d.creatorSetAt || 0;
@@ -1051,7 +1235,7 @@ function rebuild(){
   }
 }
 function toStore(d){
-  const o = {...d}; delete o.id; delete o._new; delete o._stTouched; delete o._src; delete o._photo; delete o._photoChanged;
+  const o = {...d}; delete o.id; delete o._new; delete o._stTouched; delete o._src; delete o._altOpen; delete o._photo; delete o._photoChanged;
   o.ing = d.ing.filter(r => r.name || r.qty); o.steps = d.steps.filter(Boolean); o.deco = d.deco.filter(Boolean);
   return o;
 }
@@ -1123,6 +1307,23 @@ function connectIcons(){
   es2.addEventListener('put', e => h(e, false));
   es2.addEventListener('patch', e => h(e, true));
 }
+let es3;
+function connectGroups(){
+  try{ es3 && es3.close(); }catch(e){}
+  es3 = new EventSource(`${DB}/groups.json`);
+  const h = (e, patch) => {
+    const m = JSON.parse(e.data), parts = m.path.split('/').filter(Boolean);
+    if(patch) Object.entries(m.data || {}).forEach(([k,v]) => { groupDb = setAt(groupDb, [...parts, ...k.split('/').filter(Boolean)], v) || {}; });
+    else groupDb = setAt(groupDb, parts, m.data) || {};
+    GROUPS = allGroups(); try{ localStorage.setItem(GROUP_KEY, JSON.stringify(groupDb)); }catch(err){}
+    renderList();
+    if(viewId && !$('#vView').classList.contains('hidden')) renderView();
+    if(cur && !$('#vEdit').classList.contains('hidden')) renderGrpChips();
+    if(!$('#vAdmin').classList.contains('hidden')) renderAdmin();
+  };
+  es3.addEventListener('put', e => h(e, false));
+  es3.addEventListener('patch', e => h(e, true));
+}
 function iconsChanged(){
   ICONS = allIcons();
   try{ localStorage.setItem(ICON_KEY, JSON.stringify(iconDb)); }catch(e){}
@@ -1191,7 +1392,7 @@ const CAT_ORDER = {hrana:0, pijaca:1};
 function sorted(list){ return list.sort((a,b)=> ((CAT_ORDER[a.cat] ?? 2) - (CAT_ORDER[b.cat] ?? 2)) || (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
 function visible(){
   const q = $('#q').value.trim().toLowerCase();
-  return sorted(dishes.filter(d => (tab==='all' || d.cat===tab) && (!q || [d.name,STATION[d.station]||'',t(STATION[d.station]||''),d.desc,d.num].join(' ').toLowerCase().includes(q))));
+  return sorted(dishes.filter(d => (tab==='all' || d.cat===tab) && (groupFilter==='all' || d.groups.includes(groupFilter)) && (!q || [d.name,STATION[d.station]||'',t(STATION[d.station]||''),d.desc,d.num].join(' ').toLowerCase().includes(q))));
 }
 
 /* ===== Meniji ===== */
@@ -1224,10 +1425,11 @@ bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
 
 /* ===== Seznam ===== */
 function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus();
-  if(v !== '#vAdmin'){ closeIconEditor(); openRows.clear(); fixing = null; iconsOpen = false; }
+  if(v !== '#vAdmin'){ closeIconEditor(); closeGroupEditor(); openRows.clear(); fixing = null; iconsOpen = false; }
   if(v !== '#vEdit' && v !== '#vAdmin') endAuth(); }
 function showList(){ viewId = null; show('#vList'); }
 function renderList(){
+  renderGroupBar();
   const list = visible();
   const nH = dishes.filter(d=>d.cat==='hrana').length, nP = dishes.filter(d=>d.cat==='pijaca').length;
   $('#count').textContent = t('{n} prikazanih · hrana {h} · pijača {p}', {n:list.length, h:nH, p:nP});
@@ -1235,17 +1437,32 @@ function renderList(){
   if(!loaded && !dishes.length){ grid.innerHTML = `<div class="empty"><b>${t('Nalagam …')}</b>${t('Povezujem se s skupno bazo.')}</div>`; return; }
   if(!dishes.length){ grid.innerHTML = `<div class="empty"><b>${t('Ponudba je prazna')}</b>${t('Odpri meni (tri črtice) in izberi »Nov vnos«.')}</div>`; return; }
   if(!list.length){ grid.innerHTML = `<div class="empty"><b>${t('Ni zadetkov')}</b>${t('Poskusi z drugo besedo ali kategorijo.')}</div>`; return; }
-  grid.innerHTML = list.map(d => `
+  let lastCat = null;
+  const counts = {hrana: list.filter(d=>d.cat==='hrana').length, pijaca: list.filter(d=>d.cat==='pijaca').length};
+  grid.innerHTML = list.map(d => {
+    const head = (tab === 'all' && d.cat !== lastCat && CAT[d.cat]) ? `<h2 class="lsec">${t(CAT[d.cat])}<span>${counts[d.cat]}</span></h2>` : '';
+    lastCat = d.cat;
+    const gs = d.groups.map(groupById).filter(Boolean);
+    return head + `
     <button class="dcard" data-open="${d.id}">
       ${d.photoV ? `<div class="dthumb"><img data-ph="${d.id}" alt="">${d.cat?`<span class="chip ${d.cat==='pijaca'?'p':''}">${t(CAT[d.cat])}</span>`:''}</div>` : ''}
       <div class="dbody">${!d.photoV && d.cat ? `<span class="chip inline ${d.cat==='pijaca'?'p':''}">${t(CAT[d.cat])}</span>` : ''}
-        <span class="dmeta">${esc([d.num && t('Št. {n}',{n:d.num}), STATION[d.station] && t(STATION[d.station])].filter(Boolean).join(' · ')) || '&nbsp;'}</span>
+        <span class="dtop"><span class="dmeta">${esc([d.num && t('Št. {n}',{n:d.num}), STATION[d.station] && t(STATION[d.station])].filter(Boolean).join(' · ')) || '&nbsp;'}</span>${gs.length ? `<span class="dgroups">${gs.map(g => `<span title="${esc(groupName(g))}">${gIcon(g.icon, groupName(g))}</span>`).join('')}</span>` : ''}</span>
         <h3>${esc(d.name) || `<span style="color:var(--muted)">${t('Brez naziva')}</span>`}</h3>
         <div class="dicons">${d.serveIcons.map(id=>{const i=iconById(id);return i?`<img src="${i.src}" alt="${esc(iconName(i))}" title="${esc(iconName(i))}">`:''}).join('')}</div>
       </div>
-    </button>`).join('');
+    </button>`; }).join('');
   hydrate(grid);
 }
+function renderGroupBar(){
+  const bar = $('#gbar');
+  if(!GROUPS.length){ bar.classList.add('hidden'); groupFilter = 'all'; return; }
+  if(groupFilter !== 'all' && !groupById(groupFilter)) groupFilter = 'all';
+  bar.classList.remove('hidden');
+  bar.innerHTML = `<button class="gpill" data-gf="all" aria-pressed="${groupFilter==='all'}">${t('Vsa ponudba')}</button>` +
+    GROUPS.map(g => `<button class="gpill" data-gf="${g.id}" aria-pressed="${groupFilter===g.id}">${gIcon(g.icon)}${esc(groupName(g))}<span class="c">${dishes.filter(d => d.groups.includes(g.id)).length}</span></button>`).join('');
+}
+$('#gbar').addEventListener('click', e => { const b = e.target.closest('[data-gf]'); if(!b) return; groupFilter = b.dataset.gf; renderGroupBar(); renderList(); });
 $('#grid').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if(b) openView(b.dataset.open); });
 $('#q').addEventListener('input', renderList);
 $('#tabs').addEventListener('click', e => {
@@ -1273,15 +1490,22 @@ function card(d, live){
   const ing = listOrText('ing', r => `<div class="ing"><span>${esc(r.name)}</span><b>${esc(r.qty)}</b></div>`);
   const steps = listOrText('steps', s => `<div class="stp"><i>${String(++n).padStart(2,'0')}</i><span>${esc(s)}</span></div>`);
   const deco = listOrText('deco', s => `<div class="dec"><i>—</i><span>${esc(s)}</span></div>`);
-  const ics = d.serveIcons.map(iconById).filter(Boolean).map(i => `<div class="ic"><img src="${i.src}" alt="">${esc(iconName(i))}</div>`).join('');
+  const icHtml = arr => arr.map(iconById).filter(Boolean).map(i => `<div class="ic"><img src="${i.src}" alt="">${esc(iconName(i))}</div>`).join('');
+  const ics = icHtml(d.serveIcons), icsAlt = icHtml(d.serveAltIcons || []);
+  const cut = [(d.cutlery || []).map(cutName).filter(Boolean).join(', '), (d.cutText || '').trim()].filter(Boolean).join(' — ');
+  const gs = (d.groups || []).map(groupById).filter(Boolean);
+  const srows = [];
+  if(ics || d.serveText.trim()) srows.push(`<div class="pc-sr"><h2>${t('Serviranje in dekoracija')}</h2>${ics?`<div class="ics">${ics}</div>`:''}<p>${esc(d.serveText.trim())}</p></div>`);
+  if(icsAlt || (d.serveAltText || '').trim()) srows.push(`<div class="pc-sr alt"><h3>${t('Če primarne posode ni')}</h3>${icsAlt?`<div class="ics">${icsAlt}</div>`:''}<p>${esc((d.serveAltText || '').trim())}</p></div>`);
+  if(cut) srows.push(`<div class="pc-sr cut"><h3>${t('Pribor')}</h3><p>${esc(cut)}</p></div>`);
   const photo = d.photoV ? (live ? `<div class="ph" data-phbox><img data-ph="${d.id}" alt="${t('Fotografija')}: ${esc(d.name)}"></div>` : (d._src ? `<div class="ph"><img src="${d._src}" alt=""></div>` : '')) : '';
   const col1 = photo + (deco ? `<div class="decb"><h2>${t('Serviranje')}</h2>${deco}</div>` : '');
   const cols = [col1, ing ? `<h2>${t('Sestavine')}</h2>${ing}` : '', steps ? `<h2>${t('Postopek')}</h2>${steps}` : ''].filter(Boolean);
   return `<div class="pc">
     <div class="pc-h"><div class="t">${d.num?`<span class="n">${esc(d.num)}</span>`:''}<h1>${esc(d.name)}</h1>${d.desc?`<span class="d">${esc(d.desc)}</span>`:''}</div>
-      <div class="st">${d.cat?`<span class="tag c ${d.cat==='pijaca'?'p':''}">${t(CAT[d.cat])}</span>`:''}${d.station?`<span class="tag">${t(STATION[d.station])}</span>`:''}</div></div>
+      <div class="st">${d.cat?`<span class="tag c ${d.cat==='pijaca'?'p':''}">${t(CAT[d.cat])}</span>`:''}${d.station?`<span class="tag">${t(STATION[d.station])}</span>`:''}${gs.map(g => `<span class="tag g">${gIcon(g.icon)}${esc(groupName(g))}</span>`).join('')}</div></div>
     ${cols.length ? `<div class="pc-g n${cols.length}">${cols.map(c => `<div class="pc-c">${c}</div>`).join('')}</div>` : ''}
-    ${(ics || d.serveText.trim()) ? `<div class="pc-s"><h2>${t('Serviranje in dekoracija')}</h2>${ics?`<div class="ics">${ics}</div>`:''}<p>${esc(d.serveText.trim())}</p></div>` : ''}
+    ${srows.length ? `<div class="pc-s">${srows.join('')}</div>` : ''}
   </div>`;
 }
 
@@ -1295,6 +1519,8 @@ function openEditor(id){
   $('#fName').value=cur.name; renderStation(); $('#fDesc').value=cur.desc; $('#fNum').value=cur.num;
   $('#ingText').value=cur.ingText; $('#stepsText').value=cur.stepsText; $('#decoText').value=cur.decoText; $('#serveText').value=cur.serveText;
   iconFilter = 'cat';
+  $('#serveAltText').value = cur.serveAltText; $('#cutText').value = cur.cutText;
+  renderAlt(!!(cur.serveAltIcons.length || cur.serveAltText)); renderCut(); renderGrpChips();
   renderCat(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderModes(); renderIcons();
   cur._photo = null; renderPhoto();
   if(src && src.photoV){ $('#pPrev').textContent = t('Nalagam …'); getPhoto(src).then(p => { if(cur && cur.id===src.id && !cur._photoChanged){ cur._photo = p; renderPhoto(); } }); }
@@ -1376,16 +1602,35 @@ function renderIcons(){
   $('#icoFilter').classList.toggle('hidden', !hasCat);
   if(hasCat) $('#icoCatBtn').textContent = t(CAT[cur.cat]);
   $('#icoFilter').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.if === iconFilter));
-  const list = ICONS.filter(i => !hasCat || iconFilter === 'all' || i.cat === cur.cat || i.cat === 'oboje' || cur.serveIcons.includes(i.id));
-  $('#icons').innerHTML = list.map(i => `<button type="button" class="ico" data-ico="${i.id}" aria-pressed="${cur.serveIcons.includes(i.id)}"><span class="tick">${SVG.tick}</span><img src="${i.src}" alt="">${esc(iconName(i))}</button>`).join('');
+  const grid = (el, sel) => {
+    const list = ICONS.filter(i => !hasCat || iconFilter === 'all' || i.cat === cur.cat || i.cat === 'oboje' || sel.includes(i.id));
+    el.innerHTML = list.map(i => `<button type="button" class="ico" data-ico="${i.id}" aria-pressed="${sel.includes(i.id)}"><span class="tick">${SVG.tick}</span><img src="${i.src}" alt="">${esc(iconName(i))}</button>`).join('');
+  };
+  grid($('#icons'), cur.serveIcons); grid($('#iconsAlt'), cur.serveAltIcons);
 }
+function renderAlt(open){
+  if(open !== undefined) cur._altOpen = open;
+  $('#altPane').classList.toggle('hidden', !cur._altOpen); $('#altAdd').classList.toggle('hidden', !!cur._altOpen);
+}
+$('#altAdd').onclick = () => { renderAlt(true); $('#iconsAlt').scrollIntoView({block:'nearest'}); };
+$('#altRemove').onclick = () => { cur.serveAltIcons = []; cur.serveAltText = ''; $('#serveAltText').value = ''; renderIcons(); renderAlt(false); };
+function renderCut(){
+  $('#cutChips').innerHTML = CUTLERY.map(([id,n]) => `<button type="button" class="chipbtn" data-cut="${id}" aria-pressed="${cur.cutlery.includes(id)}">${esc(t(n))}</button>`).join('');
+}
+$('#cutChips').addEventListener('click', e => { const b = e.target.closest('[data-cut]'); if(!b) return; const a = cur.cutlery, id = b.dataset.cut; a.includes(id) ? a.splice(a.indexOf(id),1) : a.push(id); b.setAttribute('aria-pressed', a.includes(id)); });
+function renderGrpChips(){
+  $('#grpChips').innerHTML = GROUPS.length
+    ? GROUPS.map(g => `<button type="button" class="chipbtn" data-grp="${g.id}" aria-pressed="${cur.groups.includes(g.id)}">${gIcon(g.icon)}${esc(groupName(g))}</button>`).join('')
+    : `<span class="hint" style="margin:0">${t('Skupine ureja skrbnik.')}</span>`;
+}
+$('#grpChips').addEventListener('click', e => { const b = e.target.closest('[data-grp]'); if(!b) return; const a = cur.groups, id = b.dataset.grp; a.includes(id) ? a.splice(a.indexOf(id),1) : a.push(id); b.setAttribute('aria-pressed', a.includes(id)); });
 $('#icoFilter').addEventListener('click', e => { const b = e.target.closest('[data-if]'); if(!b) return; iconFilter = b.dataset.if; renderIcons(); });
-$('#icons').addEventListener('click', e => {
+['#icons','#iconsAlt'].forEach(sel => $(sel).addEventListener('click', e => {
   const b = e.target.closest('[data-ico]'); if(!b) return;
-  const id = b.dataset.ico, a = cur.serveIcons;
+  const id = b.dataset.ico, a = sel === '#icons' ? cur.serveIcons : cur.serveAltIcons;
   a.includes(id) ? a.splice(a.indexOf(id),1) : a.push(id);
   b.setAttribute('aria-pressed', a.includes(id));
-});
+}));
 $('#fPhoto').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value=''; if(!f) return;
   let src;
@@ -1504,7 +1749,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#imgModal
 $('#bPhotoDel').onclick = () => { if(ask('Odstranim fotografijo?')){ cur._photo=null; cur._photoChanged=true; renderPhoto(); } };
 function syncText(){
   cur.name=$('#fName').value.trim(); cur.desc=$('#fDesc').value.trim(); cur.num=$('#fNum').value.trim();
-  cur.ingText=$('#ingText').value; cur.stepsText=$('#stepsText').value; cur.decoText=$('#decoText').value; cur.serveText=$('#serveText').value;
+  cur.ingText=$('#ingText').value; cur.stepsText=$('#stepsText').value; cur.decoText=$('#decoText').value; cur.serveText=$('#serveText').value; cur.serveAltText=$('#serveAltText').value; cur.cutText=$('#cutText').value.trim();
 }
 async function saveDish(){
   syncText();
@@ -1642,7 +1887,7 @@ async function backup(){
   busy(true,'Pripravljam kopijo …');
   try{
     const photos = await api('photos').catch(()=>null) || {};
-    const blob = new Blob([JSON.stringify({app:'ponudba',v:2,items:raw,photos})], {type:'application/json'});
+    const blob = new Blob([JSON.stringify({app:'ponudba',v:3,items:raw,photos,groups:groupDb,icons:iconDb})], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = 'ponudba-kopija-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); logAction('backup', null, who);
     setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
@@ -1662,7 +1907,7 @@ $('#fImport').addEventListener('change', async e => {
   const replace = ask('V datoteki je {n} vnosov.\n\nV redu = ZAMENJAJ celotno ponudbo za vse\nPrekliči = samo dodaj k obstoječim', {n});
   busy(true,'Uvažam …');
   try{
-    if(replace){ await api('photos','PUT',photos); await api('items','PUT',items); }
+    if(replace){ await api('photos','PUT',photos); await api('items','PUT',items); if(data && data.groups) await api('groups','PUT',data.groups); if(data && data.icons) await api('icons','PUT',data.icons); }
     else { for(const [id,d] of Object.entries(items)){ const nid = raw[id] ? uid() : id; if(photos[id]) await api(`photos/${nid}`,'PUT',photos[id]); await api(`items/${nid}`,'PUT',d); } }
     photoCache.clear(); logAction('import', null, who); toast('Uvoz končan.');
   }catch(err){ toast('Uvoz ni uspel.'); }
@@ -1672,10 +1917,10 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.19-1';
+const APP_VERSION = '2026.12.20-1';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
-function reconnect(){ connect(); connectIcons(); }
+function reconnect(){ connect(); connectIcons(); connectGroups(); }
 // ko se aplikacija vrne iz ozadja (posebej iOS) ali se vrne internet, preveri povezavo
 document.addEventListener('visibilitychange', () => {
   if(document.hidden) return;
@@ -1715,6 +1960,7 @@ renderSys();
 rebuild();
 connect();
 connectIcons();
+connectGroups();
 </script>
 </body>
 </html>
