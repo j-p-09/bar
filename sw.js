@@ -2,7 +2,7 @@
    Hrani aplikacijo (stran, ikone) za hiter zagon in delovanje brez povezave.
    Podatki iz baze NE gredo skozi tukaj – vedno pridejo v živo iz Firebase.
    Ob vsaki novi različici se spremeni VERSION, aplikacija pa pokaže »Posodobi«. */
-const VERSION = '2026.12.20-1';
+const VERSION = '2026.12.20-3';
 const CACHE = 'ponudba-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/apple-touch-icon.png'];
