@@ -825,6 +825,35 @@ label.f,.f{color:var(--ink)}
 .inp.secinp{font-weight:700;background:var(--accent-soft);border-color:var(--accent-line);flex:1}
 .addrows{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:560px){ .r.rsec{flex-wrap:nowrap} .r.rsec [data-f="name"]{flex:1 1 0;flex-basis:0;min-width:0} }
+/* vidnost receptov in skrbniški pogled */
+.dwrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dwrap.off .dcard{opacity:.62;border-style:dashed}
+.dwrap.off .dcard:hover{opacity:.9}
+.hidbadge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:700;color:#8F2D0E;background:#FCE3DC;border-radius:999px;padding:3px 10px 3px 8px}
+.hidbadge svg{width:14px;height:14px}
+.vistgl{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-weight:700;font-size:13.5px;min-height:38px;padding:6px 12px;color:var(--ink)}
+.vistgl svg{width:17px;height:17px}
+.vistgl.on{background:#E3F2E8;border-color:#1F6F3C;color:#1F6F3C}
+.vistgl:not(.on){background:#FCE3DC;border-color:#B42318;color:#B42318}
+.vistgl.sm{min-height:32px;padding:4px 10px;font-size:12.5px}
+.avbar{position:sticky;top:64px;z-index:9;background:var(--ink);color:var(--paper)}
+.avin{max-width:1200px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}
+.avin > svg{width:20px;height:20px;color:#FB8F67;flex-shrink:0}
+.avin > span{flex:1;min-width:0}
+.avin .avt{color:#CFC9BC}
+.avin .btn{background:transparent;color:var(--paper);border-color:var(--paper)}
+.avin .btn:hover{background:rgba(255,255,255,.1)}
+.vstatus{display:flex;align-items:center;gap:8px;max-width:1000px;margin:0 auto 12px;background:#FCE3DC;color:#8F2D0E;border:1.5px solid #F3B3A0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+.vstatus svg{width:18px;height:18px;flex-shrink:0}
+.ahead #aView svg{width:17px;height:17px}
+.gcard{display:flex;flex-direction:column;gap:6px}
+.gcard .btn{justify-content:center}
+.gcard.off .itile{opacity:.6;border-style:dashed}
+.gstate{font-size:11.5px;font-weight:700;color:#1F6F3C}
+.gcard.off .gstate{color:#B42318}
+.act.recipe-off,.act.group-off{background:#FCE3DC;color:#A3260B}
+.act.recipe-on,.act.group-on{background:#DFF0E5;color:#1F6F3C}
+@media (max-width:560px){ .avbar{top:58px} .avin{padding:8px 14px;font-size:13px} .avin .avt{display:none} .ahead #aView{flex-basis:100%;justify-content:center} }
 </style>
 </head>
 <body>
@@ -863,6 +892,7 @@ label.f,.f{color:var(--ink)}
     <input type="file" id="fImport" accept="application/json,.json" class="hidden">
   </div></header>
 
+  <div class="avbar hidden" id="avBar" data-noi18n><div class="avin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Skrbniški pogled</b> · <span id="avWho"></span><span class="avt"></span></span><button class="btn small" id="avExit" type="button">Zapri skrbniški pogled</button></div></div>
   <main>
     <div class="banner hidden" id="banner"></div>
 
@@ -887,6 +917,7 @@ label.f,.f{color:var(--ink)}
             <button data-act="edit" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Uredi<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
             <button data-act="pdf" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Izvozi PDF</button>
             <button data-act="png" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Izvozi sliko</button>
+            <button data-act="toggle" role="menuitem" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.5M6.6 6.6C4.4 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span>Izklopi recept</span></button>
             <button data-act="dup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Podvoji<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
             <hr>
             <button data-act="del" class="danger" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Izbriši<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
@@ -894,6 +925,7 @@ label.f,.f{color:var(--ink)}
         </div>
       </div>
       <p class="trnote hidden" id="trNote"><i></i><span>Prevajam vsebino …</span></p>
+      <div class="vstatus hidden" id="viewStatus" data-noi18n></div>
       <div class="pcwrap" id="viewCard" data-noi18n></div>
     </section>
 
@@ -903,6 +935,7 @@ label.f,.f{color:var(--ink)}
         <h2>Skrbnik</h2>
         <span class="me" id="aMe"></span>
         <button class="btn small" id="aRefresh">Osveži</button>
+        <button class="btn primary" id="aView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/></svg>Poglej kot skrbnik</button>
       </div>
       <div id="aBody" data-noi18n></div>
     </section>
@@ -1196,7 +1229,16 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','fotografije {a}/{b}':'photos {a}/{b}','brez fotografij':'no photos','Brez povezave: shranjujem … {ph}':'Offline: saving … {ph}','Brez povezave: pripravljeno ({ph})':'Offline: ready ({ph})',
+ 'Ikone':'Icons','Poglej kot skrbnik':'View as admin','Skrbniški pogled':'Admin view','vidni so vsi recepti, tudi izklopljeni':'all recipes are visible, including disabled ones','Zapri skrbniški pogled':'Close admin view',
+ 'Vklopljen':'On','Izklopljen':'Off','Izklopi recept':'Disable recipe','Vklopi recept':'Enable recipe','V ponudbi':'On the menu','ponudba izklopljena':'offer disabled',
+ 'Ni v ponudbi – recept izklopljen':'Not on the menu – recipe disabled','Ni v ponudbi – ponudba izklopljena':'Not on the menu – offer disabled',
+ 'Ta recept je izklopljen – vidi ga samo skrbnik.':'This recipe is disabled – only the admin can see it.','Ponudba tega recepta je izklopljena – vidi ga samo skrbnik.':'The offer for this recipe is disabled – only the admin can see it.',
+ 'Ta recept trenutno ni v ponudbi.':'This recipe is currently not on the menu.','izklopljenih {n}':'disabled {n}',
+ 'Aktivna':'Active','Izklopljena':'Disabled','Aktiviraj ponudbo':'Activate offer','Izklopi ponudbo':'Disable offer',
+ 'Izklopim ponudbo »{name}«? {n} receptov iz nje bo vidnih samo skrbniku (razen tistih, ki so tudi v drugi aktivni ponudbi).':'Disable the offer “{name}”? {n} recipes in it will be visible only to the admin (except those also in another active offer).',
+ 'Recept je vklopljen in viden vsem.':'The recipe is enabled and visible to everyone.','Recept je izklopljen – vidi ga samo skrbnik.':'The recipe is disabled – only the admin can see it.',
+ 'Ponudba je aktivna.':'The offer is active.','Ponudba je izklopljena.':'The offer is disabled.','Skrbniški pogled je zaprt.':'Admin view closed.',
+ 'vklopil recept':'enabled recipe','izklopil recept':'disabled recipe','aktiviral ponudbo':'activated offer','izklopil ponudbo':'disabled offer','fotografije {a}/{b}':'photos {a}/{b}','brez fotografij':'no photos','Brez povezave: shranjujem … {ph}':'Offline: saving … {ph}','Brez povezave: pripravljeno ({ph})':'Offline: ready ({ph})',
  'Brez povezave: na voljo, ko je aplikacija nameščena s spletnega naslova':'Offline: available when installed from a web address',
  'Na voljo je nova različica {v} – posodobi':'New version {v} available – update','Na voljo je nova različica – posodobi':'New version available – update','Na voljo je nova različica {v}.':'New version {v} is available.',
  'Brez povezave ni mogoče shranjevati. Poskusi znova, ko bo internet.':'You cannot save while offline. Try again when you are online.','+ Dodaj razdelek':'+ Add section','Ime razdelka, npr. V palačinki':'Section name, e.g. Inside the pancake','Razdelek {n}':'Section {n}',
@@ -1271,7 +1313,7 @@ function applyStatic(){
 }
 function setLang(l){
   LANG = l; try{ localStorage.setItem('ponudba.lang', l); }catch(e){}
-  applyStatic(); setStatus(lastStatus[0], lastStatus[1]); renderMe(); renderList();
+  applyStatic(); setStatus(lastStatus[0], lastStatus[1]); renderMe(); renderAdminView(); renderList();
   if(!$('#vAdmin').classList.contains('hidden')){ renderAdmin(); if(ME) $('#aMe').textContent = t('Prijavljen: {name}', {name: ME.name}); }
   if(viewId && !$('#vView').classList.contains('hidden')) renderView();
   if(cur && !$('#vEdit').classList.contains('hidden')){ syncText(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderIcons(); renderCut(); renderGrpChips(); renderHl(); renderPhoto(); $('#eTitle').textContent = t(cur._new ? 'Nov vnos' : 'Uredi'); }
@@ -1340,7 +1382,7 @@ let idleT;
 function bumpIdle(){
   if(!ME) return;
   clearTimeout(idleT);
-  idleT = setTimeout(() => { if(!ME) return; cur = null; showList(); toast('Zaradi neaktivnosti si bil odjavljen.'); }, IDLE_MS);
+  idleT = setTimeout(() => { if(!ME) return; cur = null; ADMIN_VIEW = false; renderAdminView(); showList(); endAuth(); toast('Zaradi neaktivnosti si bil odjavljen.'); }, IDLE_MS);
 }
 ['pointerdown','keydown','input','scroll'].forEach(ev => document.addEventListener(ev, bumpIdle, {passive:true, capture:true}));
 let authResolve = null;
@@ -1367,7 +1409,7 @@ function logAction(action, d, who){
 }
 
 /* skrbniški pregled */
-const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
+const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
 const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
 const fmtTime = ms => ms ? new Date(ms).toLocaleString(LANG==='en' ? 'en-GB' : 'sl-SI', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 let logData = null;
@@ -1405,16 +1447,17 @@ function renderAdmin(){
       <td data-l="${t('Ustvaril')}">${creator ? esc(creator) : `<span class="none">${t('Ni podatka')}</span>`}<span class="sm">${createdAt ? fmtTime(createdAt) : ''}</span></td>
       <td data-l="${t('Zadnja sprememba')}">${d.updatedBy ? esc(d.updatedBy) : `<span class="none">${t('Ni podatka')}</span>`}<span class="sm">${fmtTime(d.updated)}</span></td>
       <td class="num" data-l="${t('Sprememb')}">${h.length}</td>
+      <td data-l="${t('V ponudbi')}"><button class="vistgl sm ${d.active ? 'on' : ''}" data-vis="${d.id}" aria-pressed="${d.active}">${t(d.active ? 'Vklopljen' : 'Izklopljen')}</button>${hiddenReason(d) === 'group' ? `<span class="sm">${t('ponudba izklopljena')}</span>` : ''}</td>
       <td style="text-align:right"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></td>
     </tr>
-    <tr class="hist ${open?'':'hidden'}" id="h-${d.id}"><td colspan="5">${h.length ? `<ul>${h.map(li).join('')}</ul>` : `<span class="note" style="color:var(--muted);font-size:13px">${t('Še ni zabeleženih dejanj.')}</span>`}<div class="hfoot">${foot}</div></td></tr>`;
+    <tr class="hist ${open?'':'hidden'}" id="h-${d.id}"><td colspan="6">${h.length ? `<ul>${h.map(li).join('')}</ul>` : `<span class="note" style="color:var(--muted);font-size:13px">${t('Še ni zabeleženih dejanj.')}</span>`}<div class="hfoot">${foot}</div></td></tr>`;
   }).join('');
   const last = logData.slice(0, 200);
   $('#aBody').innerHTML = `
     <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
-      <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th>${t('V ponudbi')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="asec"><h3>${t('Skupine ponudbe')}<span>${GROUPS.length}</span></h3>
-      <div class="igrid">${GROUPS.map(g => `<button class="itile gtile" data-gedit="${g.id}"><span class="pen">${PENCIL}</span>${gIcon(g.icon)}<b>${esc(groupName(g))}</b><span class="icat">${plural(dishes.filter(d => d.groups.includes(g.id)).length)}</span></button>`).join('')}
+      <div class="igrid">${GROUPS.map(g => `<div class="gcard ${g.active === false ? 'off' : ''}"><button class="itile gtile" data-gedit="${g.id}"><span class="pen">${PENCIL}</span>${gIcon(g.icon)}<b>${esc(groupName(g))}</b><span class="icat">${plural(dishes.filter(d => d.groups.includes(g.id)).length)}</span><span class="gstate">${t(g.active === false ? 'Izklopljena' : 'Aktivna')}</span></button><button class="btn small ${g.active === false ? 'primary' : ''}" data-gtoggle="${g.id}">${t(g.active === false ? 'Aktiviraj ponudbo' : 'Izklopi ponudbo')}</button></div>`).join('')}
         <button class="itile add" data-gadd>+ ${t('Dodaj skupino')}</button></div></div>
     <div class="asec"><h3>${t('Vsa dejanja')}<span>${t('zadnjih {n}', {n: last.length})}</span></h3>
       ${last.length ? `<ul class="loglist hist" style="list-style:none;margin:0">${last.map(li).join('')}</ul>` : `<p style="padding:14px 16px;margin:0;color:var(--muted)">${t('Še ni zabeleženih dejanj.')}</p>`}</div>
@@ -1426,6 +1469,8 @@ function gfxSection(){ return `<div class="asec" id="gfxSec"><h3>${t('Ikone')}<s
       <div class="igrid">${ICONS.map(i => `<button class="itile" data-iedit="${i.id}"><span class="pen">${PENCIL}</span><img src="${i.src}" alt=""><b>${esc(iconName(i))}</b><span class="icat ${i.cat}">${t(i.cat==='oboje'?'Oboje':CAT[i.cat])}</span></button>`).join('')}
         <button class="itile add" data-iadd>+ ${t('Dodaj ikono')}</button></div></div>`; }
 $('#aBody').addEventListener('click', e => {
+  const vb = e.target.closest('[data-vis]'); if(vb) return toggleRecipe(vb.dataset.vis);
+  const gt = e.target.closest('[data-gtoggle]'); if(gt) return toggleGroup(gt.dataset.gtoggle);
   const ie = e.target.closest('[data-iedit]'); if(ie) return openIconEditor(ie.dataset.iedit);
   const ge = e.target.closest('[data-gedit]'); if(ge) return openGroupEditor(ge.dataset.gedit);
   if(e.target.closest('[data-gadd]')) return openGroupEditor(null);
@@ -1457,6 +1502,36 @@ $('#aBody').addEventListener('submit', async e => {
   }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
   busy(false);
 });
+
+/* ----- vklop / izklop receptov in ponudb (skrbnik) ----- */
+async function toggleRecipe(id){
+  const d = dishes.find(x => x.id === id); if(!d || !ME) return;
+  const on = !d.active, who = ME.name;
+  try{
+    await api(`items/${id}`, 'PATCH', {active: on});
+    logAction(on ? 'recipe-on' : 'recipe-off', d, who);
+    toast(on ? 'Recept je vklopljen in viden vsem.' : 'Recept je izklopljen – vidi ga samo skrbnik.');
+  }catch(e){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
+}
+async function toggleGroup(id){
+  const g = GROUPS.find(x => x.id === id); if(!g || !ME) return;
+  const on = g.active === false, who = ME.name;
+  const n = dishes.filter(d => d.groups.includes(id)).length;
+  if(!on && !ask('Izklopim ponudbo »{name}«? {n} receptov iz nje bo vidnih samo skrbniku (razen tistih, ki so tudi v drugi aktivni ponudbi).', {name: groupName(g), n})) return;
+  try{
+    await api(`groups/${id}`, 'PATCH', {active: on, updated: Date.now(), updatedBy: who});
+    logAction(on ? 'group-on' : 'group-off', {id, name: g.name}, who);
+    toast(on ? 'Ponudba je aktivna.' : 'Ponudba je izklopljena.');
+  }catch(e){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
+}
+function renderAdminView(){
+  document.body.classList.toggle('adminview', ADMIN_VIEW);
+  $('#avBar').classList.toggle('hidden', !ADMIN_VIEW);
+  if(ADMIN_VIEW && ME) $('#avWho').textContent = ME.name;
+  $('#avBar b').textContent = t('Skrbniški pogled'); $('#avBar .avt').textContent = ' · ' + t('vidni so vsi recepti, tudi izklopljeni'); $('#avExit').textContent = t('Zapri skrbniški pogled');
+}
+$('#aView').onclick = () => { ADMIN_VIEW = true; renderAdminView(); showList(); renderList(); };
+$('#avExit').onclick = () => { ADMIN_VIEW = false; renderAdminView(); showList(); endAuth(); renderList(); toast('Skrbniški pogled je zaprt.'); };
 
 /* ----- skupine ponudbe (skrbnik) ----- */
 let gcur = null;
@@ -1644,6 +1719,7 @@ function norm(id, d){
   x.station = normStation(d.station);
   x.createdBy = d.createdBy || ''; x.updatedBy = d.updatedBy || ''; x.createdAt = d.createdAt || 0;
   x.creatorSetBy = d.creatorSetBy || ''; x.creatorSetAt = d.creatorSetAt || 0;
+  x.active = d.active !== false;
   return x;
 }
 function rebuild(){
@@ -1654,8 +1730,10 @@ function rebuild(){
   if(!$('#vAdmin').classList.contains('hidden')) renderAdmin();
   if(cur && !$('#vEdit').classList.contains('hidden')) renderNumHint();
   if(viewId){
-    if(dishes.find(d=>d.id===viewId)) renderView();
-    else if(!$('#vView').classList.contains('hidden')){ toast('Ta vnos je nekdo izbrisal.'); showList(); }
+    const vd = dishes.find(d=>d.id===viewId);
+    if(vd && (ADMIN_VIEW || isPublic(vd) || !$('#vEdit').classList.contains('hidden'))) renderView();
+    else if(vd && !$('#vView').classList.contains('hidden')){ toast('Ta recept trenutno ni v ponudbi.'); showList(); }
+    else if(!vd && !$('#vView').classList.contains('hidden')){ toast('Ta vnos je nekdo izbrisal.'); showList(); }
   }
 }
 function toStore(d){
@@ -1879,9 +1957,18 @@ function toast(msg){ if(navigator.onLine === false && /ni uspel|ni uspelo|ni bil
 function busy(on, text){ $('#busy').textContent = t(text || 'Pripravljam …'); $('#busy').classList.toggle('hidden', !on); }
 const CAT_ORDER = {hrana:0, pijaca:1};
 function sorted(list){ return list.sort((a,b)=> ((CAT_ORDER[a.cat] ?? 2) - (CAT_ORDER[b.cat] ?? 2)) || (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
+/* vidnost: recept je viden vsem, če je vklopljen in (nima skupine ali je vsaj ena njegova ponudba aktivna) */
+let ADMIN_VIEW = false;
+function hiddenReason(d){
+  if(d.active === false) return 'off';
+  const gs = d.groups.map(id => GROUPS.find(g => g.id === id)).filter(Boolean);
+  if(gs.length && gs.every(g => g.active === false)) return 'group';
+  return '';
+}
+const isPublic = d => !hiddenReason(d);
 function visible(){
   const q = $('#q').value.trim().toLowerCase();
-  return sorted(dishes.filter(d => (tab==='all' || d.cat===tab) && (!q || [d.name,d.groups.map(id => groupName(groupById(id))).join(' '),STATION[d.station]||'',t(STATION[d.station]||''),d.desc,d.num].join(' ').toLowerCase().includes(q))));
+  return sorted(dishes.filter(d => (ADMIN_VIEW || isPublic(d)) && (tab==='all' || d.cat===tab) && (!q || [d.name,d.groups.map(id => groupName(groupById(id))).join(' '),STATION[d.station]||'',t(STATION[d.station]||''),d.desc,d.num].join(' ').toLowerCase().includes(q))));
 }
 
 /* ===== Meniji ===== */
@@ -1906,6 +1993,7 @@ bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
   const d = dishes.find(x=>x.id===viewId); if(!d) return;
   if(act==='pdf') return exportPdf([[d]]);
   if(act==='png') return exportPng(d);
+  if(act==='toggle') return toggleRecipe(d.id);
   if(!await requireAuth()) return;
   if(act==='edit') return openEditor(d.id);
   if(act==='dup') return duplicate(d);
@@ -1915,12 +2003,14 @@ bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
 /* ===== Seznam ===== */
 function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus();
   if(v !== '#vAdmin'){ closeIconEditor(); closeGroupEditor(); openRows.clear(); fixing = null; iconsOpen = false; }
-  if(v !== '#vEdit' && v !== '#vAdmin') endAuth(); }
+  if(v !== '#vEdit' && v !== '#vAdmin' && !ADMIN_VIEW) endAuth(); }
 function showList(){ viewId = null; show('#vList'); }
 function renderList(){
   const list = visible();
-  const nH = dishes.filter(d=>d.cat==='hrana').length, nP = dishes.filter(d=>d.cat==='pijaca').length;
-  $('#count').textContent = t('{n} prikazanih · hrana {h} · pijača {p}', {n:list.length, h:nH, p:nP});
+  const pool = ADMIN_VIEW ? dishes : dishes.filter(isPublic);
+  const nH = pool.filter(d=>d.cat==='hrana').length, nP = pool.filter(d=>d.cat==='pijaca').length;
+  const nHid = dishes.filter(d => !isPublic(d)).length;
+  $('#count').textContent = t('{n} prikazanih · hrana {h} · pijača {p}', {n:list.length, h:nH, p:nP}) + (ADMIN_VIEW && nHid ? ' · ' + t('izklopljenih {n}', {n:nHid}) : '');
   const grid = $('#grid');
   if(!loaded && !dishes.length){ grid.innerHTML = `<div class="empty"><b>${t('Nalagam …')}</b>${t('Povezujem se s skupno bazo.')}</div>`; return; }
   if(!dishes.length){ grid.innerHTML = `<div class="empty"><b>${t('Ponudba je prazna')}</b>${t('Odpri meni (tri črtice) in izberi »Nov vnos«.')}</div>`; return; }
@@ -1931,19 +2021,22 @@ function renderList(){
     const head = (tab === 'all' && d.cat !== lastCat && CAT[d.cat]) ? `<h2 class="lsec">${t(CAT[d.cat])}<span>${counts[d.cat]}</span></h2>` : '';
     lastCat = d.cat;
     const gs = d.groups.map(groupById).filter(Boolean);
-    return head + `
+    const why = hiddenReason(d);
+    const tgl = ADMIN_VIEW ? `<button class="vistgl ${d.active ? 'on' : ''}" data-vis="${d.id}" aria-pressed="${d.active}">${d.active ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/></svg>' + t('Vklopljen') : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.5M6.6 6.6C4.4 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' + t('Izklopljen')}</button>` : '';
+    return head + `<div class="dwrap ${why ? 'off' : ''}">
     <button class="dcard" data-open="${d.id}">
       ${d.photoV ? `<div class="dthumb"><img data-ph="${d.id}" alt=""></div>` : ''}
       <div class="dbody">
         <span class="dtop"><span class="dmeta">${esc([d.num && t('Št. {n}',{n:d.num}), STATION[d.station] && t(STATION[d.station])].filter(Boolean).join(' · ')) || '&nbsp;'}</span></span>
         <h3>${esc(d.name) || `<span style="color:var(--muted)">${t('Brez naziva')}</span>`}</h3>
+        ${ADMIN_VIEW && why ? `<span class="hidbadge">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.5M6.6 6.6C4.4 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'}${t(why === 'off' ? 'Ni v ponudbi – recept izklopljen' : 'Ni v ponudbi – ponudba izklopljena')}</span>` : ''}
         ${(gs.length || (d.hlOn && d.hlTime)) ? `<div class="dbadges">${d.hlOn && d.hlTime ? `<span class="tbadge">${'<svg class="gsvg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>'}${esc(d.hlTime)}</span>` : ''}${gs.map(g => `<span class="gbadge">${gIcon(g.icon)}${esc(groupName(g))}</span>`).join('')}</div>` : ''}
         <div class="dicons">${d.serveIcons.map(id=>{const i=iconById(id);return i?`<img src="${i.src}" alt="${esc(iconName(i))}" title="${esc(iconName(i))}">`:''}).join('')}</div>
       </div>
-    </button>`; }).join('');
+    </button>${tgl}</div>`; }).join('');
   hydrate(grid);
 }
-$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if(b) openView(b.dataset.open); });
+$('#grid').addEventListener('click', e => { const v = e.target.closest('[data-vis]'); if(v) return toggleRecipe(v.dataset.vis); const b = e.target.closest('[data-open]'); if(b) openView(b.dataset.open); });
 $('#q').addEventListener('input', renderList);
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return; tab = b.dataset.cat;
@@ -1954,6 +2047,11 @@ $('#tabs').addEventListener('click', e => {
 function openView(id){ viewId = id; renderView(); show('#vView'); }
 function renderView(){
   const d = dishes.find(x=>x.id===viewId); if(!d) return;
+  const why = hiddenReason(d);
+  $('#viewStatus').classList.toggle('hidden', !(ADMIN_VIEW && why));
+  if(ADMIN_VIEW && why) $('#viewStatus').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3 3.5M6.6 6.6C4.4 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span>' + esc(t(why === 'off' ? 'Ta recept je izklopljen – vidi ga samo skrbnik.' : 'Ponudba tega recepta je izklopljena – vidi ga samo skrbnik.')) + '</span>';
+  const vt = $('#viewMenu [data-act="toggle"]'); vt.classList.toggle('hidden', !ADMIN_VIEW);
+  vt.querySelector('span').textContent = t(d.active ? 'Izklopi recept' : 'Vklopi recept');
   $('#viewCard').innerHTML = card(shown(d), true); hydrate($('#viewCard'));
   const need = LANG === 'en' && !trFor(d);
   $('#trNote').classList.toggle('hidden', !need);
@@ -2411,7 +2509,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.24-1';
+const APP_VERSION = '2026.12.24-2';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
