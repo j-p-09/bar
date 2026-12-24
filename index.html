@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F4F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F4F1EA; --ink:#1B1B1B; --muted:#5C5850; --line:#CFC9BC; --tint:#E4DED1;
@@ -854,6 +854,27 @@ label.f,.f{color:var(--ink)}
 .act.recipe-off,.act.group-off{background:#FCE3DC;color:#A3260B}
 .act.recipe-on,.act.group-on{background:#DFF0E5;color:#1F6F3C}
 @media (max-width:560px){ .avbar{top:58px} .avin{padding:8px 14px;font-size:13px} .avin .avt{display:none} .ahead #aView{flex-basis:100%;justify-content:center} }
+/* pametna postavitev */
+.pc-g.smart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;align-items:start}
+.pc-g.smart > .s2{grid-column:span 2}
+.pc-g.smart > .s3{grid-column:span 3}
+.pc-c > .blk + .blk,.pc-c > .ph + .blk,.pc-c > * + .pnote{margin-top:16px}
+.pc-c.s2 .ph,.pc-c.s3 .ph{max-height:240px}
+.blk{display:flex;flex-direction:column;gap:6px}
+@container (max-width:880px){
+  .pc-g.smart{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-g.smart > .s2,.pc-g.smart > .s3{grid-column:1/-1}
+}
+@container (max-width:560px){
+  .pc-g.smart{grid-template-columns:minmax(0,1fr)}
+  .pc-g.smart > *{grid-column:auto}
+}
+/* opomba – rumen listek */
+.pnote{position:relative;background:#FFF2A8;background-image:linear-gradient(180deg,#FFF6BF 0,#FFEE94 100%);color:#3A3320;padding:22px 18px 16px;border-radius:2px 2px 4px 14px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 8px 16px -8px rgba(60,50,10,.35);transform:rotate(-1.2deg);margin:8px 6px 6px}
+.pnote .pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF7A59 0,#D9481C 55%,#9C2E0C 100%);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.pnote .nl{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A6A2E;margin-bottom:4px}
+.pnote p{margin:0;font-family:Caveat,"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:23px;font-weight:600;line-height:1.15;white-space:pre-line}
+.notein{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:22px;background:#FFF8CC;line-height:1.2}
 </style>
 </head>
 <body>
@@ -1016,6 +1037,12 @@ label.f,.f{color:var(--ink)}
           <div class="icons" id="iconsAlt" data-noi18n></div>
           <label class="f">Opis nadomestnega serviranja<textarea class="ta" id="serveAltText" style="min-height:70px" placeholder="npr. če ni deske, serviraj na okrogel krožnik …"></textarea></label>
         </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h3>Opomba <span class="opt">(neobvezno)</span></h3></div>
+        <textarea class="ta notein" id="noteText" placeholder="npr. Pazi, da sir ni pretopel – sicer se razleze!"></textarea>
+        <p class="hint" style="margin:8px 0 0">Na receptu se pokaže kot rumen listek.</p>
       </div>
 
       <div class="sec">
@@ -1229,7 +1256,7 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Poglej kot skrbnik':'View as admin','Skrbniški pogled':'Admin view','vidni so vsi recepti, tudi izklopljeni':'all recipes are visible, including disabled ones','Zapri skrbniški pogled':'Close admin view',
+ 'Ikone':'Icons','Opomba':'Note','Na receptu se pokaže kot rumen listek.':'Shown on the recipe as a yellow sticky note.','npr. Pazi, da sir ni pretopel – sicer se razleze!':'e.g. Make sure the cheese is not too hot – or it runs!','Poglej kot skrbnik':'View as admin','Skrbniški pogled':'Admin view','vidni so vsi recepti, tudi izklopljeni':'all recipes are visible, including disabled ones','Zapri skrbniški pogled':'Close admin view',
  'Vklopljen':'On','Izklopljen':'Off','Izklopi recept':'Disable recipe','Vklopi recept':'Enable recipe','V ponudbi':'On the menu','ponudba izklopljena':'offer disabled',
  'Ni v ponudbi – recept izklopljen':'Not on the menu – recipe disabled','Ni v ponudbi – ponudba izklopljena':'Not on the menu – offer disabled',
  'Ta recept je izklopljen – vidi ga samo skrbnik.':'This recipe is disabled – only the admin can see it.','Ponudba tega recepta je izklopljena – vidi ga samo skrbnik.':'The offer for this recipe is disabled – only the admin can see it.',
@@ -1322,7 +1349,7 @@ function setLang(l){
 /* prevajanje vsebine receptov (ne naziva) – prevod se shrani v bazo, da se vsak recept prevede le enkrat */
 const trCache = new Map(), trPending = new Map();
 function srcOf(d){ const o = {desc:d.desc, ing:d.ing, ingText:d.ingText, steps:d.steps, stepsText:d.stepsText, deco:d.deco, decoText:d.decoText, serveText:d.serveText};
-  if(d.serveAltText) o.serveAltText = d.serveAltText; if(d.cutText) o.cutText = d.cutText; if(d.hlOn && d.hlTime) o.hlTime = d.hlTime; return o; }
+  if(d.serveAltText) o.serveAltText = d.serveAltText; if(d.cutText) o.cutText = d.cutText; if(d.hlOn && d.hlTime) o.hlTime = d.hlTime; if(d.note && d.note.trim()) o.note = d.note; return o; }
 function hashStr(s){ let h = 5381; for(let i=0;i<s.length;i++) h = ((h<<5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length.toString(36); }
 async function gtrans(text){
   const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=sl&tl=en&dt=t&q=' + encodeURIComponent(text);
@@ -1350,8 +1377,8 @@ function ensureTr(d){
       if(saved && saved.h === h){ trCache.set(d.id, {h, data:saved}); idb.set('tr', d.id, saved); return saved; }
       if(navigator.onLine === false) return null;
       const s = srcOf(d);
-      const T = await translateAll([s.desc, s.ingText, s.stepsText, s.decoText, s.serveText, s.serveAltText, s.cutText, s.hlTime, ...s.ing.flatMap(r => [r.name, r.qty]), ...s.steps, ...s.deco]);
-      const data = {h, desc:T(s.desc), ingText:T(s.ingText), stepsText:T(s.stepsText), decoText:T(s.decoText), serveText:T(s.serveText), serveAltText:T(s.serveAltText||''), cutText:T(s.cutText||''), hlTime:T(s.hlTime||''),
+      const T = await translateAll([s.desc, s.ingText, s.stepsText, s.decoText, s.serveText, s.serveAltText, s.cutText, s.hlTime, s.note, ...s.ing.flatMap(r => [r.name, r.qty]), ...s.steps, ...s.deco]);
+      const data = {h, desc:T(s.desc), ingText:T(s.ingText), stepsText:T(s.stepsText), decoText:T(s.decoText), serveText:T(s.serveText), serveAltText:T(s.serveAltText||''), cutText:T(s.cutText||''), hlTime:T(s.hlTime||''), note:T(s.note||''),
         ing:s.ing.map(r => ({name:T(r.name), qty:T(r.qty), ...(r.sec ? {sec:true} : {})})), steps:s.steps.map(T), deco:s.deco.map(T)};
       trCache.set(d.id, {h, data}); idb.set('tr', d.id, data);
       api(`tr/${d.id}`, 'PUT', data).catch(() => {});
@@ -1364,7 +1391,7 @@ function ensureTr(d){
 function shown(d){
   if(LANG !== 'en') return d;
   const tr = trFor(d); if(!tr) return d;
-  return {...d, desc:tr.desc, ingText:tr.ingText, stepsText:tr.stepsText, decoText:tr.decoText, serveText:tr.serveText, serveAltText: tr.serveAltText || d.serveAltText, cutText: tr.cutText || d.cutText, hlTime: tr.hlTime || d.hlTime,
+  return {...d, desc:tr.desc, ingText:tr.ingText, stepsText:tr.stepsText, decoText:tr.decoText, serveText:tr.serveText, serveAltText: tr.serveAltText || d.serveAltText, cutText: tr.cutText || d.cutText, hlTime: tr.hlTime || d.hlTime, note: tr.note || d.note,
     ing: toArr(tr.ing).map((r,i) => ({name:r.name||'', qty:r.qty||'', ...((d.ing[i] && d.ing[i].sec) ? {sec:true} : {})})), steps: toArr(tr.steps), deco: toArr(tr.deco)};
 }
 
@@ -1706,7 +1733,7 @@ function blank(cat){
     ingMode:'list',ing:[{name:'',qty:''}],ingText:'',
     stepsMode:'list',steps:[''],stepsText:'',
     decoMode:'list',deco:[''],decoText:'',
-    serveIcons:[],serveText:'',serveAltIcons:[],serveAltText:'',cutlery:[],cutText:'',groups:[],hlOn:false,hlType:'peka',hlTime:'',hlTemp:'',updated:Date.now()};
+    serveIcons:[],serveText:'',serveAltIcons:[],serveAltText:'',cutlery:[],cutText:'',groups:[],hlOn:false,hlType:'peka',hlTime:'',hlTemp:'',note:'',updated:Date.now()};
 }
 function norm(id, d){
   const b = blank();
@@ -1714,7 +1741,7 @@ function norm(id, d){
   x.ing = toArr(d.ing).map(r => ({name:r.name||'', qty:r.qty||'', ...(r.sec ? {sec:true} : {})}));
   x.steps = toArr(d.steps).map(String); x.deco = toArr(d.deco).map(String);
   x.serveIcons = toArr(d.serveIcons); x.serveAltIcons = toArr(d.serveAltIcons); x.cutlery = toArr(d.cutlery); x.groups = toArr(d.groups);
-  ['ingText','stepsText','decoText','serveText','serveAltText','cutText','name','desc','num','hlTime','hlTemp'].forEach(k => x[k] = x[k] || '');
+  ['ingText','stepsText','decoText','serveText','serveAltText','cutText','name','desc','num','hlTime','hlTemp','note'].forEach(k => x[k] = x[k] || '');
   x.hlOn = !!d.hlOn; x.hlType = HL_TYPES.some(h => h[0] === d.hlType) ? d.hlType : 'peka';
   x.station = normStation(d.station);
   x.createdBy = d.createdBy || ''; x.updatedBy = d.updatedBy || ''; x.createdAt = d.createdAt || 0;
@@ -2060,6 +2087,58 @@ function renderView(){
 }
 $('#vBack').onclick = showList;
 
+/* ===== Pametna postavitev: izbere razporeditev, pri kateri je recept najnižji ===== */
+function smartLayout(d, keys){
+  if(!keys.length) return [];
+  const CPL = 32, LH = 20;                          // znakov v vrstici pri ozkem stolpcu, višina vrstice (px)
+  const lines = (s, span, cpl) => Math.max(1, Math.ceil((s || '').length / ((cpl || CPL) * span + (span - 1) * 4)));
+  const textH = (txt, span, cpl) => (txt || '').split('\n').reduce((a, l) => a + lines(l, span, cpl), 0) * LH;
+  function h(k, span){
+    if(k === 'photo') return 200;
+    if(k === 'ing'){
+      if(d.ingMode === 'text') return 34 + textH(d.ingText, span);
+      return 34 + d.ing.filter(r => r.name || r.qty).reduce((a, r) => a + (r.sec ? 40 : 10 + LH * lines(r.name + '  ' + r.qty, span)), 0);
+    }
+    if(k === 'steps'){
+      if(d.stepsMode === 'text') return 34 + textH(d.stepsText, span);
+      return 34 + d.steps.filter(Boolean).reduce((a, s) => a + 12 + LH * lines(s, span, CPL - 5), 0);
+    }
+    if(k === 'deco'){
+      if(d.decoMode === 'text') return 34 + textH(d.decoText, span);
+      return 34 + d.deco.filter(Boolean).reduce((a, s) => a + 6 + LH * lines(s, span, CPL - 3), 0);
+    }
+    if(k === 'note') return 58 + 24 * lines(d.note, span, 26);
+    return 0;
+  }
+  const ORDER = ['photo', 'ing', 'steps', 'deco', 'note'];
+  keys = ORDER.filter(k => keys.includes(k));
+  const SPANS = {1: [[3]], 2: [[1, 2], [2, 1]], 3: [[1, 1, 1]]};
+  let best = null;
+  const n = keys.length, total = Math.pow(3, n);
+  for(let m = 0; m < total; m++){
+    const asg = []; let x = m;
+    for(let i = 0; i < n; i++){ asg.push(x % 3); x = Math.floor(x / 3); }
+    const used = Math.max(...asg) + 1;
+    let ok = true; for(let c = 0; c < used; c++) if(!asg.includes(c)) { ok = false; break; }
+    if(!ok) continue;
+    if(keys[0] === 'photo' && asg[0] !== 0) continue;               // fotografija vedno levo zgoraj
+    const iIng = keys.indexOf('ing'), iSt = keys.indexOf('steps');
+    if(iIng >= 0 && iSt >= 0 && asg[iIng] > asg[iSt]) continue;     // sestavine pred postopkom
+    for(const spans of SPANS[used]){
+      const cols = spans.map(s => ({span: s, items: [], h: 0}));
+      keys.forEach((k, i) => { const c = cols[asg[i]]; c.items.push(k); c.h += h(k, c.span) + (c.items.length > 1 ? 16 : 0); });
+      const maxH = Math.max(...cols.map(c => c.h));
+      const area = cols.reduce((a, c) => a + c.h * c.span, 0);
+      // najnižji recept; pri enaki višini manj praznega prostora
+      // naraven vrstni red branja: kar je v ORDER prej, naj ne bo v stolpcu desno od poznejšega
+      let inv = 0; for(let i = 0; i < n; i++) for(let j = i + 1; j < n; j++) if(asg[i] > asg[j]) inv++;
+      const score = maxH * 3 + (maxH * 3 - area) * 0.15 + (keys.length >= 3 && used < 2 ? 400 : 0) + inv * 60;
+      if(!best || score < best.score) best = {score, cols};
+    }
+  }
+  return best.cols.map(c => ({span: c.span, items: c.items}));
+}
+
 function card(d, live){
   const listOrText = (k, rowFn) => d[k+'Mode']==='text'
     ? (d[k+'Text'].trim() ? `<p class="txt">${esc(d[k+'Text'].trim())}</p>` : '')
@@ -2078,13 +2157,19 @@ function card(d, live){
   if(icsAlt || (d.serveAltText || '').trim()) srows.push(`<div class="pc-sr alt"><h3>${t('Če primarne posode ni')}</h3>${icsAlt?`<div class="ics">${icsAlt}</div>`:''}<p>${esc((d.serveAltText || '').trim())}</p></div>`);
   if(cut) srows.push(`<div class="pc-sr cut"><h3>${t('Pribor')}</h3><p>${esc(cut)}</p></div>`);
   const photo = d.photoV ? (live ? `<div class="ph" data-phbox><img data-ph="${d.id}" alt="${t('Fotografija')}: ${esc(d.name)}"></div>` : (d._src ? `<div class="ph"><img src="${d._src}" alt=""></div>` : '')) : '';
-  const col1 = photo + (deco ? `<div class="decb"><h2>${t('Serviranje')}</h2>${deco}</div>` : '');
-  const cols = [col1, ing ? `<h2>${t('Sestavine')}</h2>${ing}` : '', steps ? `<h2>${t('Postopek')}</h2>${steps}` : ''].filter(Boolean);
+  const note = (d.note || '').trim();
+  const blocks = {};
+  if(photo) blocks.photo = photo;
+  if(ing) blocks.ing = `<div class="blk"><h2>${t('Sestavine')}</h2>${ing}</div>`;
+  if(steps) blocks.steps = `<div class="blk"><h2>${t('Postopek')}</h2>${steps}</div>`;
+  if(deco) blocks.deco = `<div class="blk decb"><h2>${t('Serviranje')}</h2>${deco}</div>`;
+  if(note) blocks.note = `<div class="pnote"><span class="pin" aria-hidden="true"></span><span class="nl">${t('Opomba')}</span><p>${esc(note)}</p></div>`;
+  const cols = smartLayout(d, Object.keys(blocks));
   return `<div class="pc">
     <div class="pc-h"><div class="t">${d.num?`<span class="n">${esc(d.num)}</span>`:''}<h1>${esc(d.name)}</h1>${d.desc?`<span class="d">${esc(d.desc)}</span>`:''}</div>
       <div class="st">${d.cat?`<span class="tag c ${d.cat==='pijaca'?'p':''}">${t(CAT[d.cat])}</span>`:''}${d.station?`<span class="tag">${t(STATION[d.station])}</span>`:''}${gs.map(g => `<span class="tag g">${gIcon(g.icon)}${esc(groupName(g))}</span>`).join('')}</div></div>
     ${hl}
-    ${cols.length ? `<div class="pc-g n${cols.length}">${cols.map(c => `<div class="pc-c">${c}</div>`).join('')}</div>` : ''}
+    ${cols.length ? `<div class="pc-g smart">${cols.map(c => `<div class="pc-c s${c.span}">${c.items.map(k => blocks[k]).join('')}</div>`).join('')}</div>` : ''}
     ${srows.length ? `<div class="pc-s">${srows.join('')}</div>` : ''}
   </div>`;
 }
@@ -2099,7 +2184,7 @@ function openEditor(id){
   $('#fName').value=cur.name; renderStation(); $('#fDesc').value=cur.desc; $('#fNum').value=cur.num;
   $('#ingText').value=cur.ingText; $('#stepsText').value=cur.stepsText; $('#decoText').value=cur.decoText; $('#serveText').value=cur.serveText;
   iconFilter = 'cat';
-  $('#serveAltText').value = cur.serveAltText; $('#cutText').value = cur.cutText; $('#hlTime').value = cur.hlTime; $('#hlTemp').value = cur.hlTemp; renderHl();
+  $('#serveAltText').value = cur.serveAltText; $('#cutText').value = cur.cutText; $('#hlTime').value = cur.hlTime; $('#hlTemp').value = cur.hlTemp; $('#noteText').value = cur.note; renderHl();
   renderAlt(!!(cur.serveAltIcons.length || cur.serveAltText)); renderCut(); renderGrpChips();
   renderCat(); renderRows('ing'); renderRows('steps'); renderRows('deco'); renderModes(); renderIcons();
   cur._photo = null; renderPhoto();
@@ -2340,7 +2425,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#imgModal
 $('#bPhotoDel').onclick = () => { if(ask('Odstranim fotografijo?')){ cur._photo=null; cur._photoChanged=true; renderPhoto(); } };
 function syncText(){
   cur.name=$('#fName').value.trim(); cur.desc=$('#fDesc').value.trim(); cur.num=$('#fNum').value.trim();
-  cur.ingText=$('#ingText').value; cur.stepsText=$('#stepsText').value; cur.decoText=$('#decoText').value; cur.serveText=$('#serveText').value; cur.serveAltText=$('#serveAltText').value; cur.cutText=$('#cutText').value.trim(); cur.hlTime=$('#hlTime').value.trim(); cur.hlTemp=$('#hlTemp').value.trim();
+  cur.ingText=$('#ingText').value; cur.stepsText=$('#stepsText').value; cur.decoText=$('#decoText').value; cur.serveText=$('#serveText').value; cur.serveAltText=$('#serveAltText').value; cur.cutText=$('#cutText').value.trim(); cur.hlTime=$('#hlTime').value.trim(); cur.hlTemp=$('#hlTemp').value.trim(); cur.note=$('#noteText').value.trim();
 }
 async function saveDish(){
   syncText();
@@ -2509,7 +2594,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.24-2';
+const APP_VERSION = '2026.12.24-3';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
