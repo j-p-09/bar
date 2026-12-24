@@ -432,7 +432,6 @@ label.f,.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight
 .sheet{width:210mm;height:296.5mm;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;page-break-after:always;break-after:page}
 .sheet:last-child{page-break-after:auto;break-after:auto}
 .sheet .pc + .pc{border-top:1.5px dashed #8A857A}
-@page{size:A4;margin:0}
 @media print{
   html,body{background:var(--paper)}
   #app,.toast,.busy,#stage{display:none !important}
@@ -875,7 +874,57 @@ label.f,.f{color:var(--ink)}
 .pnote .nl{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A6A2E;margin-bottom:4px}
 .pnote p{margin:0;font-family:Caveat,"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:23px;font-weight:600;line-height:1.15;white-space:pre-line}
 .notein{font-family:Caveat,"Segoe Print","Bradley Hand",cursive;font-size:22px;background:#FFF8CC;line-height:1.2}
+/* sestavine in zaloga */
+.ingentry{display:flex;align-items:center;gap:16px;padding:14px 18px;flex-wrap:wrap}
+.ingentry p{margin:0;flex:1 1 280px;font-size:14px;color:var(--text2)}
+.ingctl{padding:16px 18px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.ingrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ingrow .btn svg{width:18px;height:18px}
+.ingt td{vertical-align:top}
+.ingt .gname{min-height:36px;padding:6px 10px;font-weight:700;max-width:260px}
+.ingt .gmerge{min-height:36px;padding:6px 8px;max-width:200px;font-size:14px}
+.ingt .ginc{width:20px;height:20px;accent-color:var(--accent);margin-top:8px}
+.ingt .use{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px;padding-top:6px}
+.ingt .use span{background:var(--bg);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.ingt .use b{font-family:var(--mono);font-size:12px}
+.ingt tr.excl td{opacity:.45}
+.ingt tr.excl td:first-child{opacity:1}
+.linkbtn{border:0;background:none;padding:4px 0;color:var(--accent-d);font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px;display:block}
+.srclist{margin:4px 0 0;padding:0;list-style:none;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.srclist li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (max-width:700px){
+  .ingt thead{display:none}
+  .ingt tr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;padding:12px;border-bottom:1px solid var(--line)}
+  .ingt td{border:0;padding:0}
+  .ingt td:nth-child(3),.ingt td:last-child{grid-column:2}
+  .ingt .gname,.ingt .gmerge{max-width:none;width:100%}
+}
+/* dokumenti za tisk */
+.doc{font-family:var(--sans);color:#1B1B1B}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid #1B1B1B;padding-bottom:8px;margin-bottom:12px}
+.dhead h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.dhead p{margin:4px 0 0;font-size:12px;color:#4A4740}
+.dmeta2{text-align:right;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;line-height:1.5}
+.dmeta2 span{font-weight:500;letter-spacing:0;font-size:10.5px;color:#4A4740}
+.dfill{display:flex;gap:24px;margin:0 0 12px;font-size:12px;font-weight:600}
+.dfill span{flex:1;display:flex;gap:6px;align-items:flex-end}
+.dfill i{flex:1;border-bottom:1px solid #1B1B1B;height:14px}
+.dtab{width:100%;border-collapse:collapse;font-size:11.5px}
+.dtab thead th{text-align:left;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1.5px solid #1B1B1B;padding:5px 6px;background:#F4F1EA}
+.dtab td{border-bottom:1px solid #CFC9BC;padding:5px 6px;vertical-align:top}
+.dtab td.n{font-family:var(--mono);color:#5C5850}
+.dtab td.nm{font-weight:700}
+.dtab td.use span{display:inline-block;margin:0 10px 2px 0}
+.dtab td.use b{font-family:var(--mono)}
+.dtab td.sm{font-size:10px;color:#4A4740}
+.dtab.stock td{height:26px}
+.dtab.stock td.box{border-left:1px solid #CFC9BC}
+.dtab tr{break-inside:avoid;page-break-inside:avoid}
+.dtab tfoot td{border:0;padding:8px 0 0}
+.dfoot{font-family:var(--mono);font-size:9.5px;color:#5C5850;border-top:1px solid #CFC9BC;padding-top:5px}
+@media print{ html.printdoc, html.printdoc body, html.printdoc #print{background:#fff !important} }
 </style>
+<style id="pageStyle">@page{size:A4;margin:0}</style>
 </head>
 <body>
 <div id="app">
@@ -959,6 +1008,26 @@ label.f,.f{color:var(--ink)}
         <button class="btn primary" id="aView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/></svg>Poglej kot skrbnik</button>
       </div>
       <div id="aBody" data-noi18n></div>
+    </section>
+
+    <section id="vIng" class="hidden">
+      <div class="ahead">
+        <button class="btn" id="ingBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Nazaj</button>
+        <h2>Sestavine in zaloga</h2>
+      </div>
+      <div class="asec ingctl">
+        <div class="ingrow">
+          <div class="seg" role="group" aria-label="Postaja" id="ingSt"><button type="button" data-st="all" aria-pressed="true">Vse</button><button type="button" data-st="kuhinja" aria-pressed="false">Kuhinja</button><button type="button" data-st="sank" aria-pressed="false">Šank</button></div>
+          <label class="hlchk" style="min-height:40px"><input type="checkbox" id="ingOff"><span>Tudi izklopljeni recepti</span></label>
+          <span class="count" id="ingCount"></span>
+        </div>
+        <div class="ingrow">
+          <button class="btn primary" id="ingPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg>Prenesi izpis sestavin</button>
+          <button class="btn primary" id="stockPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Prenesi list za popis zaloge</button>
+        </div>
+        <p class="hint" style="margin:0">Enake sestavine iz različnih receptov so samodejno združene. Ime lahko popraviš, vrstice združiš ali ločiš in jih izločiš iz izpisa – aplikacija si to zapomni za naslednjič.</p>
+      </div>
+      <div class="asec"><div id="ingBody" data-noi18n></div></div>
     </section>
 
     <section id="vEdit" class="editor hidden">
@@ -1256,7 +1325,14 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Opomba':'Note','Na receptu se pokaže kot rumen listek.':'Shown on the recipe as a yellow sticky note.','npr. Pazi, da sir ni pretopel – sicer se razleze!':'e.g. Make sure the cheese is not too hot – or it runs!','Poglej kot skrbnik':'View as admin','Skrbniški pogled':'Admin view','vidni so vsi recepti, tudi izklopljeni':'all recipes are visible, including disabled ones','Zapri skrbniški pogled':'Close admin view',
+ 'Ikone':'Icons','Sestavine in zaloga':'Ingredients & stock','Odpri sestavine in zalogo':'Open ingredients & stock','Združen seznam vseh sestavin iz receptov za nabavo in popis zaloge. Prenese se kot PDF.':'A merged list of all recipe ingredients for purchasing and stock-taking. Downloads as PDF.',
+ 'Tudi izklopljeni recepti':'Include disabled recipes','Prenesi izpis sestavin':'Download ingredient list','Prenesi list za popis zaloge':'Download stock-taking sheet',
+ 'Enake sestavine iz različnih receptov so samodejno združene. Ime lahko popraviš, vrstice združiš ali ločiš in jih izločiš iz izpisa – aplikacija si to zapomni za naslednjič.':'Identical ingredients from different recipes are merged automatically. You can rename, merge, split or exclude rows – the app remembers this for next time.',
+ '{n} sestavin iz {r} receptov':'{n} ingredients from {r} recipes','izločenih {n}':'excluded {n}','Ni sestavin za izbrane recepte.':'No ingredients for the selected recipes.','V izpisu':'In list','Sestavina':'Ingredient','Uporaba v receptih':'Used in recipes','Združi z':'Merge with',
+ 'Skrij zapise':'Hide entries','Zapisi v receptih ({n})':'Entries in recipes ({n})','Loči v svojo vrstico':'Split into its own row','Izpis sestavin':'Ingredient list','List za popis zaloge':'Stock-taking sheet',
+ 'Kuhinja in šank':'Kitchen and bar','vključno z izklopljenimi':'including disabled','Prenesel: {who}':'Downloaded by: {who}','Prenesel skrbnik {who}, {at}':'Downloaded by admin {who}, {at}',
+ 'Uporaba v receptih (količina)':'Used in recipes (quantity)','Receptov':'Recipes','Datum popisa':'Count date','Popisal':'Counted by','Podpis':'Signature','Uporablja se v':'Used in','Zaloga':'Stock','Enota':'Unit','Opomba / naroči':'Note / order',
+ 'Ni sestavin za izpis.':'No ingredients to list.','prenesel izpis sestavin':'downloaded ingredient list','prenesel list za popis zaloge':'downloaded stock sheet','Opomba':'Note','Na receptu se pokaže kot rumen listek.':'Shown on the recipe as a yellow sticky note.','npr. Pazi, da sir ni pretopel – sicer se razleze!':'e.g. Make sure the cheese is not too hot – or it runs!','Poglej kot skrbnik':'View as admin','Skrbniški pogled':'Admin view','vidni so vsi recepti, tudi izklopljeni':'all recipes are visible, including disabled ones','Zapri skrbniški pogled':'Close admin view',
  'Vklopljen':'On','Izklopljen':'Off','Izklopi recept':'Disable recipe','Vklopi recept':'Enable recipe','V ponudbi':'On the menu','ponudba izklopljena':'offer disabled',
  'Ni v ponudbi – recept izklopljen':'Not on the menu – recipe disabled','Ni v ponudbi – ponudba izklopljena':'Not on the menu – offer disabled',
  'Ta recept je izklopljen – vidi ga samo skrbnik.':'This recipe is disabled – only the admin can see it.','Ponudba tega recepta je izklopljena – vidi ga samo skrbnik.':'The offer for this recipe is disabled – only the admin can see it.',
@@ -1436,7 +1512,7 @@ function logAction(action, d, who){
 }
 
 /* skrbniški pregled */
-const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
+const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'export-ing':'prenesel izpis sestavin', 'export-stock':'prenesel list za popis zaloge', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
 const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
 const fmtTime = ms => ms ? new Date(ms).toLocaleString(LANG==='en' ? 'en-GB' : 'sl-SI', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 let logData = null;
@@ -1481,6 +1557,8 @@ function renderAdmin(){
   }).join('');
   const last = logData.slice(0, 200);
   $('#aBody').innerHTML = `
+    <div class="asec"><h3>${t('Sestavine in zaloga')}</h3>
+      <div class="ingentry"><p>${t('Združen seznam vseh sestavin iz receptov za nabavo in popis zaloge. Prenese se kot PDF.')}</p><button class="btn primary" data-ingopen type="button">${t('Odpri sestavine in zalogo')}</button></div></div>
     <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
       <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th>${t('V ponudbi')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="asec"><h3>${t('Skupine ponudbe')}<span>${GROUPS.length}</span></h3>
@@ -1496,6 +1574,7 @@ function gfxSection(){ return `<div class="asec" id="gfxSec"><h3>${t('Ikone')}<s
       <div class="igrid">${ICONS.map(i => `<button class="itile" data-iedit="${i.id}"><span class="pen">${PENCIL}</span><img src="${i.src}" alt=""><b>${esc(iconName(i))}</b><span class="icat ${i.cat}">${t(i.cat==='oboje'?'Oboje':CAT[i.cat])}</span></button>`).join('')}
         <button class="itile add" data-iadd>+ ${t('Dodaj ikono')}</button></div></div>`; }
 $('#aBody').addEventListener('click', e => {
+  if(e.target.closest('[data-ingopen]')) return openIng();
   const vb = e.target.closest('[data-vis]'); if(vb) return toggleRecipe(vb.dataset.vis);
   const gt = e.target.closest('[data-gtoggle]'); if(gt) return toggleGroup(gt.dataset.gtoggle);
   const ie = e.target.closest('[data-iedit]'); if(ie) return openIconEditor(ie.dataset.iedit);
@@ -1529,6 +1608,148 @@ $('#aBody').addEventListener('submit', async e => {
   }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
   busy(false);
 });
+
+/* ----- sestavine in zaloga (skrbnik) ----- */
+let ingMap = {};            // prilagoditve skrbnika: ključ vira -> {to, excl}
+let ingSt = 'all', ingOff = false, ingOpenRows = new Set();
+const ingKey = s => String(s).toLowerCase().split(/[,(]/)[0].replace(/\s+/g, ' ').trim();
+const fbKey = s => encodeURIComponent(s).replace(/\./g, '%2E');
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function lev(a, b){
+  const m = a.length, n = b.length; if(!m) return n; if(!n) return m;
+  let prev = Array.from({length: n + 1}, (_, j) => j);
+  for(let i = 1; i <= m; i++){ const curr = [i]; for(let j = 1; j <= n; j++) curr[j] = Math.min(prev[j] + 1, curr[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); prev = curr; }
+  return prev[n];
+}
+function ingSources(){
+  const list = dishes.filter(d => (ingOff || isPublic(d)) && (ingSt === 'all' || d.station === ingSt));
+  const src = [];
+  list.forEach(d => {
+    const rows = d.ingMode === 'text'
+      ? d.ingText.split('\n').map(l => l.trim()).filter(l => l && !/:$/.test(l)).map(l => { const p = l.split(/\s+[–-]\s+/); return {name: p[0], qty: p[1] || ''}; })
+      : d.ing.filter(r => !r.sec && (r.name || '').trim());
+    rows.forEach(r => { const k = ingKey(r.name); if(k) src.push({key: k, name: r.name.trim(), qty: (r.qty || '').trim(), dish: d}); });
+  });
+  return {src, recipes: list.length};
+}
+function ingGroups(){
+  const {src, recipes} = ingSources();
+  // samodejno združevanje: enaka osnova ali zelo podobna (jajce / jajca, moka / moke)
+  const keys = [...new Set(src.map(s => s.key))].sort((a, b) => a.localeCompare(b, 'sl'));
+  const parent = {}; keys.forEach(k => parent[k] = k);
+  const find = k => parent[k] === k ? k : (parent[k] = find(parent[k]));
+  for(let i = 0; i < keys.length; i++) for(let j = i + 1; j < keys.length; j++){
+    const a = keys[i], b = keys[j];
+    // združi samo, če se imeni razlikujeta le v končnici (jajce / jajca, moka / moke, limona / limone)
+    if(Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 4) continue;
+    let pre = 0; while(pre < a.length && a[pre] === b[pre]) pre++;
+    if(pre >= Math.max(a.length, b.length) - 2 && !/\d/.test(a.slice(pre) + b.slice(pre))) parent[find(b)] = find(a);
+  }
+  const autoLabel = {};
+  keys.forEach(k => { const r = find(k); (autoLabel[r] = autoLabel[r] || []).push(k); });
+  const labelOf = k => {
+    const m = ingMap[fbKey(k)];
+    if(m && m.to) return m.to;
+    const members = autoLabel[find(k)];
+    // najpogostejša oblika imena v skupini
+    const counts = {}; src.filter(s => members.includes(s.key)).forEach(s => { const b = cap(s.name.split(/[,(]/)[0].trim()); counts[b] = (counts[b] || 0) + 1; });
+    return Object.entries(counts).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], 'sl'))[0][0];
+  };
+  const groups = new Map();
+  src.forEach(s => {
+    const label = labelOf(s.key), id = label.toLowerCase();
+    if(!groups.has(id)) groups.set(id, {id, label, items: [], keys: new Set(), excl: true});
+    const g = groups.get(id); g.items.push(s); g.keys.add(s.key);
+    const m = ingMap[fbKey(s.key)]; if(!(m && m.excl)) g.excl = false;
+  });
+  const arr = [...groups.values()].sort((a, b) => a.label.localeCompare(b.label, 'sl'));
+  arr.forEach(g => { g.dishes = [...new Set(g.items.map(i => i.dish.id))].length; });
+  return {groups: arr, recipes};
+}
+async function setMap(keys, patch){
+  const upd = {}; keys.forEach(k => { const fk = fbKey(k); ingMap[fk] = {...(ingMap[fk] || {}), ...patch}; upd[fk] = ingMap[fk]; });
+  renderIng();
+  try{ await api('ingmap', 'PATCH', upd); }catch(e){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
+}
+async function openIng(){
+  if(!ME) return;
+  show('#vIng'); $('#ingBody').innerHTML = `<div class="empty" style="margin:16px"><b>${t('Nalagam …')}</b></div>`;
+  try{ ingMap = await api('ingmap') || {}; }catch(e){ ingMap = ingMap || {}; }
+  renderIng();
+}
+function renderIng(){
+  const {groups, recipes} = ingGroups();
+  const inc = groups.filter(g => !g.excl);
+  $('#ingCount').textContent = t('{n} sestavin iz {r} receptov', {n: inc.length, r: recipes}) + (groups.length - inc.length ? ' · ' + t('izločenih {n}', {n: groups.length - inc.length}) : '');
+  $('#ingSt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.st === ingSt));
+  $('#ingOff').checked = ingOff;
+  if(!groups.length){ $('#ingBody').innerHTML = `<p class="hint" style="padding:16px;margin:0">${t('Ni sestavin za izbrane recepte.')}</p>`; return; }
+  const opts = groups.map(g => `<option value="${esc(g.id)}">${esc(g.label)}</option>`).join('');
+  $('#ingBody').innerHTML = `<table class="atable ingt"><thead><tr><th style="width:44px">${t('V izpisu')}</th><th>${t('Sestavina')}</th><th>${t('Uporaba v receptih')}</th><th>${t('Združi z')}</th></tr></thead><tbody>` +
+    groups.map(g => {
+      const names = [...new Set(g.items.map(i => i.name))];
+      const open = ingOpenRows.has(g.id);
+      return `<tr class="${g.excl ? 'excl' : ''}" data-g="${esc(g.id)}">
+        <td><input type="checkbox" class="ginc" ${g.excl ? '' : 'checked'} aria-label="${t('V izpisu')}"></td>
+        <td><input class="inp gname" value="${esc(g.label)}" aria-label="${t('Sestavina')}">${names.length > 1 || open ? `<button class="linkbtn gsrc" type="button">${open ? t('Skrij zapise') : t('Zapisi v receptih ({n})', {n: names.length})}</button>` : ''}
+          ${open ? `<ul class="srclist">${names.map(nm => `<li><span>${esc(nm)}</span>${names.length > 1 ? `<button class="linkbtn gsplit" data-k="${esc(ingKey(nm))}" type="button">${t('Loči v svojo vrstico')}</button>` : ''}</li>`).join('')}</ul>` : ''}</td>
+        <td><div class="use">${g.items.map(i => `<span>${esc(i.dish.name)}${i.qty ? ` <b>${esc(i.qty)}</b>` : ''}</span>`).join('')}</div></td>
+        <td><select class="inp gmerge" aria-label="${t('Združi z')}"><option value="">—</option>${opts.replace(`value="${esc(g.id)}"`, `value="${esc(g.id)}" disabled`)}</select></td>
+      </tr>`;
+    }).join('') + '</tbody></table>';
+}
+$('#ingBody').addEventListener('change', e => {
+  const tr = e.target.closest('tr[data-g]'); if(!tr) return;
+  const {groups} = ingGroups(); const g = groups.find(x => x.id === tr.dataset.g); if(!g) return;
+  if(e.target.classList.contains('ginc')) setMap([...g.keys], {excl: !e.target.checked});
+  if(e.target.classList.contains('gname')){ const v = e.target.value.trim().replace(/\s+/g, ' '); if(v && v !== g.label) setMap([...g.keys], {to: cap(v)}); else e.target.value = g.label; }
+  if(e.target.classList.contains('gmerge') && e.target.value){ const into = groups.find(x => x.id === e.target.value); if(into) setMap([...g.keys], {to: into.label}); }
+});
+$('#ingBody').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.classList.contains('gname')) e.target.blur(); });
+$('#ingBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-g]'); if(!tr) return;
+  if(e.target.closest('.gsrc')){ ingOpenRows.has(tr.dataset.g) ? ingOpenRows.delete(tr.dataset.g) : ingOpenRows.add(tr.dataset.g); renderIng(); }
+  const sp = e.target.closest('.gsplit'); if(sp){ const k = sp.dataset.k; const {src} = ingSources(); const s = src.find(x => x.key === k); setMap([k], {to: cap(s ? s.name.split(/[,(]/)[0].trim() : k)}); }
+});
+$('#ingSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if(!b) return; ingSt = b.dataset.st; renderIng(); });
+$('#ingOff').addEventListener('change', e => { ingOff = e.target.checked; renderIng(); });
+$('#ingBack').onclick = () => { show('#vAdmin'); renderAdmin(); };
+
+/* PDF izpisa sestavin in lista za popis zaloge */
+function printDoc(html){
+  $('#pageStyle').textContent = '@page{size:A4;margin:12mm 12mm 14mm}';
+  document.documentElement.classList.add('printdoc');
+  $('#print').innerHTML = html;
+  const restore = () => { $('#pageStyle').textContent = '@page{size:A4;margin:0}'; document.documentElement.classList.remove('printdoc'); window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  toast('V oknu za tiskanje izberi »Shrani kot PDF«.');
+  setTimeout(() => { window.print(); setTimeout(restore, 60000); }, 250);
+}
+function docHead(title, inc, recipes){
+  const who = ME ? ME.name : '?', at = fmtTime(Date.now());
+  const st = ingSt === 'all' ? t('Kuhinja in šank') : t(STATION[ingSt]);
+  return {who, at, head: `<div class="dhead"><div><h1>${t(title)}</h1><p>${esc(st)} · ${t('{n} sestavin iz {r} receptov', {n: inc.length, r: recipes})}${ingOff ? ' · ' + t('vključno z izklopljenimi') : ''}</p></div><div class="dmeta2">PONUDBA<br><span>${t('Prenesel: {who}', {who: esc(who)})}<br>${esc(at)}</span></div></div>`,
+    foot: `<tfoot><tr><td colspan="9"><div class="dfoot">${t('Prenesel skrbnik {who}, {at}', {who: esc(who), at: esc(at)})} · Ponudba</div></td></tr></tfoot>`};
+}
+function exportIngList(){
+  const {groups, recipes} = ingGroups(); const inc = groups.filter(g => !g.excl);
+  if(!inc.length){ toast('Ni sestavin za izpis.'); return; }
+  const h = docHead('Izpis sestavin', inc, recipes);
+  printDoc(`<div class="doc">${h.head}<table class="dtab"><thead><tr><th style="width:28px">#</th><th style="width:30%">${t('Sestavina')}</th><th>${t('Uporaba v receptih (količina)')}</th><th style="width:60px;text-align:right">${t('Receptov')}</th></tr></thead>${h.foot}<tbody>` +
+    inc.map((g, i) => `<tr><td class="n">${i + 1}</td><td class="nm">${esc(g.label)}</td><td class="use">${g.items.map(it => `<span>${esc(it.dish.name)}${it.qty ? ` – <b>${esc(it.qty)}</b>` : ''}</span>`).join('')}</td><td class="n" style="text-align:right">${g.dishes}</td></tr>`).join('') + '</tbody></table></div>');
+  logAction('export-ing', null, ME && ME.name);
+}
+function exportStock(){
+  const {groups, recipes} = ingGroups(); const inc = groups.filter(g => !g.excl);
+  if(!inc.length){ toast('Ni sestavin za izpis.'); return; }
+  const h = docHead('List za popis zaloge', inc, recipes);
+  printDoc(`<div class="doc">${h.head}<div class="dfill"><span>${t('Datum popisa')}: <i></i></span><span>${t('Popisal')}: <i></i></span><span>${t('Podpis')}: <i></i></span></div>
+    <table class="dtab stock"><thead><tr><th style="width:28px">#</th><th style="width:28%">${t('Sestavina')}</th><th>${t('Uporablja se v')}</th><th style="width:16%">${t('Zaloga')}</th><th style="width:11%">${t('Enota')}</th><th style="width:20%">${t('Opomba / naroči')}</th></tr></thead>${h.foot}<tbody>` +
+    inc.map((g, i) => `<tr><td class="n">${i + 1}</td><td class="nm">${esc(g.label)}</td><td class="use sm">${[...new Set(g.items.map(it => it.dish.name))].map(esc).join(', ')}</td><td class="box"></td><td class="box"></td><td class="box"></td></tr>`).join('') + '</tbody></table></div>');
+  logAction('export-stock', null, ME && ME.name);
+}
+$('#ingPdf').onclick = exportIngList;
+$('#stockPdf').onclick = exportStock;
 
 /* ----- vklop / izklop receptov in ponudb (skrbnik) ----- */
 async function toggleRecipe(id){
@@ -2028,9 +2249,9 @@ bindMenu($('#viewBurger'), $('#viewMenu'), async act => {
 });
 
 /* ===== Seznam ===== */
-function show(v){ ['#vList','#vView','#vEdit','#vAdmin'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus();
-  if(v !== '#vAdmin'){ closeIconEditor(); closeGroupEditor(); openRows.clear(); fixing = null; iconsOpen = false; }
-  if(v !== '#vEdit' && v !== '#vAdmin' && !ADMIN_VIEW) endAuth(); }
+function show(v){ ['#vList','#vView','#vEdit','#vAdmin','#vIng'].forEach(s => $(s).classList.toggle('hidden', s!==v)); window.scrollTo(0,0); closeMenus();
+  if(v !== '#vAdmin' && v !== '#vIng'){ closeIconEditor(); closeGroupEditor(); openRows.clear(); fixing = null; iconsOpen = false; }
+  if(v !== '#vEdit' && v !== '#vAdmin' && v !== '#vIng' && !ADMIN_VIEW) endAuth(); }
 function showList(){ viewId = null; show('#vList'); }
 function renderList(){
   const list = visible();
@@ -2513,6 +2734,7 @@ async function exportPdf(groups, opts){
   await waitImgs($('#print'));
   busy(false);
   toast(tooLong.length ? t('Pri »{names}« je besedila preveč za en list – skrajšaj ga.', {names: tooLong.join('«, »')}) : t('{items} na {s} {pages}. V oknu za tiskanje izberi »Shrani kot PDF«.', {items: plural(list.length), s: sheets.length, pages: t(sheets.length===1?'listu':'listih')}));
+  $('#pageStyle').textContent = '@page{size:A4;margin:0}'; document.documentElement.classList.remove('printdoc');
   setTimeout(() => window.print(), 200);
 }
 function plural(n){ return n===1?'1 vnos':n===2?'2 vnosa':(n===3||n===4)?n+' vnosi':n+' vnosov'; }
@@ -2594,7 +2816,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.24-3';
+const APP_VERSION = '2026.12.24-4';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());

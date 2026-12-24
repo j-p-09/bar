@@ -4,7 +4,7 @@
    - Fotografije in prevode receptov hrani aplikacija sama na napravi (IndexedDB).
    - Podatki iz baze vedno pridejo v živo iz Firebase.
    - Ob vsaki novi različici se spremeni VERSION, aplikacija pa pokaže »Na voljo je nova različica«. */
-const VERSION = '2026.12.24-3';
+const VERSION = '2026.12.24-4';
 const CACHE = 'ponudba-' + VERSION;
 const EXT = 'ponudba-ext-1';   // pisave in knjižnice (ostanejo med različicami)
 const SHELL = ['./', './index.html', './manifest.webmanifest',
