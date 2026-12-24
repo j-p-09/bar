@@ -846,6 +846,7 @@ label.f,.f{color:var(--ink)}
           <span class="conn" id="siConn" data-s="wait"><i></i><span></span></span>
           <span class="sm" id="siSync"></span>
           <span class="sm" id="siVer"></span>
+          <span class="sm" id="siOff"></span>
           <button class="upd hidden" id="siUpdate" type="button"></button>
         </div>
         <button data-act="refresh" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Osveži podatke</button>
@@ -1195,7 +1196,10 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','+ Dodaj razdelek':'+ Add section','Ime razdelka, npr. V palačinki':'Section name, e.g. Inside the pancake','Razdelek {n}':'Section {n}',
+ 'Ikone':'Icons','fotografije {a}/{b}':'photos {a}/{b}','brez fotografij':'no photos','Brez povezave: shranjujem … {ph}':'Offline: saving … {ph}','Brez povezave: pripravljeno ({ph})':'Offline: ready ({ph})',
+ 'Brez povezave: na voljo, ko je aplikacija nameščena s spletnega naslova':'Offline: available when installed from a web address',
+ 'Na voljo je nova različica {v} – posodobi':'New version {v} available – update','Na voljo je nova različica – posodobi':'New version available – update','Na voljo je nova različica {v}.':'New version {v} is available.',
+ 'Brez povezave ni mogoče shranjevati. Poskusi znova, ko bo internet.':'You cannot save while offline. Try again when you are online.','+ Dodaj razdelek':'+ Add section','Ime razdelka, npr. V palačinki':'Section name, e.g. Inside the pancake','Razdelek {n}':'Section {n}',
  'Razdelek loči sestavine na dele, npr. »V palačinki« in »Na vrhu«.':'A section splits ingredients into parts, e.g. “Inside” and “On top”.',
  'V palačinki':'Inside the pancake','Na vrhu':'On top','Testo':'Batter','Nadev':'Filling','Omaka':'Sauce','Priloga':'Side','Okras':'Garnish','Izpostavljen čas':'Highlighted time','Izpostavi čas na receptu':'Highlight the time on the recipe','Čas':'Time','Temperatura':'Temperature','npr. 3 min':'e.g. 3 min','npr. 175 °C':'e.g. 175 °C',
  'Čas peke':'Baking time','Čas cvrtja':'Frying time','Čas kuhanja':'Cooking time','Čas priprave':'Preparation time','Vpiši čas, ki ga želiš izpostaviti.':'Enter the time you want to highlight.','Vsa ponudba':'All items','Skupine ponudbe':'Menu groups','Dodaj skupino':'Add group','Skupina':'Group','Uredi skupino':'Edit group','Nova skupina':'New group',
@@ -1298,13 +1302,16 @@ function ensureTr(d){
   const key = d.id + ':' + h; if(trPending.has(key)) return trPending.get(key);
   const p = (async () => {
     try{
+      const local = await idb.get('tr', d.id);
+      if(local && local.h === h){ trCache.set(d.id, {h, data:local}); return local; }
       const saved = await api(`tr/${d.id}`).catch(() => null);
-      if(saved && saved.h === h){ trCache.set(d.id, {h, data:saved}); return saved; }
+      if(saved && saved.h === h){ trCache.set(d.id, {h, data:saved}); idb.set('tr', d.id, saved); return saved; }
+      if(navigator.onLine === false) return null;
       const s = srcOf(d);
       const T = await translateAll([s.desc, s.ingText, s.stepsText, s.decoText, s.serveText, s.serveAltText, s.cutText, s.hlTime, ...s.ing.flatMap(r => [r.name, r.qty]), ...s.steps, ...s.deco]);
       const data = {h, desc:T(s.desc), ingText:T(s.ingText), stepsText:T(s.stepsText), decoText:T(s.decoText), serveText:T(s.serveText), serveAltText:T(s.serveAltText||''), cutText:T(s.cutText||''), hlTime:T(s.hlTime||''),
         ing:s.ing.map(r => ({name:T(r.name), qty:T(r.qty), ...(r.sec ? {sec:true} : {})})), steps:s.steps.map(T), deco:s.deco.map(T)};
-      trCache.set(d.id, {h, data});
+      trCache.set(d.id, {h, data}); idb.set('tr', d.id, data);
       api(`tr/${d.id}`, 'PUT', data).catch(() => {});
       return data;
     }catch(e){ return null; }
@@ -1643,6 +1650,7 @@ function rebuild(){
   dishes = Object.entries(raw || {}).filter(([,d]) => d && typeof d === 'object').map(([id,d]) => norm(id,d));
   try{ localStorage.setItem(CACHE_KEY, JSON.stringify(raw)); }catch(e){}
   renderList();
+  schedulePhotoSync();
   if(!$('#vAdmin').classList.contains('hidden')) renderAdmin();
   if(cur && !$('#vEdit').classList.contains('hidden')) renderNumHint();
   if(viewId){
@@ -1656,8 +1664,35 @@ function toStore(d){
   return o;
 }
 
+/* ===== Shramba na napravi (IndexedDB): fotografije in prevodi za delo brez povezave ===== */
+const idb = (() => {
+  let dbp = null;
+  function open(){
+    if(!('indexedDB' in window)) return Promise.reject(new Error('no idb'));
+    return dbp || (dbp = new Promise((res, rej) => {
+      const r = indexedDB.open('ponudba', 1);
+      r.onupgradeneeded = () => { const db = r.result; if(!db.objectStoreNames.contains('photos')) db.createObjectStore('photos'); if(!db.objectStoreNames.contains('tr')) db.createObjectStore('tr'); };
+      r.onsuccess = () => res(r.result); r.onerror = () => { dbp = null; rej(r.error); };
+    }));
+  }
+  function run(store, mode, fn){
+    return open().then(db => new Promise((res, rej) => {
+      const tx = db.transaction(store, mode), req = fn(tx.objectStore(store));
+      tx.oncomplete = () => res(req ? req.result : undefined); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+    }));
+  }
+  return {
+    get: (s,k) => run(s,'readonly', st => st.get(k)).catch(() => undefined),
+    set: (s,k,v) => run(s,'readwrite', st => st.put(v,k)).catch(() => {}),
+    del: (s,k) => run(s,'readwrite', st => st.delete(k)).catch(() => {}),
+    keys: s => run(s,'readonly', st => st.getAllKeys()).catch(() => [])
+  };
+})();
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
 /* ===== Baza (Firebase Realtime Database, REST + živi tok) ===== */
 async function api(path, method='GET', body){
+  if(navigator.onLine === false) throw new Error('offline');
   const res = await fetch(`${DB}/${path}.json`, {method, body: body===undefined ? undefined : JSON.stringify(body), headers: body===undefined?undefined:{'Content-Type':'application/json'}});
   if(!res.ok) throw new Error(res.status === 401 ? 'denied' : 'http ' + res.status);
   return res.json();
@@ -1673,8 +1708,11 @@ function renderSys(){
   c.querySelector('span').textContent = t(lastStatus[0]==='live' ? 'Povezano – podatki se osvežujejo sami' : lastStatus[0]==='off' ? (lastStatus[1]==='Ni dostopa' ? 'Ni dostopa do baze' : 'Ni povezave – prikazani so shranjeni podatki') : 'Povezujem …');
   $('#siSync').textContent = lastSync ? t('Podatki osveženi: {at}', {at: fmtTime(lastSync)}) : t('Podatki še niso naloženi.');
   $('#siVer').textContent = t('Različica aplikacije: {v}', {v: APP_VERSION}) + (APP_INSTALLED ? ' · ' + t('nameščena') : '');
+  const sw = ('serviceWorker' in navigator) && navigator.serviceWorker.controller;
+  const ph = offlineStats.total ? t('fotografije {a}/{b}', {a: offlineStats.saved, b: offlineStats.total}) : t('brez fotografij');
+  $('#siOff').textContent = sw ? (offlineStats.total && offlineStats.saved < offlineStats.total ? t('Brez povezave: shranjujem … {ph}', {ph}) : t('Brez povezave: pripravljeno ({ph})', {ph})) : t('Brez povezave: na voljo, ko je aplikacija nameščena s spletnega naslova');
   $('#siUpdate').classList.toggle('hidden', !waitingSW);
-  $('#siUpdate').textContent = t('Na voljo je posodobitev – posodobi');
+  $('#siUpdate').textContent = newVersion ? t('Na voljo je nova različica {v} – posodobi', {v: newVersion}) : t('Na voljo je nova različica – posodobi');
   $('#updDot').classList.toggle('hidden', !waitingSW);
 }
 function banner(html){ const b=$('#banner'); if(!html){ b.classList.add('hidden'); return; } b.innerHTML=html; b.classList.remove('hidden'); }
@@ -1754,7 +1792,8 @@ function denied(){
 async function saveItem(d){
   const id = d.id;
   if(d._photoChanged){
-    if(d._photo) await api(`photos/${id}`, 'PUT', d._photo); else await api(`photos/${id}`, 'DELETE');
+    if(d._photo){ await api(`photos/${id}`, 'PUT', d._photo); await idb.set('photos', id, {v: d.photoV, src: d._photo}); }
+    else { await api(`photos/${id}`, 'DELETE'); await idb.del('photos', id); }
     photoCache.delete(id);
   }
   await api(`items/${id}`, 'PUT', toStore(d));
@@ -1763,6 +1802,7 @@ async function deleteItem(id){
   await api(`items/${id}`, 'DELETE');
   await api(`photos/${id}`, 'DELETE').catch(()=>{});
   await api(`tr/${id}`, 'DELETE').catch(()=>{});
+  idb.del('photos', id); idb.del('tr', id);
 }
 
 /* ----- fotografije (ločeno, naložijo se po potrebi) ----- */
@@ -1771,9 +1811,41 @@ function getPhoto(d){
   if(!d.photoV) return Promise.resolve(null);
   const c = photoCache.get(d.id);
   if(c && c.v === d.photoV) return c.p;
-  const p = api(`photos/${d.id}`).catch(() => null);
+  const p = (async () => {
+    const rec = await idb.get('photos', d.id);
+    if(rec && rec.v === d.photoV) return rec.src;
+    try{
+      const src = await api(`photos/${d.id}`);
+      if(src){ await idb.set('photos', d.id, {v: d.photoV, src}); offlineStats.dirty = true; }
+      return src || (rec ? rec.src : null);
+    }catch(e){ return rec ? rec.src : null; }   // brez povezave: pokaži zadnjo shranjeno
+  })();
   photoCache.set(d.id, {v:d.photoV, p});
   return p;
+}
+/* v ozadju shrani vse fotografije na napravo, da delujejo brez povezave */
+const offlineStats = {total: 0, saved: 0, running: false, dirty: true};
+let syncT;
+function schedulePhotoSync(){ clearTimeout(syncT); syncT = setTimeout(syncPhotos, 1500); }
+async function syncPhotos(){
+  if(offlineStats.running) return;
+  offlineStats.running = true;
+  try{
+    const want = dishes.filter(d => d.photoV);
+    const keys = new Set(await idb.keys('photos'));
+    // odstrani fotografije izbrisanih receptov
+    const ids = new Set(want.map(d => d.id));
+    for(const k of keys) if(!ids.has(k) && loaded) await idb.del('photos', k);
+    let saved = 0;
+    const todo = [];
+    for(const d of want){ const rec = await idb.get('photos', d.id); if(rec && rec.v === d.photoV) saved++; else todo.push(d); }
+    offlineStats.total = want.length; offlineStats.saved = saved; renderSys();
+    if(navigator.onLine !== false){
+      for(const d of todo){
+        try{ const src = await api(`photos/${d.id}`); if(src){ await idb.set('photos', d.id, {v: d.photoV, src}); offlineStats.saved++; renderSys(); } }catch(e){ if(e.message === 'offline') break; }
+      }
+    }
+  }finally{ offlineStats.running = false; offlineStats.dirty = false; renderSys(); }
 }
 function hydrate(root){
   root.querySelectorAll('img[data-ph]').forEach(img => {
@@ -1802,7 +1874,8 @@ async function maybeMigrate(){
 
 /* ===== Pomožno ===== */
 let tt;
-function toast(msg){ const el=$('#toast'); el.textContent=t(msg); el.classList.remove('hidden'); clearTimeout(tt); tt=setTimeout(()=>el.classList.add('hidden'),4500); }
+function toast(msg){ if(navigator.onLine === false && /ni uspel|ni uspelo|ni bilo mogoče/.test(msg)) msg = 'Brez povezave ni mogoče shranjevati. Poskusi znova, ko bo internet.';
+  const el=$('#toast'); el.textContent=t(msg); el.classList.remove('hidden'); clearTimeout(tt); tt=setTimeout(()=>el.classList.add('hidden'),4500); }
 function busy(on, text){ $('#busy').textContent = t(text || 'Pripravljam …'); $('#busy').classList.toggle('hidden', !on); }
 const CAT_ORDER = {hrana:0, pijaca:1};
 function sorted(list){ return list.sort((a,b)=> ((CAT_ORDER[a.cat] ?? 2) - (CAT_ORDER[b.cat] ?? 2)) || (a.num||'').localeCompare(b.num||'','sl',{numeric:true}) || a.name.localeCompare(b.name,'sl')); }
@@ -2338,9 +2411,10 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.20-6';
+const APP_VERSION = '2026.12.24-1';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
+navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
 function reconnect(){ connect(); connectIcons(); connectGroups(); }
 // ko se aplikacija vrne iz ozadja (posebej iOS) ali se vrne internet, preveri povezavo
 document.addEventListener('visibilitychange', () => {
@@ -2348,10 +2422,16 @@ document.addEventListener('visibilitychange', () => {
   if(!es || es.readyState === 2 || Date.now() - lastPing > 75000) reconnect();
   swReg && swReg.update().catch(()=>{});
 });
-window.addEventListener('online', () => reconnect());
+window.addEventListener('online', () => { reconnect(); schedulePhotoSync(); });
 window.addEventListener('offline', () => setStatus('off','Ni povezave'));
+let newVersion = '';
 function showUpdate(w){
   waitingSW = w; renderSys();
+  try{
+    const ch = new MessageChannel();
+    ch.port1.onmessage = e => { newVersion = e.data || ''; $('#updText').textContent = newVersion ? t('Na voljo je nova različica {v}.', {v: newVersion}) : t('Na voljo je nova različica aplikacije.'); renderSys(); };
+    w.postMessage('version', [ch.port2]);
+  }catch(e){}
   if(!sessionStorage.getItem('ponudba.updLater')) $('#updBar').classList.remove('hidden');
 }
 function applyUpdate(){
