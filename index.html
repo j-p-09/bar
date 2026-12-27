@@ -923,6 +923,38 @@ label.f,.f{color:var(--ink)}
 .dtab tfoot td{border:0;padding:8px 0 0}
 .dfoot{font-family:var(--mono);font-size:9.5px;color:#5C5850;border-top:1px solid #CFC9BC;padding-top:5px}
 @media print{ html.printdoc, html.printdoc body, html.printdoc #print{background:#fff !important} }
+/* stiskanje receptov pri izvozu PDF, da gresta dva na en list */
+.pc.cmp1{--fs:13px;padding:20px 26px 18px;gap:13px}
+.pc.cmp1 .pc-g.smart{gap:18px 22px}
+.pc.cmp1 .ph{max-height:165px}
+.pc.cmp1 .pc-h{padding-bottom:8px}
+.pc.cmp2{--fs:12.5px;padding:16px 24px 14px;gap:10px}
+.pc.cmp2 .pc-g.smart{gap:14px 20px}
+.pc.cmp2 .ph{max-height:140px}
+.pc.cmp2 .pc-h h1{font-size:26px}
+.pc.cmp2 .ing{padding:.36em 0}
+.pc.cmp2 .stp{padding:.42em 0}
+.pc.cmp2 .pc-s{padding:9px 12px;gap:8px}
+.pc.cmp2 .pc-s .ic img{width:52px;height:44px}
+.pc.cmp2 .pc-time{padding:6px 12px}
+.pc.cmp2 .pnote{padding:16px 14px 12px}
+.pc.cmp2 .pnote p{font-size:21px}
+.pc.cmp3{--fs:12px;padding:13px 22px 11px;gap:8px}
+.pc.cmp3 .pc-g.smart{gap:10px 18px}
+.pc.cmp3 .ph{max-height:118px}
+.pc.cmp3 .pc-h{padding-bottom:6px}
+.pc.cmp3 .pc-h h1{font-size:24px}
+.pc.cmp3 h2{padding-bottom:4px}
+.pc.cmp3 .ing{padding:.28em 0}
+.pc.cmp3 .stp{padding:.32em 0;line-height:1.32}
+.pc.cmp3 .pc-s{padding:7px 12px;gap:6px}
+.pc.cmp3 .pc-sr + .pc-sr{padding-top:6px}
+.pc.cmp3 .pc-s .ic{width:66px}
+.pc.cmp3 .pc-s .ic img{width:44px;height:36px}
+.pc.cmp3 .pc-time{padding:5px 10px}
+.pc.cmp3 .pnote{padding:14px 12px 10px;margin:6px 4px 4px}
+.pc.cmp3 .pnote p{font-size:19px}
+.pc.cmp3 .pc-c > .blk + .blk,.pc.cmp3 .pc-c > .ph + .blk,.pc.cmp3 .pc-c > * + .pnote{margin-top:10px}
 </style>
 <style id="pageStyle">@page{size:A4;margin:0}</style>
 </head>
@@ -2716,20 +2748,37 @@ async function exportPdf(groups, opts){
   await waitImgs(stage);
   const cards = [...stage.querySelectorAll('.pc')];
   const tooLong = [];
-  cards.forEach((pc,i) => {
-    let fs = 13.5;
+  // stopnje stiskanja: manjši razmiki, nekoliko manjša pisava in slika (najmanj 12 px – še vedno berljivo)
+  const LEVELS = ['', 'cmp1', 'cmp2', 'cmp3'];
+  const setLevel = (pc, l) => { LEVELS.forEach(c => c && pc.classList.remove(c)); if(LEVELS[l]) pc.classList.add(LEVELS[l]); pc.dataset.lvl = l; };
+  const H = arr => arr.reduce((a, pc) => a + pc.offsetHeight + 2, 0);
+  // predolg posamezen recept: najprej stopnje, nato še manjša pisava
+  cards.forEach((pc, i) => {
+    setLevel(pc, 0);
+    for(let l = 1; pc.offsetHeight > PAGE_H && l < LEVELS.length; l++) setLevel(pc, l);
+    let fs = 12;
     while(pc.offsetHeight > PAGE_H && fs > 9){ fs -= .5; pc.style.setProperty('--fs', fs+'px'); }
     if(pc.offsetHeight > PAGE_H) tooLong.push(items[i].name);
   });
-  // razporedi kartice na liste: kolikor jih gre na en A4
-  const sheets = []; let curS = [], h = 0;
+  // razporedi kartice na liste; če naslednja skoraj gre zraven, list rahlo stisni
+  const sheets = []; let curS = [];
   cards.forEach((pc, i) => {
-    const ph = pc.offsetHeight + 2;
-    if(curS.length && (h + ph > PAGE_H || starts.has(i))){ sheets.push(curS); curS = []; h = 0; }
-    curS.push(pc.outerHTML); h += ph;
+    if(curS.length && starts.has(i)){ sheets.push(curS); curS = []; }
+    if(!curS.length){ curS.push(pc); return; }
+    const trial = [...curS, pc];
+    if(H(trial) <= PAGE_H){ curS.push(pc); return; }
+    const before = trial.map(c => +c.dataset.lvl || 0);
+    let ok = false;
+    for(let l = 1; l < LEVELS.length && !ok; l++){
+      trial.forEach((c, j) => { if(before[j] < l && !c.style.getPropertyValue('--fs')) setLevel(c, l); });
+      ok = H(trial) <= PAGE_H;
+    }
+    if(ok){ curS.push(pc); return; }
+    trial.forEach((c, j) => setLevel(c, before[j]));   // ne gre: vrni prejšnje stanje, nov list
+    sheets.push(curS); curS = [pc];
   });
   if(curS.length) sheets.push(curS);
-  $('#print').innerHTML = sheets.map(s => `<div class="sheet">${s.join('')}</div>`).join('');
+  $('#print').innerHTML = sheets.map(s => `<div class="sheet">${s.map(pc => pc.outerHTML).join('')}</div>`).join('');
   stage.innerHTML = '';
   await waitImgs($('#print'));
   busy(false);
@@ -2737,7 +2786,6 @@ async function exportPdf(groups, opts){
   $('#pageStyle').textContent = '@page{size:A4;margin:0}'; document.documentElement.classList.remove('printdoc');
   setTimeout(() => window.print(), 200);
 }
-function plural(n){ return n===1?'1 vnos':n===2?'2 vnosa':(n===3||n===4)?n+' vnosi':n+' vnosov'; }
 let pdfPhotos = (() => { try{ return localStorage.getItem('ponudba.pdfPhotos') !== '0'; }catch(e){ return true; } })();
 function renderPkPhotos(){ $('#pkPhotos').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.ph === '1') === pdfPhotos)); }
 $('#pkPhotos').addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if(!b) return; pdfPhotos = b.dataset.ph === '1'; try{ localStorage.setItem('ponudba.pdfPhotos', pdfPhotos ? '1' : '0'); }catch(err){} renderPkPhotos(); });
@@ -2816,7 +2864,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.24-4';
+const APP_VERSION = '2026.12.27-1';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
