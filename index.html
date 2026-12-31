@@ -1046,6 +1046,36 @@ label.f,.f{color:var(--ink)}
 .atable tr.zsecrow:hover td{background:var(--ink)}
 .dtab tr.dsec td{background:#1B1B1B;color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 6px}
 @media (max-width:700px){ .zitems tr.zsecrow{display:block;padding:0} .zitems tr.zsecrow td{display:block} .zsech{top:58px} }
+/* hitri dostop */
+.quick{padding:16px 16px 0;display:flex;flex-direction:column;gap:12px}
+.qlbl{margin:0;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:8px}
+.qbtn{display:flex;flex-direction:column;align-items:center;gap:8px;border:1.5px solid var(--line2);background:#fff;border-radius:12px;padding:14px 8px 12px;min-height:44px;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+.qbtn:hover{border-color:var(--ink);background:var(--hover)}
+.av{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;font-size:16px;letter-spacing:.02em;flex-shrink:0}
+.av.sm{width:24px;height:24px;font-size:10px;margin-right:2px}
+.qsep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;margin:4px 0 -4px}
+.qsep::before,.qsep::after{content:"";flex:1;border-top:1px solid var(--line)}
+#qPin{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:16px}
+#qPin.hidden{display:none}
+#qBack{align-self:flex-start}
+#qBack svg{width:15px;height:15px}
+.qwho{display:flex;flex-direction:column;align-items:center;gap:6px}
+.qwho .av{width:60px;height:60px;font-size:22px}
+.qwho b{font-size:18px}
+.qhint{font-size:13px;color:var(--muted)}
+.qdots{display:flex;gap:12px;min-height:18px;margin:4px 0}
+.qdots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}
+.qdots i.on{background:var(--ink)}
+.qdots.shake{animation:qshake .35s}
+@keyframes qshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qpad{display:grid;grid-template-columns:repeat(3,72px);gap:10px}
+.qpad button{height:60px;border:1.5px solid var(--line2);background:#fff;border-radius:14px;font-family:var(--mono);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qpad button:hover{background:var(--hover);border-color:var(--ink)}
+.qpad button:active{background:var(--tint)}
+.qpad button svg{width:24px;height:24px}
+.qpad button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+#qErr{margin:0;min-height:18px}
 </style>
 <style id="pageStyle">@page{size:A4;margin:0}</style>
 </head>
@@ -1370,6 +1400,17 @@ label.f,.f{color:var(--ink)}
 <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="mbox" style="max-width:420px;height:auto">
     <div class="mhead"><h3 id="authTitle">Varnostna koda</h3><button class="tb" data-au="close" aria-label="Zapri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="quick hidden" id="auQuick" data-noi18n>
+      <div id="qPick"><p class="qlbl" id="qLbl">Hitri dostop</p><div class="qgrid" id="qGrid"></div></div>
+      <div id="qPin" class="hidden">
+        <button class="btn small ghost" type="button" id="qBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button>
+        <div class="qwho"><span class="av" id="qAv"></span><b id="qName"></b><span class="qhint" id="qHint"></span></div>
+        <div class="qdots" id="qDots" aria-live="polite"></div>
+        <p class="err" id="qErr" role="alert"></p>
+        <div class="qpad" id="qPad"></div>
+      </div>
+      <div class="qsep" id="qSep"><span></span></div>
+    </div>
     <form class="authf" id="authForm" autocomplete="off">
       <p style="margin:0;font-size:14px;line-height:1.45">Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.</p>
       <label class="f">Varnostna koda<input class="inp" id="auCode" type="password" inputmode="numeric" autocomplete="off"></label>
@@ -1463,7 +1504,10 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Brez kategorije':'No category','Kategorija':'Category','Zaloga':'Stock','Odpri zalogo':'Open stock','Zadnji popis':'Last count','Popiši zalogo':'Count stock','Nastavitve':'Settings',
+ 'Ikone':'Icons','Hitri dostop':'Quick access','ali se prijavi z imenom':'or sign in with your name','Drugo ime':'Other name','Vpiši varnostno kodo':'Enter the security code','Izbriši':'Delete',
+ 'Ti zaposleni se ob prijavi samo tapnejo in vpišejo kodo na številčnici. Vsi ostali (tudi zunanji) se prijavijo kot doslej, z imenom in kodo.':'These staff just tap their name and enter the code on the keypad. Everyone else (also external people) signs in as before, with name and code.',
+ 'Še ni nikogar na hitrem dostopu.':'No one on quick access yet.','Ime in priimek, npr. Ana Novak':'Full name, e.g. Ana Novak','+ Dodaj osebo':'+ Add person','Vpiši ime osebe.':'Enter the person’s name.',
+ 'Ta oseba je že na hitrem dostopu.':'This person is already on quick access.','Odstranim osebo »{name}« s hitrega dostopa?':'Remove “{name}” from quick access?','dodal na hitri dostop':'added to quick access','odstranil s hitrega dostopa':'removed from quick access','Brez kategorije':'No category','Kategorija':'Category','Zaloga':'Stock','Odpri zalogo':'Open stock','Zadnji popis':'Last count','Popiši zalogo':'Count stock','Nastavitve':'Settings',
  'Zadnji popis: {who}, {at}':'Last count: {who}, {at}','Zaloga še ni bila popisana.':'Stock has not been counted yet.','Zaloga še ni bila popisana – to bo prvi popis.':'Stock has not been counted yet – this will be the first count.',
  'Zadnjih 7 dni':'Last 7 days','Zadnjih 30 dni':'Last 30 days','Ta mesec':'This month','Izberi obdobje':'Choose period','Od':'From','Do':'To','v izbranem obdobju':'in the selected period','popisovalcev: {n}':'people: {n}',
  'popis':'count','popisa':'counts','popisi':'counts','popisov':'counts','{n} artiklov':'{n} items','V tem obdobju ni popisov.':'No counts in this period.','Vsi popisi':'All counts','Popis zaloge':'Stock count','Popisal: {who}':'Counted by: {who}',
@@ -1645,13 +1689,70 @@ function bumpIdle(){
 }
 ['pointerdown','keydown','input','scroll'].forEach(ev => document.addEventListener(ev, bumpIdle, {passive:true, capture:true}));
 let authResolve = null;
+/* hitri dostop: imena zaposlenih + številčnica za kodo */
+let QUICK = (() => { try{ return JSON.parse(localStorage.getItem('ponudba.quick') || '{}') || {}; }catch(e){ return {}; } })();
+let qSel = null, qCode = '';
+const quickList = () => Object.entries(QUICK || {}).filter(([, v]) => v && v.name).map(([id, v]) => ({id, ...v})).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, 'sl'));
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const avColor = n => { const c = ['#D9481C','#2D4BA0','#1F6F3C','#7A3E9D','#B8860B','#0E7490','#9F1239','#4B5563']; let h = 0; for(const ch of n) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return c[h % c.length]; };
+function renderQuick(){
+  const list = quickList();
+  $('#auQuick').classList.toggle('hidden', !list.length);
+  $('#qLbl').textContent = t('Hitri dostop');
+  $('#qSep span').textContent = t('ali se prijavi z imenom');
+  $('#qBack span').textContent = t('Drugo ime');
+  $('#qGrid').innerHTML = list.map(q => `<button type="button" class="qbtn" data-q="${q.id}"><span class="av" style="background:${avColor(q.name)}">${esc(initials(q.name))}</span><span class="nm">${esc(q.name)}</span></button>`).join('');
+  const pin = !!qSel;
+  $('#qPick').classList.toggle('hidden', pin); $('#qPin').classList.toggle('hidden', !pin);
+  $('#qSep').classList.toggle('hidden', pin); $('#authForm').classList.toggle('hidden', pin);
+  if(pin){
+    $('#qAv').textContent = initials(qSel.name); $('#qAv').style.background = avColor(qSel.name);
+    $('#qName').textContent = qSel.name; $('#qHint').textContent = t('Vpiši varnostno kodo');
+    $('#qDots').innerHTML = Array.from({length: Math.max(4, qCode.length)}, (_, i) => `<i class="${i < qCode.length ? 'on' : ''}"></i>`).join('');
+    $('#qPad').innerHTML = ['1','2','3','4','5','6','7','8','9','del','0','ok'].map(k => k === 'del'
+      ? `<button type="button" data-k="del" aria-label="${t('Izbriši')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12zM18 9l-6 6M12 9l6 6"/></svg></button>`
+      : k === 'ok' ? `<button type="button" data-k="ok" class="ok" aria-label="${t('Potrdi')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button>`
+      : `<button type="button" data-k="${k}">${k}</button>`).join('');
+  }
+}
+function qTry(final){
+  if(hashStr('ponudba:' + qCode) === CODE_HASH){
+    ME = {name: qSel.name}; qSel = null; qCode = ''; renderMe(); bumpIdle(); closeAuth(true); return;
+  }
+  if(final || qCode.length >= 4){
+    $('#qErr').textContent = t('Napačna koda.'); qCode = '';
+    const d = $('#qDots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+    renderQuick();
+  }
+}
+function qKey(k){
+  if(!qSel) return;
+  $('#qErr').textContent = '';
+  if(k === 'del'){ qCode = qCode.slice(0, -1); renderQuick(); return; }
+  if(k === 'ok'){ qTry(true); return; }
+  if(qCode.length >= 8) return;
+  qCode += k; renderQuick();
+  if(qCode.length >= 4) setTimeout(() => qTry(false), 120);
+}
+$('#qGrid').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if(!b) return; const q = quickList().find(x => x.id === b.dataset.q); if(!q) return; qSel = q; qCode = ''; $('#qErr').textContent = ''; renderQuick(); $('#qPad button')?.focus(); });
+$('#qPad').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if(b) qKey(b.dataset.k); });
+$('#qBack').onclick = () => { qSel = null; qCode = ''; renderQuick(); };
+document.addEventListener('keydown', e => {
+  if($('#authModal').classList.contains('hidden') || !qSel) return;
+  if(/^[0-9]$/.test(e.key)){ e.preventDefault(); qKey(e.key); }
+  else if(e.key === 'Backspace'){ e.preventDefault(); qKey('del'); }
+  else if(e.key === 'Enter'){ e.preventDefault(); qKey('ok'); }
+});
 function requireAuth(){
   if(ME) return Promise.resolve(true);
   $('#auCode').value = ''; $('#auName').value = ''; $('#auErr').textContent = '';
-  $('#authModal').classList.remove('hidden'); setTimeout(() => $('#auCode').focus(), 30);
+  qSel = null; qCode = ''; renderQuick();
+  $('#authModal').classList.remove('hidden');
+  setTimeout(() => (quickList().length ? $('#qGrid button') : $('#auCode'))?.focus(), 30);
+  api('quick').then(q => { QUICK = q || {}; try{ localStorage.setItem('ponudba.quick', JSON.stringify(QUICK)); }catch(e){} if(!qSel) renderQuick(); }).catch(() => {});
   return new Promise(r => authResolve = r);
 }
-function closeAuth(ok){ $('#authModal').classList.add('hidden'); const r = authResolve; authResolve = null; r && r(ok); }
+function closeAuth(ok){ qSel = null; qCode = ''; $('#authModal').classList.add('hidden'); const r = authResolve; authResolve = null; r && r(ok); }
 $('#authForm').addEventListener('submit', e => {
   e.preventDefault();
   const code = $('#auCode').value.trim(), name = $('#auName').value.trim().replace(/\s+/g,' ');
@@ -1668,7 +1769,7 @@ function logAction(action, d, who){
 }
 
 /* skrbniški pregled */
-const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'stock-count':'popisal zalogo', 'stock-delete':'izbrisal popis zaloge', 'stock-pdf':'prenesel popis zaloge', 'stock-items':'dodal artikle za popis', 'export-ing':'prenesel izpis sestavin', 'export-stock':'prenesel list za popis zaloge', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
+const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'quick-add':'dodal na hitri dostop', 'quick-del':'odstranil s hitrega dostopa', 'stock-count':'popisal zalogo', 'stock-delete':'izbrisal popis zaloge', 'stock-pdf':'prenesel popis zaloge', 'stock-items':'dodal artikle za popis', 'export-ing':'prenesel izpis sestavin', 'export-stock':'prenesel list za popis zaloge', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
 const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
 const fmtTime = ms => ms ? new Date(ms).toLocaleString(LANG==='en' ? 'en-GB' : 'sl-SI', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 let logData = null;
@@ -1678,6 +1779,7 @@ async function openAdmin(){
   await loadLog();
 }
 async function loadLog(){
+  api('quick').then(q => { QUICK = q || {}; try{ localStorage.setItem('ponudba.quick', JSON.stringify(QUICK)); }catch(e){} if(!$('#vAdmin').classList.contains('hidden')) renderAdmin(); }).catch(() => {});
   api('stock/counts').then(c => { stock.counts = c || {}; if(!$('#vAdmin').classList.contains('hidden')) renderAdmin(); }).catch(() => {});
   $('#aBody').innerHTML = `<div class="empty"><b>${t('Nalagam dnevnik …')}</b></div>`;
   try{
@@ -1714,6 +1816,10 @@ function renderAdmin(){
   }).join('');
   const last = logData.slice(0, 200);
   $('#aBody').innerHTML = `
+    <div class="asec"><h3>${t('Hitri dostop')}<span>${quickList().length}</span></h3>
+      <p class="hint" style="margin:12px 18px 0">${t('Ti zaposleni se ob prijavi samo tapnejo in vpišejo kodo na številčnici. Vsi ostali (tudi zunanji) se prijavijo kot doslej, z imenom in kodo.')}</p>
+      <div class="zsug">${quickList().map(q => `<span class="uchip"><span class="av sm" style="background:${avColor(q.name)}">${esc(initials(q.name))}</span>${esc(q.name)}<button type="button" data-qrm="${q.id}" aria-label="${t('Odstrani')}">×</button></span>`).join('') || `<span class="hint" style="margin:0">${t('Še ni nikogar na hitrem dostopu.')}</span>`}</div>
+      <div class="zadd" style="padding-top:0"><input class="inp" id="qNew" placeholder="${t('Ime in priimek, npr. Ana Novak')}"><button class="btn" type="button" data-qadd>${t('+ Dodaj osebo')}</button></div></div>
     <div class="asec"><h3>${t('Zaloga')}</h3>
       <div class="ingentry"><p>${zLastLine()}</p><button class="btn primary" data-ingopen type="button">${t('Odpri zalogo')}</button></div></div>
     <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
@@ -1732,6 +1838,20 @@ function gfxSection(){ return `<div class="asec" id="gfxSec"><h3>${t('Ikone')}<s
         <button class="itile add" data-iadd>+ ${t('Dodaj ikono')}</button></div></div>`; }
 $('#aBody').addEventListener('click', e => {
   if(e.target.closest('[data-ingopen]')) return openIng();
+  if(e.target.closest('[data-qadd]')){
+    const name = ($('#qNew').value || '').trim().replace(/\s+/g, ' ');
+    if(name.length < 2){ toast('Vpiši ime osebe.'); $('#qNew').focus(); return; }
+    if(quickList().some(q => q.name.toLowerCase() === name.toLowerCase())){ toast('Ta oseba je že na hitrem dostopu.'); return; }
+    const id = 'q' + uid(), rec = {name, order: quickList().length};
+    api(`quick/${id}`, 'PUT', rec).then(() => { QUICK[id] = rec; try{ localStorage.setItem('ponudba.quick', JSON.stringify(QUICK)); }catch(e){} logAction('quick-add', {id, name}, ME && ME.name); renderAdmin(); setTimeout(() => $('#qNew')?.focus(), 30); })
+      .catch(() => toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'));
+    return;
+  }
+  const qr = e.target.closest('[data-qrm]');
+  if(qr){ const q = QUICK[qr.dataset.qrm]; if(!q || !ask('Odstranim osebo »{name}« s hitrega dostopa?', {name: q.name})) return;
+    api(`quick/${qr.dataset.qrm}`, 'DELETE').then(() => { delete QUICK[qr.dataset.qrm]; try{ localStorage.setItem('ponudba.quick', JSON.stringify(QUICK)); }catch(e){} logAction('quick-del', {id: qr.dataset.qrm, name: q.name}, ME && ME.name); renderAdmin(); })
+      .catch(() => toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'));
+    return; }
   const vb = e.target.closest('[data-vis]'); if(vb) return toggleRecipe(vb.dataset.vis);
   const gt = e.target.closest('[data-gtoggle]'); if(gt) return toggleGroup(gt.dataset.gtoggle);
   const ie = e.target.closest('[data-iedit]'); if(ie) return openIconEditor(ie.dataset.iedit);
@@ -1748,6 +1868,7 @@ $('#aBody').addEventListener('click', e => {
   if(fixing === id) fixing = null;
   renderAdmin();
 });
+$('#aBody').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'qNew'){ e.preventDefault(); $('#aBody [data-qadd]').click(); } });
 $('#aBody').addEventListener('submit', async e => {
   const f = e.target.closest('[data-cfix]'); if(!f) return; e.preventDefault();
   const id = f.dataset.cfix, name = f.who.value.trim().replace(/\s+/g,' ');
@@ -3219,7 +3340,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.31-2';
+const APP_VERSION = '2026.12.31-3';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
