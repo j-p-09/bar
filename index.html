@@ -1036,6 +1036,16 @@ label.f,.f{color:var(--ink)}
   .zlist button{flex-wrap:wrap;gap:4px 12px}
   .zlist b{flex-basis:100%;order:-1}
 }
+/* zaloga: razdelki Kuhinja / Šank */
+.zsec{margin-bottom:14px;overflow:visible}
+.zsec .zform li:last-child{border-radius:0 0 10px 10px}
+.zsech{position:sticky;top:64px;z-index:2;background:var(--ink) !important;color:var(--paper);border-radius:10px 10px 0 0;font-size:14px !important;letter-spacing:.1em !important}
+.zsech span{background:rgba(255,255,255,.15) !important;color:var(--paper) !important}
+.zsecrow td{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px !important}
+.zsecrow td span{opacity:.7;margin-left:6px}
+.atable tr.zsecrow:hover td{background:var(--ink)}
+.dtab tr.dsec td{background:#1B1B1B;color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 6px}
+@media (max-width:700px){ .zitems tr.zsecrow{display:block;padding:0} .zitems tr.zsecrow td{display:block} .zsech{top:58px} }
 </style>
 <style id="pageStyle">@page{size:A4;margin:0}</style>
 </head>
@@ -1453,7 +1463,7 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Zaloga':'Stock','Odpri zalogo':'Open stock','Zadnji popis':'Last count','Popiši zalogo':'Count stock','Nastavitve':'Settings',
+ 'Ikone':'Icons','Brez kategorije':'No category','Kategorija':'Category','Zaloga':'Stock','Odpri zalogo':'Open stock','Zadnji popis':'Last count','Popiši zalogo':'Count stock','Nastavitve':'Settings',
  'Zadnji popis: {who}, {at}':'Last count: {who}, {at}','Zaloga še ni bila popisana.':'Stock has not been counted yet.','Zaloga še ni bila popisana – to bo prvi popis.':'Stock has not been counted yet – this will be the first count.',
  'Zadnjih 7 dni':'Last 7 days','Zadnjih 30 dni':'Last 30 days','Ta mesec':'This month','Izberi obdobje':'Choose period','Od':'From','Do':'To','v izbranem obdobju':'in the selected period','popisovalcev: {n}':'people: {n}',
  'popis':'count','popisa':'counts','popisi':'counts','popisov':'counts','{n} artiklov':'{n} items','V tem obdobju ni popisov.':'No counts in this period.','Vsi popisi':'All counts','Popis zaloge':'Stock count','Popisal: {who}':'Counted by: {who}',
@@ -1868,6 +1878,7 @@ $('#ingBack').onclick = () => { if(zFrom === 'admin'){ show('#vAdmin'); renderAd
 
 /* ===== ZALOGA: nastavitve, popis, zgodovina ===== */
 const DEFAULT_UNITS = [['u_stek','Steklenic'],['u_gajba','Gajba'],['u_g','Gramov'],['u_kos','Kos'],['u_ploc','Pločevink'],['u_koz','Kozarcev']];
+let zNewSt = 'kuhinja';
 let stock = {items:{}, units:{}, counts:{}}, zTab = 'hist', zDetail = null, zDraft = {}, zCSt = 'all', zQ = '';
 let zRange = {preset:'30', from:'', to:''};
 const dayStart = d => { const x = new Date(d); x.setHours(0,0,0,0); return x.getTime(); };
@@ -1887,6 +1898,9 @@ function zLastValues(){
   for(const c of zCounts()) for(const [iid, v] of Object.entries(c.items || {})) if(!(iid in out)) out[iid] = {...v, at:c.at, who:c.who};
   return out;
 }
+const Z_SECS = [['kuhinja','Kuhinja'],['sank','Šank'],['','Brez kategorije']];
+const zStOf = (iid, snap) => (snap && snap.station !== undefined) ? snap.station : (((stock.items || {})[iid] || {}).station || '');
+function zGroup(list, stFn){ return Z_SECS.map(([k, n]) => ({k, n, rows: list.filter(x => (stFn(x) || '') === k)})).filter(g => g.rows.length); }
 const zFmt = n => (n === undefined || n === null || n === '') ? '' : String(+(+n).toFixed(3)).replace('.', ',');
 function zLastLine(){
   const c = zCounts()[0];
@@ -1935,8 +1949,8 @@ function renderZDetail(c){
       <button class="btn small primary" type="button" data-zpdf="${c.id}">${t('Prenesi PDF')}</button>
       <button class="btn small ghost danger" type="button" data-zdel="${c.id}">${t('Izbriši popis')}</button></div>
     <div class="asec"><table class="atable ztab"><thead><tr><th>${t('Artikel')}</th><th style="text-align:right">${t('Količina')}</th><th>${t('Enota')}</th><th style="text-align:right">${t('Prejšnji popis')}</th><th style="text-align:right">${t('Razlika')}</th></tr></thead><tbody>
-      ${rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null;
-        return `<tr><td class="n">${esc(r.name)}</td><td class="q">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td class="q m">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td class="q ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')}
+      ${zGroup(rows, r => zStOf(r.iid, r)).map(g => `<tr class="zsecrow"><td colspan="5">${t(g.n)} <span>${g.rows.length}</span></td></tr>` + g.rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null;
+        return `<tr><td class="n">${esc(r.name)}</td><td class="q">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td class="q m">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td class="q ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')).join('')}
     </tbody></table></div>${c.note ? `<div class="asec" style="padding:14px 18px"><b>${t('Opomba')}:</b> ${esc(c.note)}</div>` : ''}`;
 }
 $('#zHist').addEventListener('click', async e => {
@@ -1959,12 +1973,13 @@ function zCountPdf(c){
   if(!c) return;
   const all = zCounts(), idx = all.findIndex(x => x.id === c.id);
   const prevOf = iid => { for(let i = idx + 1; i < all.length; i++){ const v = (all[i].items || {})[iid]; if(v) return v; } return null; };
-  const rows = Object.entries(c.items || {}).map(([iid, v]) => ({...v, prev: prevOf(iid)})).sort((a, b) => a.name.localeCompare(b.name, 'sl'));
+  const rows = Object.entries(c.items || {}).map(([iid, v]) => ({iid, ...v, prev: prevOf(iid)})).sort((a, b) => a.name.localeCompare(b.name, 'sl'));
+  let num = 0;
   const who = ME ? ME.name : '?', at = fmtTime(Date.now());
   printDoc(`<div class="doc"><div class="dhead"><div><h1>${t('Popis zaloge')}</h1><p>${t('Popisal: {who}', {who: esc(c.who)})} · ${fmtTime(c.at)} · ${t('{n} artiklov', {n: rows.length})}</p></div><div class="dmeta2">PONUDBA<br><span>${t('Prenesel: {who}', {who: esc(who)})}<br>${esc(at)}</span></div></div>
     <table class="dtab"><thead><tr><th style="width:28px">#</th><th>${t('Artikel')}</th><th style="width:14%;text-align:right">${t('Količina')}</th><th style="width:14%">${t('Enota')}</th><th style="width:16%;text-align:right">${t('Prejšnji popis')}</th><th style="width:12%;text-align:right">${t('Razlika')}</th></tr></thead>
     <tfoot><tr><td colspan="6"><div class="dfoot">${t('Prenesel skrbnik {who}, {at}', {who: esc(who), at: esc(at)})} · Ponudba</div></td></tr></tfoot><tbody>
-    ${rows.map((r, i) => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null; return `<tr><td class="n">${i + 1}</td><td class="nm">${esc(r.name)}</td><td style="text-align:right;font-family:var(--mono);font-weight:700">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td style="text-align:right;font-family:var(--mono)">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td style="text-align:right;font-family:var(--mono)">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')}
+    ${zGroup(rows, r => zStOf(r.iid, r)).map(g => `<tr class="dsec"><td colspan="6">${t(g.n)}</td></tr>` + g.rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null; return `<tr><td class="n">${++num}</td><td class="nm">${esc(r.name)}</td><td style="text-align:right;font-family:var(--mono);font-weight:700">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td style="text-align:right;font-family:var(--mono)">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td style="text-align:right;font-family:var(--mono)">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')).join('')}
     </tbody></table></div>`);
   logAction('stock-pdf', null, who);
 }
@@ -1974,7 +1989,7 @@ function renderZCount(){
   const items = zItems(false), last = zLastValues(), lc = zCounts()[0];
   if(!items.length){ $('#zCount').innerHTML = `<div class="empty"><b>${t('Ni artiklov za popis')}</b>${t('Najprej v Nastavitvah dodaj artikle in jim določi enoto.')}<br><button class="btn primary" style="margin-top:12px" type="button" data-goset>${t('Odpri nastavitve')}</button></div>`; return; }
   const q = zQ.trim().toLowerCase();
-  const shownItems = items.filter(i => (zCSt === 'all' || i.station === zCSt || !i.station) && (!q || i.name.toLowerCase().includes(q)));
+  const shownItems = items.filter(i => (zCSt === 'all' || i.station === zCSt) && (!q || i.name.toLowerCase().includes(q)));
   const filled = items.filter(i => (zDraft[i.id] ?? '') !== '').length;
   $('#zCount').innerHTML = `
     <div class="asec zbox">
@@ -1982,14 +1997,15 @@ function renderZCount(){
       <div class="ingrow"><div class="seg sm" id="zCSt">${[['all','Vse'],['kuhinja','Kuhinja'],['sank','Šank']].map(([k, n]) => `<button type="button" data-cst="${k}" aria-pressed="${zCSt === k}">${t(n)}</button>`).join('')}</div>
         <input class="search" id="zQ" type="search" placeholder="${t('Išči artikel …')}" value="${esc(zQ)}" style="flex:1 1 200px"></div>
     </div>
-    <div class="asec"><ul class="zform">${shownItems.map(i => { const l = last[i.id]; const v = zDraft[i.id] ?? '';
+    ${zGroup(shownItems, i => i.station).map(g => `<div class="asec zsec"><h3 class="zsech">${t(g.n)}<span>${g.rows.filter(i => (zDraft[i.id] ?? '') !== '').length} / ${g.rows.length}</span></h3><ul class="zform">${g.rows.map(i => { const l = last[i.id]; const v = zDraft[i.id] ?? '';
       return `<li class="${v !== '' ? 'done' : ''}"><label for="zq-${i.id}"><b>${esc(i.name)}</b><span class="prev">${l ? t('nazadnje: {q} {u}', {q: zFmt(l.qty), u: esc(l.unit || zUnitName(i.unit))}) : t('še ni bilo popisano')}</span></label>
-        <div class="qin"><button type="button" class="tb" data-dec="${i.id}" aria-label="${t('Manj')}">−</button><input class="inp" id="zq-${i.id}" data-zq="${i.id}" inputmode="decimal" value="${esc(v)}" placeholder="" autocomplete="off"><button type="button" class="tb" data-inc="${i.id}" aria-label="${t('Več')}">+</button><span class="u">${esc(zUnitName(i.unit))}</span></div></li>`; }).join('') || `<li class="hint" style="padding:14px">${t('Ni zadetkov')}</li>`}</ul></div>
+        <div class="qin"><button type="button" class="tb" data-dec="${i.id}" aria-label="${t('Manj')}">−</button><input class="inp" id="zq-${i.id}" data-zq="${i.id}" inputmode="decimal" value="${esc(v)}" placeholder="" autocomplete="off"><button type="button" class="tb" data-inc="${i.id}" aria-label="${t('Več')}">+</button><span class="u">${esc(zUnitName(i.unit))}</span></div></li>`; }).join('') }</ul></div>`).join('') || `<div class="asec"><p class="hint" style="padding:14px;margin:0">${t('Ni zadetkov')}</p></div>`}
     <label class="f" style="margin:0 0 14px">${t('Opomba k popisu')} <span class="opt">${t('(neobvezno)')}</span><input class="inp" id="zNote" value="${esc(zDraft._note || '')}"></label>
     <div class="zsave"><span>${t('Vpisanih {a} od {b}', {a: filled, b: items.length})}</span><button class="btn ghost" type="button" data-zclear>${t('Počisti')}</button><button class="btn primary" type="button" data-zsave>${t('Shrani popis')}</button></div>`;
 }
 const zNum = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
-function zUpdateCounter(){ const items = zItems(false); const f = items.filter(i => (zDraft[i.id] ?? '') !== '').length; const el = $('#zCount .zsave span'); if(el) el.textContent = t('Vpisanih {a} od {b}', {a: f, b: items.length}); }
+function zUpdateCounter(){ document.querySelectorAll('#zCount .zsec').forEach(sec => { const lis = [...sec.querySelectorAll('li')]; const sp = sec.querySelector('.zsech span'); if(sp) sp.textContent = lis.filter(l => l.classList.contains('done')).length + ' / ' + lis.length; });
+  const items = zItems(false); const f = items.filter(i => (zDraft[i.id] ?? '') !== '').length; const el = $('#zCount .zsave span'); if(el) el.textContent = t('Vpisanih {a} od {b}', {a: f, b: items.length}); }
 $('#zCount').addEventListener('input', e => {
   if(e.target.dataset.zq){ zDraft[e.target.dataset.zq] = e.target.value.trim(); e.target.closest('li').classList.toggle('done', e.target.value.trim() !== ''); zUpdateCounter(); }
   if(e.target.id === 'zQ'){ zQ = e.target.value; const pos = e.target.selectionStart; renderZCount(); const q = $('#zQ'); q.focus(); q.setSelectionRange(pos, pos); }
@@ -2005,7 +2021,7 @@ $('#zCount').addEventListener('click', async e => {
   if(e.target.closest('[data-zclear]')){ if(ask('Počistim vse vpisane količine?')){ zDraft = {}; renderZCount(); } return; }
   if(e.target.closest('[data-zsave]')){
     const items = zItems(false), out = {}; let bad = '';
-    items.forEach(i => { const v = zDraft[i.id]; if(v === undefined || v === '') return; const n = zNum(v); if(n === null || n < 0){ bad = i.name; return; } out[i.id] = {name: i.name, unit: zUnitName(i.unit), qty: n}; });
+    items.forEach(i => { const v = zDraft[i.id]; if(v === undefined || v === '') return; const n = zNum(v); if(n === null || n < 0){ bad = i.name; return; } out[i.id] = {name: i.name, unit: zUnitName(i.unit), qty: n, station: i.station || ''}; });
     if(bad){ toast(t('Količina pri »{name}« ni pravilna številka.', {name: bad})); return; }
     const n = Object.keys(out).length;
     if(!n){ toast('Vpiši vsaj eno količino.'); return; }
@@ -2038,11 +2054,11 @@ function renderZSet(){
   const sopts = sel => [['', '—'], ['kuhinja', t('Kuhinja')], ['sank', t('Šank')]].map(([k, n]) => `<option value="${k}" ${k === (sel || '') ? 'selected' : ''}>${esc(n)}</option>`).join('');
   $('#zSetBody').innerHTML = `
     <div class="asec"><h3>${t('Artikli za popis')}<span>${items.length}</span></h3>
-      <div class="zadd"><input class="inp" id="zNewName" placeholder="${t('Nov artikel, npr. Union 0,5 l')}"><select class="inp" id="zNewUnit">${uopts('u_kos')}</select><select class="inp" id="zNewSt">${sopts('')}</select><button class="btn primary" type="button" data-zadd>${t('+ Dodaj artikel')}</button></div>
-      ${items.length ? `<table class="atable zitems"><thead><tr><th style="width:52px">${t('V popisu')}</th><th>${t('Artikel')}</th><th>${t('Enota')}</th><th>${t('Postaja')}</th><th></th></tr></thead><tbody>
-        ${items.map((i, k) => `<tr data-zi="${i.id}" class="${i.active ? '' : 'excl'}"><td><input type="checkbox" class="zon" ${i.active ? 'checked' : ''} aria-label="${t('V popisu')}"></td>
+      <div class="zadd"><input class="inp" id="zNewName" placeholder="${t('Nov artikel, npr. Union 0,5 l')}"><select class="inp" id="zNewUnit">${uopts('u_kos')}</select><select class="inp" id="zNewSt" aria-label="${t('Kategorija')}">${sopts(zNewSt)}</select><button class="btn primary" type="button" data-zadd>${t('+ Dodaj artikel')}</button></div>
+      ${items.length ? `<table class="atable zitems"><thead><tr><th style="width:52px">${t('V popisu')}</th><th>${t('Artikel')}</th><th>${t('Enota')}</th><th>${t('Kategorija')}</th><th></th></tr></thead><tbody>
+        ${zGroup(items, i => i.station).map(g => `<tr class="zsecrow"><td colspan="5">${t(g.n)} <span>${g.rows.length}</span></td></tr>` + g.rows.map((i) => { const k = items.indexOf(i); return `<tr data-zi="${i.id}" class="${i.active ? '' : 'excl'}"><td><input type="checkbox" class="zon" ${i.active ? 'checked' : ''} aria-label="${t('V popisu')}"></td>
           <td><input class="inp zname" value="${esc(i.name)}" aria-label="${t('Artikel')}"></td><td><select class="inp zunit" aria-label="${t('Enota')}">${uopts(i.unit)}</select></td><td><select class="inp zst" aria-label="${t('Postaja')}">${sopts(i.station)}</select></td>
-          <td class="zact"><button type="button" class="ib" data-zmv="-1" ${k === 0 ? 'disabled' : ''} aria-label="${t('Premakni gor')}">${SVG.up}</button><button type="button" class="ib" data-zmv="1" ${k === items.length - 1 ? 'disabled' : ''} aria-label="${t('Premakni dol')}">${SVG.down}</button><button type="button" class="ib" data-zrm aria-label="${t('Odstrani')}">${SVG.x}</button></td></tr>`).join('')}
+          <td class="zact"><button type="button" class="ib" data-zmv="-1" ${g.rows.indexOf(i) === 0 ? 'disabled' : ''} aria-label="${t('Premakni gor')}">${SVG.up}</button><button type="button" class="ib" data-zmv="1" ${g.rows.indexOf(i) === g.rows.length - 1 ? 'disabled' : ''} aria-label="${t('Premakni dol')}">${SVG.down}</button><button type="button" class="ib" data-zrm aria-label="${t('Odstrani')}">${SVG.x}</button></td></tr>`; }).join('')).join('')}
       </tbody></table>` : `<p class="hint" style="padding:0 18px 16px;margin:0">${t('Še ni artiklov. Dodaj jih zgoraj ali iz receptov spodaj.')}</p>`}
     </div>
     ${sug.length ? `<div class="asec"><h3>${t('Sestavine iz receptov, ki še niso na seznamu')}<span>${sug.length}</span></h3>
@@ -2061,7 +2077,7 @@ async function zAddItems(list){
 $('#zSet').addEventListener('click', async e => {
   if(e.target.closest('[data-zadd]')){ const name = $('#zNewName').value.trim().replace(/\s+/g, ' '); if(!name){ toast('Vpiši ime artikla.'); $('#zNewName').focus(); return; }
     if(zItems(true).some(i => i.name.toLowerCase() === name.toLowerCase())){ toast('Ta artikel je že na seznamu.'); return; }
-    return zAddItems([{name, unit: $('#zNewUnit').value, station: $('#zNewSt').value}]); }
+    zNewSt = $('#zNewSt').value; return zAddItems([{name, unit: $('#zNewUnit').value, station: $('#zNewSt').value}]); }
   const sg = e.target.closest('[data-zsug]'); if(sg){ const s = zRecipeSuggestions()[+sg.dataset.zsug]; if(s) return zAddItems([{...s, unit: 'u_kos'}]); }
   if(e.target.closest('[data-zsugall]')){ const all = zRecipeSuggestions(); if(ask('Dodam {n} sestavin iz receptov na seznam za popis? Enoto jim lahko nato popraviš.', {n: all.length})) return zAddItems(all.map(s => ({...s, unit: 'u_kos'}))); return; }
   if(e.target.closest('[data-uadd]')){ const name = $('#zNewU').value.trim(); if(!name) return; if(zUnits().some(u => u.name.toLowerCase() === name.toLowerCase())){ toast('Ta enota že obstaja.'); return; }
@@ -2072,8 +2088,8 @@ $('#zSet').addEventListener('click', async e => {
   const tr = e.target.closest('tr[data-zi]'); if(!tr) return; const id = tr.dataset.zi;
   if(e.target.closest('[data-zrm]')){ const it = stock.items[id]; if(!ask('Odstranim »{name}« s seznama za popis? Pretekli popisi ostanejo.', {name: it.name})) return;
     if(await zPut(`stock/items/${id}`, {deleted: true})){ stock.items[id].deleted = true; renderZSet(); } return; }
-  const mv = e.target.closest('[data-zmv]'); if(mv){ const list = zItems(true), i = list.findIndex(x => x.id === id), j = i + +mv.dataset.zmv; if(j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j], list[i]]; const upd = {}; list.forEach((x, k) => { upd[`${x.id}/order`] = k; stock.items[x.id].order = k; }); renderZSet(); zPut('stock/items', upd); }
+  const mv = e.target.closest('[data-zmv]'); if(mv){ const all = zItems(true), me = all.find(x => x.id === id), list = all.filter(x => (x.station || '') === (me.station || '')), i = list.findIndex(x => x.id === id), j = i + +mv.dataset.zmv; if(j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]]; const upd = {}; const base = Math.min(...list.map(x => x.order ?? 0)); list.forEach((x, k) => { upd[`${x.id}/order`] = base + k; stock.items[x.id].order = base + k; }); renderZSet(); zPut('stock/items', upd); }
 });
 $('#zSet').addEventListener('change', async e => {
   const tr = e.target.closest('tr[data-zi]'); if(!tr) return; const id = tr.dataset.zi, it = stock.items[id]; let patch = null;
@@ -3203,7 +3219,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.31-1';
+const APP_VERSION = '2026.12.31-2';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
