@@ -955,6 +955,87 @@ label.f,.f{color:var(--ink)}
 .pc.cmp3 .pnote{padding:14px 12px 10px;margin:6px 4px 4px}
 .pc.cmp3 .pnote p{font-size:19px}
 .pc.cmp3 .pc-c > .blk + .blk,.pc.cmp3 .pc-c > .ph + .blk,.pc.cmp3 .pc-c > * + .pnote{margin-top:10px}
+/* zaloga */
+.ztabs{margin-bottom:16px;display:flex;width:100%;max-width:560px}
+.ztabs button{flex:1}
+.zbox{padding:16px 18px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.zlast{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--text2)}
+.zlast .zbig{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zlast b{font-size:17px;color:var(--ink)}
+.zrange{display:flex;gap:8px;flex-wrap:wrap}
+.zdates{display:flex;gap:12px;flex-wrap:wrap}
+.zdates .inp{min-width:160px}
+.zsum{margin:0;font-size:14px}
+.zsum b{font-size:20px}
+.zlist{list-style:none;margin:0;padding:0}
+.zlist li + li{border-top:1px solid var(--line)}
+.zlist button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:52px}
+.zlist button:hover{background:var(--hover)}
+.zlist button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.zlist .d{font-family:var(--mono);font-size:12.5px;color:var(--muted);min-width:140px}
+.zlist b{flex:1;font-size:15px}
+.zlist .n{font-size:13px;color:var(--text2)}
+.zlist svg{width:18px;height:18px;color:var(--muted)}
+.zdhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.zdhead .zdt{display:flex;flex-direction:column;margin-right:auto}
+.zdhead .zdt b{font-size:18px}
+.zdhead .zdt span{font-size:13px;color:var(--muted)}
+.zdhead .btn svg{width:15px;height:15px}
+.ztab td.q{text-align:right;font-family:var(--mono);font-weight:700}
+.ztab td.q.m{font-weight:500;color:var(--muted)}
+.ztab td.up{color:#1F6F3C}
+.ztab td.down{color:#B42318}
+.zform{list-style:none;margin:0;padding:0}
+.zform li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.zform li:last-child{border-bottom:0}
+.zform li.done{background:#F2F8F3}
+.zform label{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.zform label b{font-size:16px}
+.zform .prev{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.qin{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.qin .inp{width:88px;text-align:right;font-family:var(--mono);font-weight:700;font-size:17px;min-height:44px}
+.qin .tb{width:44px;height:44px;font-size:20px;font-weight:700}
+.qin .u{min-width:86px;font-size:13px;font-weight:600;color:var(--text2)}
+.zsave{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:4}
+.zsave span{flex:1;font-weight:600;font-size:14px}
+.zsave .btn.ghost{color:var(--paper)}
+.zsave .btn.ghost:hover{background:rgba(255,255,255,.1)}
+.zadd{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px}
+.zadd .inp{flex:1 1 160px;min-height:42px}
+.zadd select.inp{flex:0 1 150px}
+.zitems td{vertical-align:middle}
+.zitems .inp{min-height:38px;padding:6px 10px}
+.zitems .zname{font-weight:700}
+.zitems .zon{width:20px;height:20px;accent-color:var(--accent)}
+.zitems tr.excl .zname{opacity:.5}
+.zact{white-space:nowrap;text-align:right}
+.zsug{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px}
+.uchip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line2);border-radius:999px;padding:4px 4px 4px 12px;font-weight:600;font-size:14px;background:#fff}
+.uchip button{border:0;background:var(--bg);border-radius:50%;width:26px;height:26px;font-size:16px;line-height:1;color:var(--muted)}
+.uchip button:hover{background:#FCE3DC;color:#B42318}
+.zrec{padding:0}
+.zrec summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em;list-style:none}
+.zrec summary::-webkit-details-marker{display:none}
+.zrec summary::after{content:"+";float:right;font-family:var(--mono)}
+.zrec[open] summary::after{content:"–"}
+.zrec[open] summary{border-bottom:1.5px solid var(--ink)}
+.zrec .ingctl{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:700px){
+  .zform li{flex-wrap:wrap}
+  .zform label{flex-basis:100%}
+  .qin{width:100%}
+  .qin .inp{flex:1 1 0;width:auto;min-width:0}
+  .qin .u{min-width:0;max-width:34%;flex:0 0 auto;font-size:12.5px;overflow-wrap:anywhere}
+  .zitems thead{display:none}
+  .zitems tr{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:6px 8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .zitems td{border:0;padding:0}
+  .zitems td:nth-child(3),.zitems td:nth-child(4){grid-column:2/4}
+  .zitems td:last-child{grid-column:3;grid-row:1}
+  .zitems .inp{width:100%}
+  .zlist .d{min-width:0;font-size:11.5px}
+  .zlist button{flex-wrap:wrap;gap:4px 12px}
+  .zlist b{flex-basis:100%;order:-1}
+}
 </style>
 <style id="pageStyle">@page{size:A4;margin:0}</style>
 </head>
@@ -988,6 +1069,7 @@ label.f,.f{color:var(--ink)}
         <button data-act="backup" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Varnostna kopija<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <button data-act="import" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Uvozi iz kopije<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <hr>
+        <button data-act="stock" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Zaloga<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
         <button data-act="admin" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Skrbnik<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
       </div>
     </div>
@@ -1045,9 +1127,20 @@ label.f,.f{color:var(--ink)}
     <section id="vIng" class="hidden">
       <div class="ahead">
         <button class="btn" id="ingBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Nazaj</button>
-        <h2>Sestavine in zaloga</h2>
+        <h2>Zaloga</h2>
+        <span class="me" id="zMe"></span>
       </div>
-      <div class="asec ingctl">
+      <div class="seg ztabs" role="tablist" aria-label="Zaloga" id="zTabs">
+        <button type="button" role="tab" data-z="hist" aria-pressed="true">Zadnji popis</button><button type="button" role="tab" data-z="count" aria-pressed="false">Popiši zalogo</button><button type="button" role="tab" data-z="set" aria-pressed="false">Nastavitve</button>
+      </div>
+      <div id="zHist" class="zpanel" data-noi18n></div>
+      <div id="zCount" class="zpanel hidden" data-noi18n></div>
+      <div id="zSet" class="zpanel hidden">
+        <div id="zSetBody" data-noi18n></div>
+        <details class="asec zrec" id="zRec">
+          <summary>Sestavine iz receptov in izpisi PDF</summary>
+          <div style="padding:0 2px 4px">
+      <div class="ingctl" style="margin:0">
         <div class="ingrow">
           <div class="seg" role="group" aria-label="Postaja" id="ingSt"><button type="button" data-st="all" aria-pressed="true">Vse</button><button type="button" data-st="kuhinja" aria-pressed="false">Kuhinja</button><button type="button" data-st="sank" aria-pressed="false">Šank</button></div>
           <label class="hlchk" style="min-height:40px"><input type="checkbox" id="ingOff"><span>Tudi izklopljeni recepti</span></label>
@@ -1059,7 +1152,10 @@ label.f,.f{color:var(--ink)}
         </div>
         <p class="hint" style="margin:0">Enake sestavine iz različnih receptov so samodejno združene. Ime lahko popraviš, vrstice združiš ali ločiš in jih izločiš iz izpisa – aplikacija si to zapomni za naslednjič.</p>
       </div>
-      <div class="asec"><div id="ingBody" data-noi18n></div></div>
+      <div id="ingBody" data-noi18n></div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <section id="vEdit" class="editor hidden">
@@ -1357,7 +1453,25 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Sestavine in zaloga':'Ingredients & stock','Odpri sestavine in zalogo':'Open ingredients & stock','Združen seznam vseh sestavin iz receptov za nabavo in popis zaloge. Prenese se kot PDF.':'A merged list of all recipe ingredients for purchasing and stock-taking. Downloads as PDF.',
+ 'Ikone':'Icons','Zaloga':'Stock','Odpri zalogo':'Open stock','Zadnji popis':'Last count','Popiši zalogo':'Count stock','Nastavitve':'Settings',
+ 'Zadnji popis: {who}, {at}':'Last count: {who}, {at}','Zaloga še ni bila popisana.':'Stock has not been counted yet.','Zaloga še ni bila popisana – to bo prvi popis.':'Stock has not been counted yet – this will be the first count.',
+ 'Zadnjih 7 dni':'Last 7 days','Zadnjih 30 dni':'Last 30 days','Ta mesec':'This month','Izberi obdobje':'Choose period','Od':'From','Do':'To','v izbranem obdobju':'in the selected period','popisovalcev: {n}':'people: {n}',
+ 'popis':'count','popisa':'counts','popisi':'counts','popisov':'counts','{n} artiklov':'{n} items','V tem obdobju ni popisov.':'No counts in this period.','Vsi popisi':'All counts','Popis zaloge':'Stock count','Popisal: {who}':'Counted by: {who}',
+ 'Prenesi PDF':'Download PDF','Izbriši popis':'Delete count','Artikel':'Item','Prejšnji popis':'Previous count','Razlika':'Difference',
+ 'Izbrišem popis, ki ga je {who} naredil {at}? Tega ni mogoče razveljaviti.':'Delete the count made by {who} on {at}? This cannot be undone.',
+ 'Ni artiklov za popis':'No items to count','Najprej v Nastavitvah dodaj artikle in jim določi enoto.':'First add items in Settings and set their unit.','Odpri nastavitve':'Open settings',
+ 'Zadnje popisana zaloga':'Last counted','Išči artikel …':'Search item …','nazadnje: {q} {u}':'last: {q} {u}','še ni bilo popisano':'not counted yet','Manj':'Less','Več':'More',
+ 'Opomba k popisu':'Count note','Vpisanih {a} od {b}':'Filled {a} of {b}','Počisti':'Clear','Shrani popis':'Save count','Počistim vse vpisane količine?':'Clear all entered quantities?',
+ 'Količina pri »{name}« ni pravilna številka.':'The quantity for “{name}” is not a valid number.','Vpiši vsaj eno količino.':'Enter at least one quantity.',
+ 'Vpisanih je {a} od {b} artiklov. Neizpolnjeni ne bodo v popisu. Shranim popis?':'{a} of {b} items filled. Empty ones will not be in the count. Save?','Popis zaloge je shranjen.':'Stock count saved.',
+ 'Artikli za popis':'Items to count','Nov artikel, npr. Union 0,5 l':'New item, e.g. Union 0.5 l','+ Dodaj artikel':'+ Add item','V popisu':'Counted','Še ni artiklov. Dodaj jih zgoraj ali iz receptov spodaj.':'No items yet. Add them above or from recipes below.',
+ 'Sestavine iz receptov, ki še niso na seznamu':'Recipe ingredients not on the list yet','Dodaj vse ({n})':'Add all ({n})','Enote':'Units','Nova enota, npr. Sod, Litrov, Paket':'New unit, e.g. Keg, Litres, Pack','+ Dodaj enoto':'+ Add unit',
+ 'Vpiši ime artikla.':'Enter the item name.','Ta artikel je že na seznamu.':'This item is already on the list.','Ta enota že obstaja.':'This unit already exists.',
+ 'To enoto uporablja {n} artiklov – najprej jim izberi drugo enoto.':'{n} items use this unit – choose another unit for them first.','Odstranim »{name}« s seznama za popis? Pretekli popisi ostanejo.':'Remove “{name}” from the count list? Past counts stay.',
+ 'Dodam {n} sestavin iz receptov na seznam za popis? Enoto jim lahko nato popraviš.':'Add {n} recipe ingredients to the count list? You can change their unit afterwards.',
+ 'Sestavine iz receptov in izpisi PDF':'Recipe ingredients and PDF lists','Zaloge ni bilo mogoče naložiti. Preveri internetno povezavo.':'Stock could not be loaded. Check your internet connection.',
+ 'Steklenic':'Bottles','Gajba':'Crate','Gramov':'Grams','Kos':'Pieces','Pločevink':'Cans','Kozarcev':'Glasses',
+ 'popisal zalogo':'counted stock','izbrisal popis zaloge':'deleted stock count','prenesel popis zaloge':'downloaded stock count','dodal artikle za popis':'added stock items','Sestavine in zaloga':'Ingredients & stock','Odpri sestavine in zalogo':'Open ingredients & stock','Združen seznam vseh sestavin iz receptov za nabavo in popis zaloge. Prenese se kot PDF.':'A merged list of all recipe ingredients for purchasing and stock-taking. Downloads as PDF.',
  'Tudi izklopljeni recepti':'Include disabled recipes','Prenesi izpis sestavin':'Download ingredient list','Prenesi list za popis zaloge':'Download stock-taking sheet',
  'Enake sestavine iz različnih receptov so samodejno združene. Ime lahko popraviš, vrstice združiš ali ločiš in jih izločiš iz izpisa – aplikacija si to zapomni za naslednjič.':'Identical ingredients from different recipes are merged automatically. You can rename, merge, split or exclude rows – the app remembers this for next time.',
  '{n} sestavin iz {r} receptov':'{n} ingredients from {r} recipes','izločenih {n}':'excluded {n}','Ni sestavin za izbrane recepte.':'No ingredients for the selected recipes.','V izpisu':'In list','Sestavina':'Ingredient','Uporaba v receptih':'Used in recipes','Združi z':'Merge with',
@@ -1544,7 +1658,7 @@ function logAction(action, d, who){
 }
 
 /* skrbniški pregled */
-const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'export-ing':'prenesel izpis sestavin', 'export-stock':'prenesel list za popis zaloge', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
+const ACT = {create:'dodal', edit:'uredil', delete:'izbrisal', duplicate:'podvojil', import:'uvozil', backup:'prenesel kopijo', creator:'določil ustvarjalca', 'icon-add':'dodal ikono', 'icon-edit':'uredil ikono', 'icon-delete':'izbrisal ikono', 'stock-count':'popisal zalogo', 'stock-delete':'izbrisal popis zaloge', 'stock-pdf':'prenesel popis zaloge', 'stock-items':'dodal artikle za popis', 'export-ing':'prenesel izpis sestavin', 'export-stock':'prenesel list za popis zaloge', 'recipe-on':'vklopil recept', 'recipe-off':'izklopil recept', 'group-on':'aktiviral ponudbo', 'group-off':'izklopil ponudbo', 'group-add':'dodal skupino', 'group-edit':'uredil skupino', 'group-delete':'izbrisal skupino'};
 const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';
 const fmtTime = ms => ms ? new Date(ms).toLocaleString(LANG==='en' ? 'en-GB' : 'sl-SI', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 let logData = null;
@@ -1554,6 +1668,7 @@ async function openAdmin(){
   await loadLog();
 }
 async function loadLog(){
+  api('stock/counts').then(c => { stock.counts = c || {}; if(!$('#vAdmin').classList.contains('hidden')) renderAdmin(); }).catch(() => {});
   $('#aBody').innerHTML = `<div class="empty"><b>${t('Nalagam dnevnik …')}</b></div>`;
   try{
     const r = await api('log', 'GET');
@@ -1589,8 +1704,8 @@ function renderAdmin(){
   }).join('');
   const last = logData.slice(0, 200);
   $('#aBody').innerHTML = `
-    <div class="asec"><h3>${t('Sestavine in zaloga')}</h3>
-      <div class="ingentry"><p>${t('Združen seznam vseh sestavin iz receptov za nabavo in popis zaloge. Prenese se kot PDF.')}</p><button class="btn primary" data-ingopen type="button">${t('Odpri sestavine in zalogo')}</button></div></div>
+    <div class="asec"><h3>${t('Zaloga')}</h3>
+      <div class="ingentry"><p>${zLastLine()}</p><button class="btn primary" data-ingopen type="button">${t('Odpri zalogo')}</button></div></div>
     <div class="asec"><h3>${t('Recepti')}<span>${(n => LANG==='en' ? (n===1?'1 recipe':n+' recipes') : n===1?'1 recept':n===2?'2 recepta':(n===3||n===4)?n+' recepti':n+' receptov')(dishes.length)}</span></h3>
       <table class="atable"><thead><tr><th>${t('Naziv ')}</th><th>${t('Ustvaril')}</th><th>${t('Zadnja sprememba')}</th><th style="text-align:right">${t('Sprememb')}</th><th>${t('V ponudbi')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="asec"><h3>${t('Skupine ponudbe')}<span>${GROUPS.length}</span></h3>
@@ -1703,11 +1818,15 @@ async function setMap(keys, patch){
   renderIng();
   try{ await api('ingmap', 'PATCH', upd); }catch(e){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
 }
-async function openIng(){
+let zFrom = 'list';
+async function openIng(tab){
   if(!ME) return;
-  show('#vIng'); $('#ingBody').innerHTML = `<div class="empty" style="margin:16px"><b>${t('Nalagam …')}</b></div>`;
-  try{ ingMap = await api('ingmap') || {}; }catch(e){ ingMap = ingMap || {}; }
-  renderIng();
+  zFrom = $('#vAdmin').classList.contains('hidden') ? 'list' : 'admin';
+  show('#vIng'); $('#zMe').textContent = t('Prijavljen: {name}', {name: ME.name});
+  ['#zHist','#zCount','#zSetBody'].forEach(s => $(s).innerHTML = `<div class="empty"><b>${t('Nalagam …')}</b></div>`);
+  try{ const [m, s] = await Promise.all([api('ingmap'), api('stock')]); ingMap = m || {}; stock = Object.assign({items:{}, units:{}, counts:{}}, s || {}); }
+  catch(e){ toast('Zaloge ni bilo mogoče naložiti. Preveri internetno povezavo.'); }
+  zTab = tab || zTab || 'hist'; zDetail = null; renderZ(); renderIng();
 }
 function renderIng(){
   const {groups, recipes} = ingGroups();
@@ -1745,7 +1864,226 @@ $('#ingBody').addEventListener('click', e => {
 });
 $('#ingSt').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if(!b) return; ingSt = b.dataset.st; renderIng(); });
 $('#ingOff').addEventListener('change', e => { ingOff = e.target.checked; renderIng(); });
-$('#ingBack').onclick = () => { show('#vAdmin'); renderAdmin(); };
+$('#ingBack').onclick = () => { if(zFrom === 'admin'){ show('#vAdmin'); renderAdmin(); } else showList(); };
+
+/* ===== ZALOGA: nastavitve, popis, zgodovina ===== */
+const DEFAULT_UNITS = [['u_stek','Steklenic'],['u_gajba','Gajba'],['u_g','Gramov'],['u_kos','Kos'],['u_ploc','Pločevink'],['u_koz','Kozarcev']];
+let stock = {items:{}, units:{}, counts:{}}, zTab = 'hist', zDetail = null, zDraft = {}, zCSt = 'all', zQ = '';
+let zRange = {preset:'30', from:'', to:''};
+const dayStart = d => { const x = new Date(d); x.setHours(0,0,0,0); return x.getTime(); };
+function zUnits(){
+  const list = DEFAULT_UNITS.map(([id, name], i) => ({id, name, order:i, builtin:true, ...(stock.units[id] || {})}));
+  Object.entries(stock.units || {}).forEach(([id, v]) => { if(v && v.name && !DEFAULT_UNITS.some(u => u[0] === id)) list.push({id, ...v}); });
+  return list.filter(u => !u.deleted).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name, 'sl'));
+}
+const zUnitName = id => { const u = DEFAULT_UNITS.find(x => x[0] === id); const c = (stock.units || {})[id]; return (c && c.name) || (u ? u[1] : ''); };
+function zItems(withOff){
+  return Object.entries(stock.items || {}).filter(([, v]) => v && v.name && !v.deleted).map(([id, v]) => ({id, active: v.active !== false, ...v}))
+    .filter(i => withOff || i.active).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name, 'sl'));
+}
+function zCounts(){ return Object.entries(stock.counts || {}).filter(([, c]) => c && c.at).map(([id, c]) => ({id, ...c})).sort((a, b) => b.at - a.at); }
+function zLastValues(){
+  const out = {};
+  for(const c of zCounts()) for(const [iid, v] of Object.entries(c.items || {})) if(!(iid in out)) out[iid] = {...v, at:c.at, who:c.who};
+  return out;
+}
+const zFmt = n => (n === undefined || n === null || n === '') ? '' : String(+(+n).toFixed(3)).replace('.', ',');
+function zLastLine(){
+  const c = zCounts()[0];
+  return c ? t('Zadnji popis: {who}, {at}', {who: esc(c.who), at: fmtTime(c.at)}) : t('Zaloga še ni bila popisana.');
+}
+function renderZ(){
+  $('#zTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === zTab));
+  ['hist','count','set'].forEach(k => $({hist:'#zHist', count:'#zCount', set:'#zSet'}[k]).classList.toggle('hidden', k !== zTab));
+  if(zTab === 'hist') renderZHist(); else if(zTab === 'count') renderZCount(); else renderZSet();
+}
+$('#zTabs').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if(!b) return; zTab = b.dataset.z; zDetail = null; renderZ(); window.scrollTo(0, 0); });
+
+/* ----- Zadnji popis (zgodovina) ----- */
+function zInRange(c){
+  const now = Date.now(); let from = 0, to = Infinity;
+  if(zRange.preset === '7') from = dayStart(now - 6 * 864e5);
+  else if(zRange.preset === '30') from = dayStart(now - 29 * 864e5);
+  else if(zRange.preset === 'month'){ const d = new Date(); from = new Date(d.getFullYear(), d.getMonth(), 1).getTime(); }
+  else if(zRange.preset === 'custom'){ if(zRange.from) from = dayStart(zRange.from); if(zRange.to) to = dayStart(zRange.to) + 864e5 - 1; }
+  return c.at >= from && c.at <= to;
+}
+function renderZHist(){
+  const all = zCounts();
+  if(zDetail){ return renderZDetail(all.find(c => c.id === zDetail)); }
+  const list = all.filter(zInRange);
+  const people = new Set(list.map(c => c.who)).size;
+  const P = [['7', 'Zadnjih 7 dni'], ['30', 'Zadnjih 30 dni'], ['month', 'Ta mesec'], ['all', 'Vse'], ['custom', 'Izberi obdobje']];
+  $('#zHist').innerHTML = `
+    <div class="asec zbox">
+      <div class="zlast">${all[0] ? `<span class="zbig">${t('Zadnji popis')}</span><b>${esc(all[0].who)}</b><span>${fmtTime(all[0].at)} · ${t('{n} artiklov', {n: Object.keys(all[0].items || {}).length})}</span>` : `<span>${t('Zaloga še ni bila popisana.')}</span>`}</div>
+      <div class="zrange">${P.map(([k, n]) => `<button type="button" class="chipbtn" data-zr="${k}" aria-pressed="${zRange.preset === k}">${t(n)}</button>`).join('')}</div>
+      ${zRange.preset === 'custom' ? `<div class="zdates"><label class="f">${t('Od')}<input type="date" class="inp" id="zFrom" value="${zRange.from}"></label><label class="f">${t('Do')}<input type="date" class="inp" id="zTo" value="${zRange.to}"></label></div>` : ''}
+      <p class="zsum"><b>${list.length}</b> ${t(list.length === 1 ? 'popis' : (list.length === 2 ? 'popisa' : (list.length === 3 || list.length === 4 ? 'popisi' : 'popisov')))} ${t('v izbranem obdobju')}${list.length ? ` · ${t('popisovalcev: {n}', {n: people})}` : ''}</p>
+    </div>
+    <div class="asec">${list.length ? `<ul class="zlist">${list.map(c => `<li><button type="button" data-zc="${c.id}"><span class="d">${fmtTime(c.at)}</span><b>${esc(c.who)}</b><span class="n">${t('{n} artiklov', {n: Object.keys(c.items || {}).length})}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join('')}</ul>`
+      : `<p class="hint" style="padding:18px;margin:0">${t('V tem obdobju ni popisov.')}</p>`}</div>`;
+}
+function renderZDetail(c){
+  if(!c){ zDetail = null; return renderZHist(); }
+  const all = zCounts(), idx = all.findIndex(x => x.id === c.id);
+  const prevOf = iid => { for(let i = idx + 1; i < all.length; i++){ const v = (all[i].items || {})[iid]; if(v) return v; } return null; };
+  const rows = Object.entries(c.items || {}).map(([iid, v]) => ({iid, ...v, prev: prevOf(iid)})).sort((a, b) => a.name.localeCompare(b.name, 'sl'));
+  $('#zHist').innerHTML = `
+    <div class="zdhead"><button class="btn small" type="button" data-zback><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>${t('Vsi popisi')}</button>
+      <div class="zdt"><b>${t('Popis zaloge')}</b><span>${t('Popisal: {who}', {who: esc(c.who)})} · ${fmtTime(c.at)}</span></div>
+      <button class="btn small primary" type="button" data-zpdf="${c.id}">${t('Prenesi PDF')}</button>
+      <button class="btn small ghost danger" type="button" data-zdel="${c.id}">${t('Izbriši popis')}</button></div>
+    <div class="asec"><table class="atable ztab"><thead><tr><th>${t('Artikel')}</th><th style="text-align:right">${t('Količina')}</th><th>${t('Enota')}</th><th style="text-align:right">${t('Prejšnji popis')}</th><th style="text-align:right">${t('Razlika')}</th></tr></thead><tbody>
+      ${rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null;
+        return `<tr><td class="n">${esc(r.name)}</td><td class="q">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td class="q m">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td class="q ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')}
+    </tbody></table></div>${c.note ? `<div class="asec" style="padding:14px 18px"><b>${t('Opomba')}:</b> ${esc(c.note)}</div>` : ''}`;
+}
+$('#zHist').addEventListener('click', async e => {
+  const r = e.target.closest('[data-zr]'); if(r){ zRange.preset = r.dataset.zr; renderZHist(); return; }
+  const c = e.target.closest('[data-zc]'); if(c){ zDetail = c.dataset.zc; renderZHist(); window.scrollTo(0, 0); return; }
+  if(e.target.closest('[data-zback]')){ zDetail = null; renderZHist(); return; }
+  const pd = e.target.closest('[data-zpdf]'); if(pd) return zCountPdf(zCounts().find(x => x.id === pd.dataset.zpdf));
+  const dl = e.target.closest('[data-zdel]'); if(dl){
+    const cnt = zCounts().find(x => x.id === dl.dataset.zdel); if(!cnt) return;
+    if(!ask('Izbrišem popis, ki ga je {who} naredil {at}? Tega ni mogoče razveljaviti.', {who: cnt.who, at: fmtTime(cnt.at)})) return;
+    try{ await api(`stock/counts/${cnt.id}`, 'DELETE'); delete stock.counts[cnt.id]; logAction('stock-delete', {id: cnt.id, name: fmtTime(cnt.at)}, ME && ME.name); zDetail = null; renderZHist(); toast('Izbrisano.'); }
+    catch(err){ toast('Brisanje ni uspelo.'); }
+  }
+});
+$('#zHist').addEventListener('change', e => {
+  if(e.target.id === 'zFrom'){ zRange.from = e.target.value; renderZHist(); }
+  if(e.target.id === 'zTo'){ zRange.to = e.target.value; renderZHist(); }
+});
+function zCountPdf(c){
+  if(!c) return;
+  const all = zCounts(), idx = all.findIndex(x => x.id === c.id);
+  const prevOf = iid => { for(let i = idx + 1; i < all.length; i++){ const v = (all[i].items || {})[iid]; if(v) return v; } return null; };
+  const rows = Object.entries(c.items || {}).map(([iid, v]) => ({...v, prev: prevOf(iid)})).sort((a, b) => a.name.localeCompare(b.name, 'sl'));
+  const who = ME ? ME.name : '?', at = fmtTime(Date.now());
+  printDoc(`<div class="doc"><div class="dhead"><div><h1>${t('Popis zaloge')}</h1><p>${t('Popisal: {who}', {who: esc(c.who)})} · ${fmtTime(c.at)} · ${t('{n} artiklov', {n: rows.length})}</p></div><div class="dmeta2">PONUDBA<br><span>${t('Prenesel: {who}', {who: esc(who)})}<br>${esc(at)}</span></div></div>
+    <table class="dtab"><thead><tr><th style="width:28px">#</th><th>${t('Artikel')}</th><th style="width:14%;text-align:right">${t('Količina')}</th><th style="width:14%">${t('Enota')}</th><th style="width:16%;text-align:right">${t('Prejšnji popis')}</th><th style="width:12%;text-align:right">${t('Razlika')}</th></tr></thead>
+    <tfoot><tr><td colspan="6"><div class="dfoot">${t('Prenesel skrbnik {who}, {at}', {who: esc(who), at: esc(at)})} · Ponudba</div></td></tr></tfoot><tbody>
+    ${rows.map((r, i) => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null; return `<tr><td class="n">${i + 1}</td><td class="nm">${esc(r.name)}</td><td style="text-align:right;font-family:var(--mono);font-weight:700">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td style="text-align:right;font-family:var(--mono)">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td style="text-align:right;font-family:var(--mono)">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')}
+    </tbody></table></div>`);
+  logAction('stock-pdf', null, who);
+}
+
+/* ----- Popiši zalogo (vprašalnik) ----- */
+function renderZCount(){
+  const items = zItems(false), last = zLastValues(), lc = zCounts()[0];
+  if(!items.length){ $('#zCount').innerHTML = `<div class="empty"><b>${t('Ni artiklov za popis')}</b>${t('Najprej v Nastavitvah dodaj artikle in jim določi enoto.')}<br><button class="btn primary" style="margin-top:12px" type="button" data-goset>${t('Odpri nastavitve')}</button></div>`; return; }
+  const q = zQ.trim().toLowerCase();
+  const shownItems = items.filter(i => (zCSt === 'all' || i.station === zCSt || !i.station) && (!q || i.name.toLowerCase().includes(q)));
+  const filled = items.filter(i => (zDraft[i.id] ?? '') !== '').length;
+  $('#zCount').innerHTML = `
+    <div class="asec zbox">
+      <div class="zlast">${lc ? `<span class="zbig">${t('Zadnje popisana zaloga')}</span><b>${esc(lc.who)}</b><span>${fmtTime(lc.at)}</span>` : `<span>${t('Zaloga še ni bila popisana – to bo prvi popis.')}</span>`}</div>
+      <div class="ingrow"><div class="seg sm" id="zCSt">${[['all','Vse'],['kuhinja','Kuhinja'],['sank','Šank']].map(([k, n]) => `<button type="button" data-cst="${k}" aria-pressed="${zCSt === k}">${t(n)}</button>`).join('')}</div>
+        <input class="search" id="zQ" type="search" placeholder="${t('Išči artikel …')}" value="${esc(zQ)}" style="flex:1 1 200px"></div>
+    </div>
+    <div class="asec"><ul class="zform">${shownItems.map(i => { const l = last[i.id]; const v = zDraft[i.id] ?? '';
+      return `<li class="${v !== '' ? 'done' : ''}"><label for="zq-${i.id}"><b>${esc(i.name)}</b><span class="prev">${l ? t('nazadnje: {q} {u}', {q: zFmt(l.qty), u: esc(l.unit || zUnitName(i.unit))}) : t('še ni bilo popisano')}</span></label>
+        <div class="qin"><button type="button" class="tb" data-dec="${i.id}" aria-label="${t('Manj')}">−</button><input class="inp" id="zq-${i.id}" data-zq="${i.id}" inputmode="decimal" value="${esc(v)}" placeholder="" autocomplete="off"><button type="button" class="tb" data-inc="${i.id}" aria-label="${t('Več')}">+</button><span class="u">${esc(zUnitName(i.unit))}</span></div></li>`; }).join('') || `<li class="hint" style="padding:14px">${t('Ni zadetkov')}</li>`}</ul></div>
+    <label class="f" style="margin:0 0 14px">${t('Opomba k popisu')} <span class="opt">${t('(neobvezno)')}</span><input class="inp" id="zNote" value="${esc(zDraft._note || '')}"></label>
+    <div class="zsave"><span>${t('Vpisanih {a} od {b}', {a: filled, b: items.length})}</span><button class="btn ghost" type="button" data-zclear>${t('Počisti')}</button><button class="btn primary" type="button" data-zsave>${t('Shrani popis')}</button></div>`;
+}
+const zNum = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+function zUpdateCounter(){ const items = zItems(false); const f = items.filter(i => (zDraft[i.id] ?? '') !== '').length; const el = $('#zCount .zsave span'); if(el) el.textContent = t('Vpisanih {a} od {b}', {a: f, b: items.length}); }
+$('#zCount').addEventListener('input', e => {
+  if(e.target.dataset.zq){ zDraft[e.target.dataset.zq] = e.target.value.trim(); e.target.closest('li').classList.toggle('done', e.target.value.trim() !== ''); zUpdateCounter(); }
+  if(e.target.id === 'zQ'){ zQ = e.target.value; const pos = e.target.selectionStart; renderZCount(); const q = $('#zQ'); q.focus(); q.setSelectionRange(pos, pos); }
+  if(e.target.id === 'zNote') zDraft._note = e.target.value;
+});
+$('#zCount').addEventListener('click', async e => {
+  if(e.target.closest('[data-goset]')){ zTab = 'set'; renderZ(); return; }
+  const st = e.target.closest('[data-cst]'); if(st){ zCSt = st.dataset.cst; renderZCount(); return; }
+  const inc = e.target.closest('[data-inc],[data-dec]');
+  if(inc){ const id = inc.dataset.inc || inc.dataset.dec, d = inc.dataset.inc ? 1 : -1;
+    const n = Math.max(0, (zNum(zDraft[id]) ?? 0) + d); zDraft[id] = zFmt(n);
+    const inp = $('#zq-' + CSS.escape(id)); inp.value = zDraft[id]; inp.closest('li').classList.add('done'); zUpdateCounter(); return; }
+  if(e.target.closest('[data-zclear]')){ if(ask('Počistim vse vpisane količine?')){ zDraft = {}; renderZCount(); } return; }
+  if(e.target.closest('[data-zsave]')){
+    const items = zItems(false), out = {}; let bad = '';
+    items.forEach(i => { const v = zDraft[i.id]; if(v === undefined || v === '') return; const n = zNum(v); if(n === null || n < 0){ bad = i.name; return; } out[i.id] = {name: i.name, unit: zUnitName(i.unit), qty: n}; });
+    if(bad){ toast(t('Količina pri »{name}« ni pravilna številka.', {name: bad})); return; }
+    const n = Object.keys(out).length;
+    if(!n){ toast('Vpiši vsaj eno količino.'); return; }
+    if(n < items.length && !ask('Vpisanih je {a} od {b} artiklov. Neizpolnjeni ne bodo v popisu. Shranim popis?', {a: n, b: items.length})) return;
+    const who = ME.name, rec = {at: Date.now(), who, items: out, ...(zDraft._note ? {note: zDraft._note} : {})};
+    busy(true, 'Shranjujem …');
+    try{
+      const r = await api('stock/counts', 'POST', rec); const id = r && r.name ? r.name : 'c' + uid();
+      stock.counts = stock.counts || {}; stock.counts[id] = rec; zDraft = {};
+      logAction('stock-count', {id, name: t('{n} artiklov', {n})}, who);
+      toast('Popis zaloge je shranjen.'); zTab = 'hist'; zDetail = id; renderZ(); window.scrollTo(0, 0);
+    }catch(err){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); }
+    busy(false);
+  }
+});
+
+/* ----- Nastavitve: artikli in enote ----- */
+function zRecipeSuggestions(){
+  const keepSt = ingSt, keepOff = ingOff; ingSt = 'all'; ingOff = false;
+  const {groups} = ingGroups(); ingSt = keepSt; ingOff = keepOff;
+  const have = new Set(zItems(true).map(i => i.name.toLowerCase()));
+  return groups.filter(g => !g.excl && !have.has(g.label.toLowerCase())).map(g => {
+    const sts = new Set(g.items.map(i => i.dish.station).filter(Boolean));
+    return {name: g.label, station: sts.size === 1 ? [...sts][0] : ''};
+  });
+}
+function renderZSet(){
+  const units = zUnits(), items = zItems(true), sug = zRecipeSuggestions();
+  const uopts = sel => units.map(u => `<option value="${u.id}" ${u.id === sel ? 'selected' : ''}>${esc(u.name)}</option>`).join('');
+  const sopts = sel => [['', '—'], ['kuhinja', t('Kuhinja')], ['sank', t('Šank')]].map(([k, n]) => `<option value="${k}" ${k === (sel || '') ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('#zSetBody').innerHTML = `
+    <div class="asec"><h3>${t('Artikli za popis')}<span>${items.length}</span></h3>
+      <div class="zadd"><input class="inp" id="zNewName" placeholder="${t('Nov artikel, npr. Union 0,5 l')}"><select class="inp" id="zNewUnit">${uopts('u_kos')}</select><select class="inp" id="zNewSt">${sopts('')}</select><button class="btn primary" type="button" data-zadd>${t('+ Dodaj artikel')}</button></div>
+      ${items.length ? `<table class="atable zitems"><thead><tr><th style="width:52px">${t('V popisu')}</th><th>${t('Artikel')}</th><th>${t('Enota')}</th><th>${t('Postaja')}</th><th></th></tr></thead><tbody>
+        ${items.map((i, k) => `<tr data-zi="${i.id}" class="${i.active ? '' : 'excl'}"><td><input type="checkbox" class="zon" ${i.active ? 'checked' : ''} aria-label="${t('V popisu')}"></td>
+          <td><input class="inp zname" value="${esc(i.name)}" aria-label="${t('Artikel')}"></td><td><select class="inp zunit" aria-label="${t('Enota')}">${uopts(i.unit)}</select></td><td><select class="inp zst" aria-label="${t('Postaja')}">${sopts(i.station)}</select></td>
+          <td class="zact"><button type="button" class="ib" data-zmv="-1" ${k === 0 ? 'disabled' : ''} aria-label="${t('Premakni gor')}">${SVG.up}</button><button type="button" class="ib" data-zmv="1" ${k === items.length - 1 ? 'disabled' : ''} aria-label="${t('Premakni dol')}">${SVG.down}</button><button type="button" class="ib" data-zrm aria-label="${t('Odstrani')}">${SVG.x}</button></td></tr>`).join('')}
+      </tbody></table>` : `<p class="hint" style="padding:0 18px 16px;margin:0">${t('Še ni artiklov. Dodaj jih zgoraj ali iz receptov spodaj.')}</p>`}
+    </div>
+    ${sug.length ? `<div class="asec"><h3>${t('Sestavine iz receptov, ki še niso na seznamu')}<span>${sug.length}</span></h3>
+      <div class="zsug">${sug.map((s, k) => `<button type="button" class="chipbtn" data-zsug="${k}">+ ${esc(s.name)}</button>`).join('')}</div>
+      <div style="padding:0 18px 16px"><button class="btn" type="button" data-zsugall>${t('Dodaj vse ({n})', {n: sug.length})}</button></div></div>` : ''}
+    <div class="asec"><h3>${t('Enote')}<span>${units.length}</span></h3>
+      <div class="zsug">${units.map(u => `<span class="uchip">${esc(u.name)}<button type="button" data-urm="${u.id}" aria-label="${t('Odstrani')}">×</button></span>`).join('')}</div>
+      <div class="zadd" style="padding-top:0"><input class="inp" id="zNewU" placeholder="${t('Nova enota, npr. Sod, Litrov, Paket')}"><button class="btn" type="button" data-uadd>${t('+ Dodaj enoto')}</button></div></div>`;
+}
+async function zPut(path, val, method){ try{ await api(path, method || 'PATCH', val); return true; }catch(e){ toast('Shranjevanje ni uspelo. Preveri internetno povezavo in poskusi znova.'); return false; } }
+async function zAddItems(list){
+  const base = Math.max(0, ...zItems(true).map(i => i.order ?? 0)) + 1, upd = {};
+  list.forEach((it, k) => { const id = 's' + uid() + k; upd[id] = {name: it.name, unit: it.unit || 'u_kos', station: it.station || '', order: base + k, active: true}; });
+  if(await zPut('stock/items', upd)){ Object.assign(stock.items, upd); renderZSet(); logAction('stock-items', {id:'stock', name: list.map(i => i.name).join(', ')}, ME && ME.name); }
+}
+$('#zSet').addEventListener('click', async e => {
+  if(e.target.closest('[data-zadd]')){ const name = $('#zNewName').value.trim().replace(/\s+/g, ' '); if(!name){ toast('Vpiši ime artikla.'); $('#zNewName').focus(); return; }
+    if(zItems(true).some(i => i.name.toLowerCase() === name.toLowerCase())){ toast('Ta artikel je že na seznamu.'); return; }
+    return zAddItems([{name, unit: $('#zNewUnit').value, station: $('#zNewSt').value}]); }
+  const sg = e.target.closest('[data-zsug]'); if(sg){ const s = zRecipeSuggestions()[+sg.dataset.zsug]; if(s) return zAddItems([{...s, unit: 'u_kos'}]); }
+  if(e.target.closest('[data-zsugall]')){ const all = zRecipeSuggestions(); if(ask('Dodam {n} sestavin iz receptov na seznam za popis? Enoto jim lahko nato popraviš.', {n: all.length})) return zAddItems(all.map(s => ({...s, unit: 'u_kos'}))); return; }
+  if(e.target.closest('[data-uadd]')){ const name = $('#zNewU').value.trim(); if(!name) return; if(zUnits().some(u => u.name.toLowerCase() === name.toLowerCase())){ toast('Ta enota že obstaja.'); return; }
+    const id = 'u' + uid(); if(await zPut(`stock/units/${id}`, {name, order: 50 + zUnits().length}, 'PUT')){ stock.units[id] = {name, order: 50 + zUnits().length}; renderZSet(); } return; }
+  const ur = e.target.closest('[data-urm]'); if(ur){ const id = ur.dataset.urm; const used = zItems(true).filter(i => i.unit === id).length;
+    if(used){ toast(t('To enoto uporablja {n} artiklov – najprej jim izberi drugo enoto.', {n: used})); return; }
+    if(await zPut(`stock/units/${id}`, {deleted: true})){ stock.units[id] = {...(stock.units[id] || {}), deleted: true}; renderZSet(); } return; }
+  const tr = e.target.closest('tr[data-zi]'); if(!tr) return; const id = tr.dataset.zi;
+  if(e.target.closest('[data-zrm]')){ const it = stock.items[id]; if(!ask('Odstranim »{name}« s seznama za popis? Pretekli popisi ostanejo.', {name: it.name})) return;
+    if(await zPut(`stock/items/${id}`, {deleted: true})){ stock.items[id].deleted = true; renderZSet(); } return; }
+  const mv = e.target.closest('[data-zmv]'); if(mv){ const list = zItems(true), i = list.findIndex(x => x.id === id), j = i + +mv.dataset.zmv; if(j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]]; const upd = {}; list.forEach((x, k) => { upd[`${x.id}/order`] = k; stock.items[x.id].order = k; }); renderZSet(); zPut('stock/items', upd); }
+});
+$('#zSet').addEventListener('change', async e => {
+  const tr = e.target.closest('tr[data-zi]'); if(!tr) return; const id = tr.dataset.zi, it = stock.items[id]; let patch = null;
+  if(e.target.classList.contains('zon')) patch = {active: e.target.checked};
+  if(e.target.classList.contains('zunit')) patch = {unit: e.target.value};
+  if(e.target.classList.contains('zst')) patch = {station: e.target.value};
+  if(e.target.classList.contains('zname')){ const v = e.target.value.trim().replace(/\s+/g, ' '); if(!v){ e.target.value = it.name; return; } patch = {name: v}; }
+  if(patch && await zPut(`stock/items/${id}`, patch)){ Object.assign(it, patch); if('active' in patch) tr.classList.toggle('excl', !patch.active); }
+});
+$('#zSet').addEventListener('keydown', e => { if(e.key === 'Enter'){ if(e.target.id === 'zNewName') $('#zSet [data-zadd]').click(); if(e.target.id === 'zNewU') $('#zSet [data-uadd]').click(); if(e.target.classList.contains('zname')) e.target.blur(); } });
 
 /* PDF izpisa sestavin in lista za popis zaloge */
 function printDoc(html){
@@ -2264,6 +2602,7 @@ bindMenu($('#mainBurger'), $('#mainMenu'), async act => {
   if(act==='pdfAll') return openPdfPick();
   if(act==='refresh'){ reconnect(); toast('Osvežujem podatke …'); return; }
   if(act==='admin') return openAdmin();
+  if(act==='stock'){ if(!await requireAuth()) return; return openIng(); }
   if(act==='import') return $('#fImport').click();   // koda se vpraša, ko je datoteka izbrana
   if(!await requireAuth()) return;
   if(act==='new') openEditor(null);
@@ -2864,7 +3203,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.27-2';
+const APP_VERSION = '2026.12.31-1';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
