@@ -4,11 +4,11 @@
    - Fotografije in prevode receptov hrani aplikacija sama na napravi (IndexedDB).
    - Podatki iz baze vedno pridejo v živo iz Firebase.
    - Ob vsaki novi različici se spremeni VERSION, aplikacija pa pokaže »Na voljo je nova različica«. */
-const VERSION = '2026.12.31-3';
+const VERSION = '2027.01.01-2';
 const CACHE = 'ponudba-' + VERSION;
 const EXT = 'ponudba-ext-1';   // pisave in knjižnice (ostanejo med različicami)
 const SHELL = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png', './icons/apple-touch-icon.png'];
+  './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 const EXT_PRELOAD = [
   'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css',

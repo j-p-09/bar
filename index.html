@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ponudba – navodila za pripravo</title>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD0ElEQVRIDbXBfWiUdQAH8O/vXp7nbs/d7e4GBn2DjAxSjP7JLFYaiY0M19pY6h9JNjwoZy+kEZY2qkXZMWwaUmaF5T+xwLZVNA2KrRHZwtbmynNEMPGFttvu7nlu99zd86sWN57t9iLCfT6CJEpJkEQpCZIoJUESpSRIopQESVyrXTcIJ2Y7eln+ncU0QRLX6vPlIuTCLPVDcjSHaYIkFuP1eoLBYNbMjo6NSSlR8OEtYqkHdhKoGpA5iWmCJOZBXr9lc/26+++7aemNQggAuq6f/vmXE190ftN1yrKswxtX3b4kABsjZ60/9p2UEgWCJIo4nc4dT0W2N2xTFDfmMvT7Hy/u2bfJiK0th91IBlvPSdgIkphJVZVDrS1r7q3EFMvKZ9KGZeWFgNvtcaseTNF141jNPdVh2A0a2DksYSNIYqa332qu3rgBgGVZRmrc6XSpXs3hcAIym/mX4XarqlcDcKh6zSPeFGx+SGDvXxI2giRsqh5Y13ogCiCfz6VTE1ogLITATGYmncuaZb7yg5HHaicGYfPJFfnRZdgJkrD5sr1t2bKbASQnRv3lFZiHmUlLyzrTf3b4tR1rtRymDBnY/ac0LNgJkii4beWKts+OA0gbSUXxOF1uzC+VGPMFwmd+7T/1Xmt8oO+iiR+TyEvMIkiioGHb1hd2PwdAT8Y1fwgLMjOTAnCrnu6eXnN/47PD0pQoJkiioGnfni2b6wHoyXHNH8RijNR4mS/Y3dPrijZGYtKUKCZIouCN11+pq60BoCfHNX8Qi9GT45o/2N3T64o2RmLSlCgmSKJg1/PPbG94HICejGv+EBZk5fOZScOr+bt7el3RxkhMmhLFBEkUPLShqiX6JgA9EdcCISworSdUr+ZwOLt7el3RxkhMmhLFBEkUBAKBnu9PqqqSz2XNTNqrBTAPKaWejPsCYQBHjn68sqM1EpOmRDFBEjavNr286dE6AGk94XKrbkXFXFITo2X+kMPhyGazVQ8+3Oy7FIlJU6KYIAmbiopwZ3tbOBQCkNYTALxaADb5XNbQE2W+cqfT1XGi/VxX+4X+vieuE59ekRdN/GZAz8NOkMRMq++844P331UUBUA+l500UhAABP4jHQ6XV/MDSE9ONtesryvTl7jxv4kcvorLI5dgJ0iiyF2rVx1o2R8KBTG/js6vX9rblMmYbgHVgaxExkIxQRJzqagIP73zydqaakVRMNP588PvHDzcdfJbXAVBEvMrDwQqK+9esfzWUChomubIyIWfTvcNDJ6VUuLqCJIoJUESpSRIopQESZSSIIlS+gd4kIVQ5TZYbgAAAABJRU5ErkJggg==">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Ponudba">
 <meta name="application-name" content="Ponudba">
@@ -1076,6 +1076,33 @@ label.f,.f{color:var(--ink)}
 .qpad button svg{width:24px;height:24px}
 .qpad button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
 #qErr{margin:0;min-height:18px}
+/* popis: skladišče + spredaj */
+.zform li{flex-wrap:wrap;gap:10px 16px}
+.zname2{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.zname2 b{font-size:16px}
+.zloc{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.loc{display:flex;flex-direction:column;gap:3px}
+.ll{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.loc .qin .inp{width:76px}
+.loc .qin .tb{width:40px;height:44px}
+.ztot{display:flex;flex-direction:column;gap:3px;min-width:84px;padding-left:12px;border-left:1.5px solid var(--line)}
+.ztot b{font-family:var(--mono);font-size:22px;line-height:44px;height:44px}
+.ztot .u{font-size:12px;font-weight:600;color:var(--text2);margin-top:-8px}
+@media (max-width:700px){
+  .zloc{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .loc .qin{width:100%}
+  .loc .qin .inp{flex:1 1 0;width:auto;min-width:0}
+  .ztot{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px;border-left:0;padding-left:0;border-top:1px dashed var(--line2);padding-top:6px}
+  .ztot b{height:auto;line-height:1.2;font-size:20px}
+  .ztot .u{margin-top:0}
+  .ztab thead{display:none}
+  .ztab tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .ztab td{border:0 !important;padding:0 !important;text-align:left !important}
+  .ztab td.n{grid-column:1/-1;font-size:15px}
+  .ztab td[data-l]::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .ztab tr.zsecrow{display:block;padding:0}
+  .ztab tr.zsecrow td{display:block;padding:7px 12px !important}
+}
 </style>
 <style id="pageStyle">@page{size:A4;margin:0}</style>
 </head>
@@ -1504,7 +1531,8 @@ const EN = {
  'Skrbnik':'Admin','Odjava':'Log out','Osveži':'Refresh','Varnostna koda':'Security code','Ime in priimek':'Full name','npr. Ana Novak':'e.g. Ana Novak','Potrdi':'Confirm',
  'Za dodajanje, urejanje, brisanje in prenose vpiši varnostno kodo in svoje ime. Prijava velja samo za to dejanje.':'To add, edit, delete or transfer, enter the security code and your name. The sign-in is valid for this action only.',
  'Napačna koda.':'Wrong code.',
- 'Ikone':'Icons','Hitri dostop':'Quick access','ali se prijavi z imenom':'or sign in with your name','Drugo ime':'Other name','Vpiši varnostno kodo':'Enter the security code','Izbriši':'Delete',
+ 'Ikone':'Icons','Skladišče':'Storage','Spredaj':'Front','Skupaj':'Total','skladišče':'storage','spredaj':'front',
+ 'Pri vsakem artiklu vpiši, koliko ga je v skladišču in koliko spredaj (na šanku oz. v kuhinji). Skupaj se izračuna samo.':'For each item enter how much is in storage and how much is at the front (bar or kitchen). The total is calculated automatically.','Hitri dostop':'Quick access','ali se prijavi z imenom':'or sign in with your name','Drugo ime':'Other name','Vpiši varnostno kodo':'Enter the security code','Izbriši':'Delete',
  'Ti zaposleni se ob prijavi samo tapnejo in vpišejo kodo na številčnici. Vsi ostali (tudi zunanji) se prijavijo kot doslej, z imenom in kodo.':'These staff just tap their name and enter the code on the keypad. Everyone else (also external people) signs in as before, with name and code.',
  'Še ni nikogar na hitrem dostopu.':'No one on quick access yet.','Ime in priimek, npr. Ana Novak':'Full name, e.g. Ana Novak','+ Dodaj osebo':'+ Add person','Vpiši ime osebe.':'Enter the person’s name.',
  'Ta oseba je že na hitrem dostopu.':'This person is already on quick access.','Odstranim osebo »{name}« s hitrega dostopa?':'Remove “{name}” from quick access?','dodal na hitri dostop':'added to quick access','odstranil s hitrega dostopa':'removed from quick access','Brez kategorije':'No category','Kategorija':'Category','Zaloga':'Stock','Odpri zalogo':'Open stock','Zadnji popis':'Last count','Popiši zalogo':'Count stock','Nastavitve':'Settings',
@@ -2069,9 +2097,9 @@ function renderZDetail(c){
       <div class="zdt"><b>${t('Popis zaloge')}</b><span>${t('Popisal: {who}', {who: esc(c.who)})} · ${fmtTime(c.at)}</span></div>
       <button class="btn small primary" type="button" data-zpdf="${c.id}">${t('Prenesi PDF')}</button>
       <button class="btn small ghost danger" type="button" data-zdel="${c.id}">${t('Izbriši popis')}</button></div>
-    <div class="asec"><table class="atable ztab"><thead><tr><th>${t('Artikel')}</th><th style="text-align:right">${t('Količina')}</th><th>${t('Enota')}</th><th style="text-align:right">${t('Prejšnji popis')}</th><th style="text-align:right">${t('Razlika')}</th></tr></thead><tbody>
-      ${zGroup(rows, r => zStOf(r.iid, r)).map(g => `<tr class="zsecrow"><td colspan="5">${t(g.n)} <span>${g.rows.length}</span></td></tr>` + g.rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null;
-        return `<tr><td class="n">${esc(r.name)}</td><td class="q">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td class="q m">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td class="q ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')).join('')}
+    <div class="asec"><table class="atable ztab"><thead><tr><th>${t('Artikel')}</th><th style="text-align:right">${t('Skladišče')}</th><th style="text-align:right">${t('Spredaj')}</th><th style="text-align:right">${t('Skupaj')}</th><th>${t('Enota')}</th><th style="text-align:right">${t('Prejšnji popis')}</th><th style="text-align:right">${t('Razlika')}</th></tr></thead><tbody>
+      ${zGroup(rows, r => zStOf(r.iid, r)).map(g => `<tr class="zsecrow"><td colspan="7">${t(g.n)} <span>${g.rows.length}</span></td></tr>` + g.rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null; const hasLoc = r.s !== undefined || r.p !== undefined;
+        return `<tr><td class="n">${esc(r.name)}</td><td class="q m" data-l="${t('Skladišče')}">${hasLoc ? zFmt(r.s || 0) : '—'}</td><td class="q m" data-l="${t('Spredaj')}">${hasLoc ? zFmt(r.p || 0) : '—'}</td><td class="q" data-l="${t('Skupaj')}">${zFmt(r.qty)}</td><td data-l="${t('Enota')}">${esc(r.unit || '')}</td><td class="q m" data-l="${t('Prejšnji popis')}">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td class="q ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}" data-l="${t('Razlika')}">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')).join('')}
     </tbody></table></div>${c.note ? `<div class="asec" style="padding:14px 18px"><b>${t('Opomba')}:</b> ${esc(c.note)}</div>` : ''}`;
 }
 $('#zHist').addEventListener('click', async e => {
@@ -2098,37 +2126,57 @@ function zCountPdf(c){
   let num = 0;
   const who = ME ? ME.name : '?', at = fmtTime(Date.now());
   printDoc(`<div class="doc"><div class="dhead"><div><h1>${t('Popis zaloge')}</h1><p>${t('Popisal: {who}', {who: esc(c.who)})} · ${fmtTime(c.at)} · ${t('{n} artiklov', {n: rows.length})}</p></div><div class="dmeta2">PONUDBA<br><span>${t('Prenesel: {who}', {who: esc(who)})}<br>${esc(at)}</span></div></div>
-    <table class="dtab"><thead><tr><th style="width:28px">#</th><th>${t('Artikel')}</th><th style="width:14%;text-align:right">${t('Količina')}</th><th style="width:14%">${t('Enota')}</th><th style="width:16%;text-align:right">${t('Prejšnji popis')}</th><th style="width:12%;text-align:right">${t('Razlika')}</th></tr></thead>
-    <tfoot><tr><td colspan="6"><div class="dfoot">${t('Prenesel skrbnik {who}, {at}', {who: esc(who), at: esc(at)})} · Ponudba</div></td></tr></tfoot><tbody>
-    ${zGroup(rows, r => zStOf(r.iid, r)).map(g => `<tr class="dsec"><td colspan="6">${t(g.n)}</td></tr>` + g.rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null; return `<tr><td class="n">${++num}</td><td class="nm">${esc(r.name)}</td><td style="text-align:right;font-family:var(--mono);font-weight:700">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td style="text-align:right;font-family:var(--mono)">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td style="text-align:right;font-family:var(--mono)">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')).join('')}
+    <table class="dtab"><thead><tr><th style="width:28px">#</th><th>${t('Artikel')}</th><th style="width:11%;text-align:right">${t('Skladišče')}</th><th style="width:10%;text-align:right">${t('Spredaj')}</th><th style="width:10%;text-align:right">${t('Skupaj')}</th><th style="width:11%">${t('Enota')}</th><th style="width:12%;text-align:right">${t('Prejšnji popis')}</th><th style="width:10%;text-align:right">${t('Razlika')}</th></tr></thead>
+    <tfoot><tr><td colspan="8"><div class="dfoot">${t('Prenesel skrbnik {who}, {at}', {who: esc(who), at: esc(at)})} · Ponudba</div></td></tr></tfoot><tbody>
+    ${zGroup(rows, r => zStOf(r.iid, r)).map(g => `<tr class="dsec"><td colspan="8">${t(g.n)}</td></tr>` + g.rows.map(r => { const diff = r.prev ? (+r.qty - +r.prev.qty) : null; const hasLoc = r.s !== undefined || r.p !== undefined; return `<tr><td class="n">${++num}</td><td class="nm">${esc(r.name)}</td><td style="text-align:right;font-family:var(--mono)">${hasLoc ? zFmt(r.s || 0) : '—'}</td><td style="text-align:right;font-family:var(--mono)">${hasLoc ? zFmt(r.p || 0) : '—'}</td><td style="text-align:right;font-family:var(--mono);font-weight:700">${zFmt(r.qty)}</td><td>${esc(r.unit || '')}</td><td style="text-align:right;font-family:var(--mono)">${r.prev ? zFmt(r.prev.qty) : '—'}</td><td style="text-align:right;font-family:var(--mono)">${diff === null ? '—' : (diff > 0 ? '+' : '') + zFmt(diff)}</td></tr>`; }).join('')).join('')}
     </tbody></table></div>`);
   logAction('stock-pdf', null, who);
 }
 
 /* ----- Popiši zalogo (vprašalnik) ----- */
+/* vsak artikel se popiše na dveh mestih: Skladišče in Spredaj (šank/kuhinja); Skupaj = oboje */
+const zD = id => (zDraft[id] && typeof zDraft[id] === 'object') ? zDraft[id] : (zDraft[id] = {s: '', p: ''});
+const zFilled = id => { const d = zDraft[id]; return !!(d && typeof d === 'object' && (d.s !== '' || d.p !== '')); };
+const zNum = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+const zTotal = id => { const d = zDraft[id] || {}; return (zNum(d.s) || 0) + (zNum(d.p) || 0); };
+function zPrevText(l, unit){
+  if(!l) return t('še ni bilo popisano');
+  const parts = (l.s !== undefined || l.p !== undefined) ? ` (${t('skladišče')} ${zFmt(l.s || 0)} · ${t('spredaj')} ${zFmt(l.p || 0)})` : '';
+  return t('nazadnje: {q} {u}', {q: zFmt(l.qty), u: esc(l.unit || unit)}) + parts;
+}
+function zLocBox(id, loc, label){
+  const v = (zDraft[id] && zDraft[id][loc]) || '';
+  return `<div class="loc"><label class="ll" for="zq-${id}-${loc}">${t(label)}</label><div class="qin"><button type="button" class="tb" data-dec="${id}" data-loc="${loc}" aria-label="${t('Manj')}">−</button><input class="inp" id="zq-${id}-${loc}" data-zq="${id}" data-loc="${loc}" inputmode="decimal" value="${esc(v)}" autocomplete="off"><button type="button" class="tb" data-inc="${id}" data-loc="${loc}" aria-label="${t('Več')}">+</button></div></div>`;
+}
 function renderZCount(){
   const items = zItems(false), last = zLastValues(), lc = zCounts()[0];
   if(!items.length){ $('#zCount').innerHTML = `<div class="empty"><b>${t('Ni artiklov za popis')}</b>${t('Najprej v Nastavitvah dodaj artikle in jim določi enoto.')}<br><button class="btn primary" style="margin-top:12px" type="button" data-goset>${t('Odpri nastavitve')}</button></div>`; return; }
   const q = zQ.trim().toLowerCase();
   const shownItems = items.filter(i => (zCSt === 'all' || i.station === zCSt) && (!q || i.name.toLowerCase().includes(q)));
-  const filled = items.filter(i => (zDraft[i.id] ?? '') !== '').length;
+  const filled = items.filter(i => zFilled(i.id)).length;
   $('#zCount').innerHTML = `
     <div class="asec zbox">
       <div class="zlast">${lc ? `<span class="zbig">${t('Zadnje popisana zaloga')}</span><b>${esc(lc.who)}</b><span>${fmtTime(lc.at)}</span>` : `<span>${t('Zaloga še ni bila popisana – to bo prvi popis.')}</span>`}</div>
       <div class="ingrow"><div class="seg sm" id="zCSt">${[['all','Vse'],['kuhinja','Kuhinja'],['sank','Šank']].map(([k, n]) => `<button type="button" data-cst="${k}" aria-pressed="${zCSt === k}">${t(n)}</button>`).join('')}</div>
         <input class="search" id="zQ" type="search" placeholder="${t('Išči artikel …')}" value="${esc(zQ)}" style="flex:1 1 200px"></div>
+      <p class="hint" style="margin:0">${t('Pri vsakem artiklu vpiši, koliko ga je v skladišču in koliko spredaj (na šanku oz. v kuhinji). Skupaj se izračuna samo.')}</p>
     </div>
-    ${zGroup(shownItems, i => i.station).map(g => `<div class="asec zsec"><h3 class="zsech">${t(g.n)}<span>${g.rows.filter(i => (zDraft[i.id] ?? '') !== '').length} / ${g.rows.length}</span></h3><ul class="zform">${g.rows.map(i => { const l = last[i.id]; const v = zDraft[i.id] ?? '';
-      return `<li class="${v !== '' ? 'done' : ''}"><label for="zq-${i.id}"><b>${esc(i.name)}</b><span class="prev">${l ? t('nazadnje: {q} {u}', {q: zFmt(l.qty), u: esc(l.unit || zUnitName(i.unit))}) : t('še ni bilo popisano')}</span></label>
-        <div class="qin"><button type="button" class="tb" data-dec="${i.id}" aria-label="${t('Manj')}">−</button><input class="inp" id="zq-${i.id}" data-zq="${i.id}" inputmode="decimal" value="${esc(v)}" placeholder="" autocomplete="off"><button type="button" class="tb" data-inc="${i.id}" aria-label="${t('Več')}">+</button><span class="u">${esc(zUnitName(i.unit))}</span></div></li>`; }).join('') }</ul></div>`).join('') || `<div class="asec"><p class="hint" style="padding:14px;margin:0">${t('Ni zadetkov')}</p></div>`}
+    ${zGroup(shownItems, i => i.station).map(g => `<div class="asec zsec"><h3 class="zsech">${t(g.n)}<span>${g.rows.filter(i => zFilled(i.id)).length} / ${g.rows.length}</span></h3><ul class="zform">${g.rows.map(i => { const u = zUnitName(i.unit);
+      return `<li class="${zFilled(i.id) ? 'done' : ''}" data-zli="${i.id}"><div class="zname2"><b>${esc(i.name)}</b><span class="prev">${zPrevText(last[i.id], u)}</span></div>
+        <div class="zloc">${zLocBox(i.id, 's', 'Skladišče')}${zLocBox(i.id, 'p', 'Spredaj')}<div class="ztot"><span class="ll">${t('Skupaj')}</span><b id="zt-${i.id}">${zFilled(i.id) ? zFmt(zTotal(i.id)) : '—'}</b><span class="u">${esc(u)}</span></div></div></li>`; }).join('')}</ul></div>`).join('') || `<div class="asec"><p class="hint" style="padding:14px;margin:0">${t('Ni zadetkov')}</p></div>`}
     <label class="f" style="margin:0 0 14px">${t('Opomba k popisu')} <span class="opt">${t('(neobvezno)')}</span><input class="inp" id="zNote" value="${esc(zDraft._note || '')}"></label>
     <div class="zsave"><span>${t('Vpisanih {a} od {b}', {a: filled, b: items.length})}</span><button class="btn ghost" type="button" data-zclear>${t('Počisti')}</button><button class="btn primary" type="button" data-zsave>${t('Shrani popis')}</button></div>`;
 }
-const zNum = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
-function zUpdateCounter(){ document.querySelectorAll('#zCount .zsec').forEach(sec => { const lis = [...sec.querySelectorAll('li')]; const sp = sec.querySelector('.zsech span'); if(sp) sp.textContent = lis.filter(l => l.classList.contains('done')).length + ' / ' + lis.length; });
-  const items = zItems(false); const f = items.filter(i => (zDraft[i.id] ?? '') !== '').length; const el = $('#zCount .zsave span'); if(el) el.textContent = t('Vpisanih {a} od {b}', {a: f, b: items.length}); }
+function zRefreshRow(id){
+  const li = document.querySelector(`#zCount li[data-zli="${CSS.escape(id)}"]`); if(!li) return;
+  li.classList.toggle('done', zFilled(id));
+  const tot = $('#zt-' + CSS.escape(id)); if(tot) tot.textContent = zFilled(id) ? zFmt(zTotal(id)) : '—';
+  zUpdateCounter();
+}
+function zUpdateCounter(){ document.querySelectorAll('#zCount .zsec').forEach(sec => { const lis = [...sec.querySelectorAll('li[data-zli]')]; const sp = sec.querySelector('.zsech span'); if(sp) sp.textContent = lis.filter(l => l.classList.contains('done')).length + ' / ' + lis.length; });
+  const items = zItems(false); const f = items.filter(i => zFilled(i.id)).length; const el = $('#zCount .zsave span'); if(el) el.textContent = t('Vpisanih {a} od {b}', {a: f, b: items.length}); }
 $('#zCount').addEventListener('input', e => {
-  if(e.target.dataset.zq){ zDraft[e.target.dataset.zq] = e.target.value.trim(); e.target.closest('li').classList.toggle('done', e.target.value.trim() !== ''); zUpdateCounter(); }
+  if(e.target.dataset.zq){ zD(e.target.dataset.zq)[e.target.dataset.loc] = e.target.value.trim(); zRefreshRow(e.target.dataset.zq); }
   if(e.target.id === 'zQ'){ zQ = e.target.value; const pos = e.target.selectionStart; renderZCount(); const q = $('#zQ'); q.focus(); q.setSelectionRange(pos, pos); }
   if(e.target.id === 'zNote') zDraft._note = e.target.value;
 });
@@ -2136,13 +2184,18 @@ $('#zCount').addEventListener('click', async e => {
   if(e.target.closest('[data-goset]')){ zTab = 'set'; renderZ(); return; }
   const st = e.target.closest('[data-cst]'); if(st){ zCSt = st.dataset.cst; renderZCount(); return; }
   const inc = e.target.closest('[data-inc],[data-dec]');
-  if(inc){ const id = inc.dataset.inc || inc.dataset.dec, d = inc.dataset.inc ? 1 : -1;
-    const n = Math.max(0, (zNum(zDraft[id]) ?? 0) + d); zDraft[id] = zFmt(n);
-    const inp = $('#zq-' + CSS.escape(id)); inp.value = zDraft[id]; inp.closest('li').classList.add('done'); zUpdateCounter(); return; }
+  if(inc){ const id = inc.dataset.inc || inc.dataset.dec, loc = inc.dataset.loc, d = inc.dataset.inc ? 1 : -1, o = zD(id);
+    o[loc] = zFmt(Math.max(0, (zNum(o[loc]) ?? 0) + d));
+    $(`#zq-${CSS.escape(id)}-${loc}`).value = o[loc]; zRefreshRow(id); return; }
   if(e.target.closest('[data-zclear]')){ if(ask('Počistim vse vpisane količine?')){ zDraft = {}; renderZCount(); } return; }
   if(e.target.closest('[data-zsave]')){
     const items = zItems(false), out = {}; let bad = '';
-    items.forEach(i => { const v = zDraft[i.id]; if(v === undefined || v === '') return; const n = zNum(v); if(n === null || n < 0){ bad = i.name; return; } out[i.id] = {name: i.name, unit: zUnitName(i.unit), qty: n, station: i.station || ''}; });
+    items.forEach(i => {
+      if(!zFilled(i.id)) return;
+      const d = zDraft[i.id], sN = d.s === '' ? null : zNum(d.s), pN = d.p === '' ? null : zNum(d.p);
+      if((d.s !== '' && (sN === null || sN < 0)) || (d.p !== '' && (pN === null || pN < 0))){ bad = i.name; return; }
+      out[i.id] = {name: i.name, unit: zUnitName(i.unit), qty: (sN || 0) + (pN || 0), s: sN || 0, p: pN || 0, station: i.station || ''};
+    });
     if(bad){ toast(t('Količina pri »{name}« ni pravilna številka.', {name: bad})); return; }
     const n = Object.keys(out).length;
     if(!n){ toast('Vpiši vsaj eno količino.'); return; }
@@ -3340,7 +3393,7 @@ $('#fImport').addEventListener('change', async e => {
 /* ===== Zagon ===== */
 try{ raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }catch(e){ raw = {}; }
 /* ===== Aplikacija: namestitev, posodobitve, ponovna povezava ===== */
-const APP_VERSION = '2026.12.31-3';
+const APP_VERSION = '2027.01.01-2';
 const APP_INSTALLED = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let waitingSW = null, swReg = null, reloading = false;
 navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', () => renderSys());
